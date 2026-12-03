@@ -1131,7 +1131,7 @@ class _AllfarmsWidgetState extends State<AllfarmsWidget> {
                                                                       .favorite_sharp,
                                                                   color: FlutterFlowTheme.of(
                                                                           context)
-                                                                      .tometoRed,
+                                                                      .orange,
                                                                   size: 24.0,
                                                                 );
                                                               } else {

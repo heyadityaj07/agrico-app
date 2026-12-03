@@ -218,17 +218,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                           height: 156.0,
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
+                                                            color: Color(
+                                                                0xFFFFFCF6),
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        12.0),
+                                                                        16.0),
                                                             border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .boderdivder,
+                                                              color: Color(
+                                                                  0xFFE5DFD0),
+                                                              width: 1.0,
                                                             ),
                                                           ),
                                                           child: Column(
@@ -271,7 +270,7 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                                 ),
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                       fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
-                                                                                      color: FlutterFlowTheme.of(context).primaryText,
+                                                                                      color: FlutterFlowTheme.of(context).primarytheme,
                                                                                       fontSize: 24.0,
                                                                                       letterSpacing: 0.0,
                                                                                       fontWeight: FontWeight.bold,
@@ -288,7 +287,7 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                               ),
                                                                               style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                     fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
-                                                                                    color: FlutterFlowTheme.of(context).primaryText,
+                                                                                    color: FlutterFlowTheme.of(context).primarytheme,
                                                                                     fontSize: 24.0,
                                                                                     letterSpacing: 0.0,
                                                                                     fontWeight: FontWeight.bold,
@@ -303,7 +302,7 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                                 ),
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                       fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
-                                                                                      color: FlutterFlowTheme.of(context).primaryText,
+                                                                                      color: FlutterFlowTheme.of(context).primarytheme,
                                                                                       fontSize: 24.0,
                                                                                       letterSpacing: 0.0,
                                                                                       fontWeight: FontWeight.bold,
@@ -347,27 +346,6 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                   ),
                                                                 ],
                                                               ),
-                                                              ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .only(
-                                                                  bottomLeft: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                ),
-                                                                child:
-                                                                    Image.asset(
-                                                                  'assets/images/doc1.png',
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .fill,
-                                                                ),
-                                                              ),
                                                             ],
                                                           ),
                                                         ),
@@ -378,17 +356,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                           height: 156.0,
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
+                                                            color: Color(
+                                                                0xFFFFFCF6),
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        12.0),
+                                                                        16.0),
                                                             border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .boderdivder,
+                                                              color: Color(
+                                                                  0xFFE5DFD0),
+                                                              width: 1.0,
                                                             ),
                                                           ),
                                                           child: Column(
@@ -429,6 +406,7 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                               .bodyMedium
                                                                               .override(
                                                                                 fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                color: FlutterFlowTheme.of(context).primarytheme,
                                                                                 fontSize: 24.0,
                                                                                 letterSpacing: 0.0,
                                                                                 fontWeight: FontWeight.bold,
@@ -470,27 +448,6 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                   ),
                                                                 ],
                                                               ),
-                                                              ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .only(
-                                                                  bottomLeft: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                ),
-                                                                child:
-                                                                    Image.asset(
-                                                                  'assets/images/bluedoc.png',
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .fill,
-                                                                ),
-                                                              ),
                                                             ],
                                                           ),
                                                         ),
@@ -508,17 +465,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                           height: 156.0,
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
+                                                            color: Color(
+                                                                0xFFFFFCF6),
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        12.0),
+                                                                        16.0),
                                                             border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .boderdivder,
+                                                              color: Color(
+                                                                  0xFFE5DFD0),
+                                                              width: 1.0,
                                                             ),
                                                           ),
                                                           child: Column(
@@ -559,6 +515,7 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                               .bodyMedium
                                                                               .override(
                                                                                 fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                color: FlutterFlowTheme.of(context).primarytheme,
                                                                                 fontSize: 24.0,
                                                                                 letterSpacing: 0.0,
                                                                                 fontWeight: FontWeight.bold,
@@ -600,27 +557,6 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                   ),
                                                                 ],
                                                               ),
-                                                              ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .only(
-                                                                  bottomLeft: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                ),
-                                                                child:
-                                                                    Image.asset(
-                                                                  'assets/images/pinkdoc.png',
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .fill,
-                                                                ),
-                                                              ),
                                                             ],
                                                           ),
                                                         ),
@@ -631,17 +567,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                           height: 156.0,
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
+                                                            color: Color(
+                                                                0xFFFFFCF6),
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        12.0),
+                                                                        16.0),
                                                             border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .boderdivder,
+                                                              color: Color(
+                                                                  0xFFE5DFD0),
+                                                              width: 1.0,
                                                             ),
                                                           ),
                                                           child: Column(
@@ -682,6 +617,7 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                               .bodyMedium
                                                                               .override(
                                                                                 fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                color: FlutterFlowTheme.of(context).primarytheme,
                                                                                 fontSize: 24.0,
                                                                                 letterSpacing: 0.0,
                                                                                 fontWeight: FontWeight.bold,
@@ -722,27 +658,6 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                     ),
                                                                   ),
                                                                 ],
-                                                              ),
-                                                              ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .only(
-                                                                  bottomLeft: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                ),
-                                                                child:
-                                                                    Image.asset(
-                                                                  'assets/images/yellowdoc.png',
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .fill,
-                                                                ),
                                                               ),
                                                             ],
                                                           ),

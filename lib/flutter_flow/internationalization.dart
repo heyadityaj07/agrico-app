@@ -193,10 +193,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // splashpage
   {
-    'xgg3k977': {
-      'en': 'Agricoo',
-      'fr': 'Agricoo',
-    },
     'd6tq0uto': {
       'en': 'Home',
       'fr': 'Accueil',
@@ -440,15 +436,15 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'at4ghctt': {
       'en': 'I agree to the ',
-      'fr': 'J\'accepte',
+      'fr': 'J\'accepte ',
     },
     'z5wvjph6': {
       'en': 'Terms of Service ',
-      'fr': 'Conditions d\'utilisation',
+      'fr': 'Conditions d\'utilisation ',
     },
     '8cltzvvs': {
       'en': 'and acknowledge the       ',
-      'fr': 'et reconnaître le',
+      'fr': 'et reconnaître la ',
     },
     'imfcex6y': {
       'en': 'Privacy Policy',
@@ -538,9 +534,37 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr':
           'Découvrez les produits locaux et achetez directement auprès des producteurs',
     },
+    't4tb3rde': {
+      'en': 'I agree to the ',
+      'fr': '',
+    },
+    '063xwoc0': {
+      'en': 'Terms of Service',
+      'fr': '',
+    },
+    'puv72s5a': {
+      'en': ' and acknowledge the ',
+      'fr': '',
+    },
+    'bbf7yj8l': {
+      'en': 'Privacy Policy',
+      'fr': '',
+    },
+    'dxf4hz0k': {
+      'en': 'I agree to the Producer ',
+      'fr': '',
+    },
+    'td2dg0cf': {
+      'en': 'Terms & Conditions',
+      'fr': '',
+    },
     'axjq2n4u': {
       'en': 'Continue',
       'fr': 'Continuer',
+    },
+    'p5q3eve9': {
+      'en': 'Switch account',
+      'fr': '',
     },
     'hnkfyo1q': {
       'en': 'Home',
@@ -917,11 +941,11 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'k3ndusuh': {
       'en': 'Farm Pickup',
-      'fr': 'Ramassage agricole',
+      'fr': 'Click&Collect',
     },
     '7xls1wha': {
       'en': 'Pick up directly',
-      'fr': 'Retrait direct',
+      'fr': 'Retrait direct à la ferme',
     },
     '9vc5t66t': {
       'en': 'Free',
@@ -929,7 +953,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'wnwpccca': {
       'en': 'Farm Delivery',
-      'fr': 'Livraison à la ferme',
+      'fr': 'Livraison par la ferme',
     },
     'q9iypyxk': {
       'en': 'Delivered by the Farm directly',
@@ -940,12 +964,12 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Frais',
     },
     'fw9wspbp': {
-      'en': 'Agricoo delivery',
+      'en': 'Agricou delivery',
       'fr': 'Livraison Agricoo',
     },
     'nrvkre0y': {
-      'en': 'Delivered by the Uber directly',
-      'fr': 'Livraison directe par Uber',
+      'en': 'Delivery managed by Agricou',
+      'fr': 'Livraison directe par Agricou',
     },
     'wv0pqcfi': {
       'en': 'Charges',
@@ -2451,10 +2475,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Phone Number',
       'fr': 'Numéro de téléphone',
     },
-    'jknsr913': {
-      'en': 'IN',
-      'fr': 'DANS',
-    },
     'l9uyv2l1': {
       'en': 'Email Address',
       'fr': 'Adresse email',
@@ -2688,6 +2708,10 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'mgq4fco3': {
       'en': 'Farmer Onboarding',
       'fr': 'Intégration des agriculteurs',
+    },
+    'boqj6505': {
+      'en': 'Cancel',
+      'fr': '',
     },
     'xm18ov2l': {
       'en': 'Home',
@@ -3260,10 +3284,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'lq2nv9ry': {
       'en': 'Phone Number',
       'fr': 'Numéro de téléphone',
-    },
-    'c9sbinim': {
-      'en': 'in',
-      'fr': 'dans',
     },
     '1s9on3iv': {
       'en': 'Email',
@@ -4087,10 +4107,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // splashpage1
   {
-    'cxe9pb96': {
-      'en': 'Agricoo',
-      'fr': 'Agricoo',
-    },
     '7k6t9xst': {
       'en': 'Home',
       'fr': 'Accueil',
@@ -5556,10 +5572,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Phone Number',
       'fr': 'Numéro de téléphone',
     },
-    'lilj3agx': {
-      'en': 'in',
-      'fr': 'dans',
-    },
     'uhldtbuq': {
       'en': 'Instructions (optional)',
       'fr': 'Instructions (facultatives)',
@@ -6712,10 +6724,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'ikk3vrru': {
       'en': 'Phone Number',
       'fr': 'Numéro de téléphone',
-    },
-    'h0oq0h51': {
-      'en': 'in',
-      'fr': 'dans',
     },
     '05natjgi': {
       'en': 'Instructions (optional)',

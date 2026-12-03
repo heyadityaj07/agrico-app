@@ -742,7 +742,7 @@ class _CheckoutWidgetState extends State<CheckoutWidget> {
                                                                                               children: [
                                                                                                 Text(
                                                                                                   FFLocalizations.of(context).getText(
-                                                                                                    'fw9wspbp' /* Agricoo delivery */,
+                                                                                                    'fw9wspbp' /* Agricou delivery */,
                                                                                                   ),
                                                                                                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                                         fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
@@ -755,7 +755,7 @@ class _CheckoutWidgetState extends State<CheckoutWidget> {
                                                                                                 ),
                                                                                                 Text(
                                                                                                   FFLocalizations.of(context).getText(
-                                                                                                    'nrvkre0y' /* Delivered by the Uber directly */,
+                                                                                                    'nrvkre0y' /* Delivery managed by Agricou */,
                                                                                                   ),
                                                                                                   style: FlutterFlowTheme.of(context).bodyMedium.override(
                                                                                                         fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,

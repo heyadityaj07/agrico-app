@@ -6,6 +6,7 @@ import '/components/selectlocationcomponent_widget.dart';
 import '/components/selectlocationcomponentedit_widget.dart';
 import '/components/upload_widget.dart';
 import '/flutter_flow/flutter_flow_expanded_image_view.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_media_display.dart';
 import '/flutter_flow/flutter_flow_pdf_viewer.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -166,7 +167,90 @@ class _FarmerdetailsEntryWidgetState extends State<FarmerdetailsEntryWidget> {
         backgroundColor: FlutterFlowTheme.of(context).offwhite,
         appBar: AppBar(
           backgroundColor: FlutterFlowTheme.of(context).offwhite,
-          automaticallyImplyLeading: true,
+          automaticallyImplyLeading: false,
+          leading: FlutterFlowIconButton(
+            buttonSize: 40.0,
+            icon: Icon(
+              Icons.arrow_back,
+              color: FlutterFlowTheme.of(context).textprimary,
+              size: 24.0,
+            ),
+            onPressed: () async {
+              if (_model.pageViewCurrentIndex > 0) {
+                await _model.pageViewController?.previousPage(
+                  duration: Duration(milliseconds: 300),
+                  curve: Curves.ease,
+                );
+              } else {
+                var confirmDialogResponse = await showDialog<bool>(
+                      context: context,
+                      builder: (alertDialogContext) {
+                        return AlertDialog(
+                          title:
+                              Text(FFLocalizations.of(context).getVariableText(
+                            enText: 'Cancel registration?',
+                            frText: 'Annuler l’inscription ?',
+                          )),
+                          content:
+                              Text(FFLocalizations.of(context).getVariableText(
+                            enText:
+                                'Your unfinished farm draft will be deleted. Your account will be kept.',
+                            frText:
+                                'Votre brouillon de ferme non terminé sera supprimé. Votre compte sera conservé.',
+                          )),
+                          actions: [
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(alertDialogContext, false),
+                              child: Text(
+                                  FFLocalizations.of(context).getVariableText(
+                                enText: 'Continue setup',
+                                frText: 'Continuer la configuration',
+                              )),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(alertDialogContext, true),
+                              child: Text(
+                                  FFLocalizations.of(context).getVariableText(
+                                enText: 'Cancel registration',
+                                frText: 'Annuler l’inscription',
+                              )),
+                            ),
+                          ],
+                        );
+                      },
+                    ) ??
+                    false;
+                if (confirmDialogResponse) {
+                  _model.draftFarm = await queryFarmsRecordOnce(
+                    queryBuilder: (farmsRecord) => farmsRecord.where(
+                      'user_ref',
+                      isEqualTo: currentUserReference,
+                    ),
+                    singleRecord: true,
+                  ).then((s) => s.firstOrNull);
+                  if ((_model.draftFarm != null) &&
+                      !_model.draftFarm!.registrationCompleted &&
+                      !_model.draftFarm!.submited) {
+                    await _model.draftFarm!.reference.delete();
+
+                    await currentUserReference!.update(createUsersRecordData(
+                      role: '',
+                    ));
+                  }
+                  _model.images = [];
+                  safeSetState(() {});
+                  FFAppState().phonnumber = '';
+                  FFAppState().update(() {});
+
+                  context.goNamed(SelectOptionWidget.routeName);
+                }
+              }
+
+              safeSetState(() {});
+            },
+          ),
           title: Builder(
             builder: (context) {
               if (_model.pageViewCurrentIndex == 0) {
@@ -263,7 +347,91 @@ class _FarmerdetailsEntryWidgetState extends State<FarmerdetailsEntryWidget> {
               }
             },
           ),
-          actions: [],
+          actions: [
+            FFButtonWidget(
+              onPressed: () async {
+                var confirmDialogResponse = await showDialog<bool>(
+                      context: context,
+                      builder: (alertDialogContext) {
+                        return AlertDialog(
+                          title:
+                              Text(FFLocalizations.of(context).getVariableText(
+                            enText: 'Cancel registration?',
+                            frText: 'Annuler l’inscription ?',
+                          )),
+                          content:
+                              Text(FFLocalizations.of(context).getVariableText(
+                            enText:
+                                'Your unfinished farm draft will be deleted. Your account will be kept.',
+                            frText:
+                                'Votre brouillon de ferme non terminé sera supprimé. Votre compte sera conservé.',
+                          )),
+                          actions: [
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(alertDialogContext, false),
+                              child: Text(
+                                  FFLocalizations.of(context).getVariableText(
+                                enText: 'Continue setup',
+                                frText: 'Continuer la configuration',
+                              )),
+                            ),
+                            TextButton(
+                              onPressed: () =>
+                                  Navigator.pop(alertDialogContext, true),
+                              child: Text(
+                                  FFLocalizations.of(context).getVariableText(
+                                enText: 'Cancel registration',
+                                frText: 'Annuler l’inscription',
+                              )),
+                            ),
+                          ],
+                        );
+                      },
+                    ) ??
+                    false;
+                if (confirmDialogResponse) {
+                  _model.draftFarm2 = await queryFarmsRecordOnce(
+                    queryBuilder: (farmsRecord) => farmsRecord.where(
+                      'user_ref',
+                      isEqualTo: currentUserReference,
+                    ),
+                    singleRecord: true,
+                  ).then((s) => s.firstOrNull);
+                  if ((_model.draftFarm2 != null) &&
+                      !_model.draftFarm2!.registrationCompleted &&
+                      !_model.draftFarm2!.submited) {
+                    await _model.draftFarm2!.reference.delete();
+
+                    await currentUserReference!.update(createUsersRecordData(
+                      role: '',
+                    ));
+                  }
+                  _model.images = [];
+                  safeSetState(() {});
+                  FFAppState().phonnumber = '';
+                  FFAppState().update(() {});
+
+                  context.goNamed(SelectOptionWidget.routeName);
+                }
+
+                safeSetState(() {});
+              },
+              text: FFLocalizations.of(context).getText(
+                'boqj6505' /* Cancel */,
+              ),
+              options: FFButtonOptions(
+                padding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                iconPadding: EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
+                color: Colors.transparent,
+                textStyle: TextStyle(
+                  color: FlutterFlowTheme.of(context).textprimary,
+                ),
+                elevation: 0.0,
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+            ),
+          ],
           centerTitle: true,
           elevation: 0.0,
         ),
@@ -880,13 +1048,21 @@ class _FarmerdetailsEntryWidgetState extends State<FarmerdetailsEntryWidget> {
                                                                               .length)) {
                                                                     for (int loop1Index =
                                                                             0;
-                                                                        loop1Index <=
-                                                                            _model.uploadedFileUrls_farmPhotsadd.length -
-                                                                                1;
+                                                                        loop1Index >=
+                                                                                0 &&
+                                                                            loop1Index <=
+                                                                                (_model.uploadedFileUrls_farmPhotsadd.length - 1);
                                                                         loop1Index++) {
-                                                                      final currentLoop1Item =
+                                                                      final loop$1Items =
                                                                           _model
-                                                                              .images[loop1Index];
+                                                                              .images;
+                                                                      if (loop1Index >=
+                                                                          loop$1Items
+                                                                              .length)
+                                                                        break;
+                                                                      final currentLoop1Item =
+                                                                          loop$1Items[
+                                                                              loop1Index];
 
                                                                       await containerFarmsRecord!
                                                                           .reference
@@ -904,13 +1080,21 @@ class _FarmerdetailsEntryWidgetState extends State<FarmerdetailsEntryWidget> {
                                                                   } else {
                                                                     for (int loop2Index =
                                                                             0;
-                                                                        loop2Index <=
-                                                                            _model.uploadedFileUrls_farmPhotsadd.length -
-                                                                                1;
+                                                                        loop2Index >=
+                                                                                0 &&
+                                                                            loop2Index <=
+                                                                                (_model.uploadedFileUrls_farmPhotsadd.length - 1);
                                                                         loop2Index++) {
-                                                                      final currentLoop2Item =
+                                                                      final loop$2Items =
                                                                           _model
-                                                                              .images[loop2Index];
+                                                                              .images;
+                                                                      if (loop2Index >=
+                                                                          loop$2Items
+                                                                              .length)
+                                                                        break;
+                                                                      final currentLoop2Item =
+                                                                          loop$2Items[
+                                                                              loop2Index];
                                                                       await FirebaseStorage
                                                                           .instance
                                                                           .refFromURL(
@@ -1206,13 +1390,21 @@ class _FarmerdetailsEntryWidgetState extends State<FarmerdetailsEntryWidget> {
                                                             } else {
                                                               for (int loop1Index =
                                                                       0;
-                                                                  loop1Index <=
-                                                                      _model.uploadedFileUrls_uploadDataFarmPhots
-                                                                              .length -
-                                                                          1;
+                                                                  loop1Index >=
+                                                                          0 &&
+                                                                      loop1Index <=
+                                                                          (_model.uploadedFileUrls_uploadDataFarmPhots.length -
+                                                                              1);
                                                                   loop1Index++) {
+                                                                final loop$1Items =
+                                                                    _model
+                                                                        .images;
+                                                                if (loop1Index >=
+                                                                    loop$1Items
+                                                                        .length)
+                                                                  break;
                                                                 final currentLoop1Item =
-                                                                    _model.images[
+                                                                    loop$1Items[
                                                                         loop1Index];
                                                                 await FirebaseStorage
                                                                     .instance
@@ -3298,12 +3490,6 @@ class _FarmerdetailsEntryWidgetState extends State<FarmerdetailsEntryWidget> {
                                                           width:
                                                               double.infinity,
                                                           height: 48.0,
-                                                          initialCountryCode:
-                                                              FFLocalizations.of(
-                                                                      context)
-                                                                  .getText(
-                                                            'jknsr913' /* IN */,
-                                                          ),
                                                           initialPhoneNumber:
                                                               containerFarmsRecord!
                                                                       .hasContactPhoneNo()
@@ -4792,6 +4978,7 @@ PDF, JPG, PNG ... */
                                                   approvalType: 'Pending',
                                                   submittedDate:
                                                       getCurrentTimestamp,
+                                                  registrationCompleted: true,
                                                 ));
                                                 await _model.pageViewController
                                                     ?.nextPage(

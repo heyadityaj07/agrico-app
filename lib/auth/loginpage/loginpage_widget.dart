@@ -384,9 +384,13 @@ class _LoginpageWidgetState extends State<LoginpageWidget> {
                                         fillColor: Color(0x03000003),
                                         suffixIcon: InkWell(
                                           onTap: () async {
-                                            safeSetState(() =>
-                                                _model.passwordVisibility =
-                                                    !_model.passwordVisibility);
+                                            await ffTogglePasswordVisibility(
+                                              _model.textFieldFocusNode2,
+                                              _model.textController2,
+                                              () => safeSetState(() => _model
+                                                      .passwordVisibility =
+                                                  !_model.passwordVisibility),
+                                            );
                                           },
                                           focusNode: _model
                                               .textFieldPasswordVisibilityFocusNode2
@@ -511,6 +515,12 @@ class _LoginpageWidgetState extends State<LoginpageWidget> {
                                 await authManager.signOut();
                                 GoRouter.of(context).clearRedirectLocation();
 
+                                if (Navigator.of(context).canPop()) {
+                                  context.pop();
+                                }
+                                context.pushNamedAuth(
+                                    LoginpageWidget.routeName, context.mounted);
+
                                 if (_shouldSetState) safeSetState(() {});
                                 return;
                               }
@@ -541,13 +551,32 @@ class _LoginpageWidgetState extends State<LoginpageWidget> {
                                     singleRecord: true,
                                   ).then((s) => s.firstOrNull);
                                   _shouldSetState = true;
-                                  if (_model.farm!.approvalStatus) {
-                                    context.goNamedAuth(
-                                        ProducerHomeWidget.routeName,
-                                        context.mounted);
+                                  if (_model.farm != null) {
+                                    if (_model.farm!.approvalStatus) {
+                                      context.goNamedAuth(
+                                          ProducerHomeWidget.routeName,
+                                          context.mounted);
+                                    } else {
+                                      if (_model.farm!.registrationCompleted ||
+                                          _model.farm!.submited ||
+                                          (_model.farm?.approvalType ==
+                                              'Pending') ||
+                                          (_model.farm?.approvalType ==
+                                              'Active') ||
+                                          (_model.farm?.approvalType ==
+                                              'Rejected')) {
+                                        context.goNamedAuth(
+                                            FarmerdetailsEntryWidget.routeName,
+                                            context.mounted);
+                                      } else {
+                                        context.goNamedAuth(
+                                            HomePageWidget.routeName,
+                                            context.mounted);
+                                      }
+                                    }
                                   } else {
                                     context.goNamedAuth(
-                                        FarmerdetailsEntryWidget.routeName,
+                                        HomePageWidget.routeName,
                                         context.mounted);
                                   }
                                 } else {
@@ -686,13 +715,34 @@ class _LoginpageWidgetState extends State<LoginpageWidget> {
                                         ),
                                         singleRecord: true,
                                       ).then((s) => s.firstOrNull);
-                                      if (_model.farmcopy!.approvalStatus) {
-                                        context.goNamedAuth(
-                                            ProducerHomeWidget.routeName,
-                                            context.mounted);
+                                      if (_model.farmcopy != null) {
+                                        if (_model.farmcopy!.approvalStatus) {
+                                          context.goNamedAuth(
+                                              ProducerHomeWidget.routeName,
+                                              context.mounted);
+                                        } else {
+                                          if (_model.farmcopy!
+                                                  .registrationCompleted ||
+                                              _model.farmcopy!.submited ||
+                                              (_model.farmcopy?.approvalType ==
+                                                  'Pending') ||
+                                              (_model.farmcopy?.approvalType ==
+                                                  'Active') ||
+                                              (_model.farmcopy?.approvalType ==
+                                                  'Rejected')) {
+                                            context.goNamedAuth(
+                                                FarmerdetailsEntryWidget
+                                                    .routeName,
+                                                context.mounted);
+                                          } else {
+                                            context.goNamedAuth(
+                                                HomePageWidget.routeName,
+                                                context.mounted);
+                                          }
+                                        }
                                       } else {
                                         context.goNamedAuth(
-                                            FarmerdetailsEntryWidget.routeName,
+                                            HomePageWidget.routeName,
                                             context.mounted);
                                       }
                                     }
@@ -787,7 +837,7 @@ class _LoginpageWidgetState extends State<LoginpageWidget> {
                               hoverColor: Colors.transparent,
                               highlightColor: Colors.transparent,
                               onTap: () async {
-                                _model.isgoogleLoading = true;
+                                _model.isappleloading = true;
                                 safeSetState(() {});
                                 GoRouter.of(context).prepareAuthEvent();
                                 final user =
@@ -795,7 +845,7 @@ class _LoginpageWidgetState extends State<LoginpageWidget> {
                                 if (user == null) {
                                   return;
                                 }
-                                _model.isgoogleLoading = false;
+                                _model.isappleloading = false;
                                 safeSetState(() {});
                                 if (valueOrDefault(
                                             currentUserDocument?.role, '') !=
@@ -831,13 +881,34 @@ class _LoginpageWidgetState extends State<LoginpageWidget> {
                                         ),
                                         singleRecord: true,
                                       ).then((s) => s.firstOrNull);
-                                      if (_model.farmcopys!.approvalStatus) {
-                                        context.goNamedAuth(
-                                            ProducerHomeWidget.routeName,
-                                            context.mounted);
+                                      if (_model.farmcopys != null) {
+                                        if (_model.farmcopys!.approvalStatus) {
+                                          context.goNamedAuth(
+                                              ProducerHomeWidget.routeName,
+                                              context.mounted);
+                                        } else {
+                                          if (_model.farmcopys!
+                                                  .registrationCompleted ||
+                                              _model.farmcopys!.submited ||
+                                              (_model.farmcopys?.approvalType ==
+                                                  'Pending') ||
+                                              (_model.farmcopys?.approvalType ==
+                                                  'Active') ||
+                                              (_model.farmcopys?.approvalType ==
+                                                  'Rejected')) {
+                                            context.goNamedAuth(
+                                                FarmerdetailsEntryWidget
+                                                    .routeName,
+                                                context.mounted);
+                                          } else {
+                                            context.goNamedAuth(
+                                                HomePageWidget.routeName,
+                                                context.mounted);
+                                          }
+                                        }
                                       } else {
                                         context.goNamedAuth(
-                                            FarmerdetailsEntryWidget.routeName,
+                                            HomePageWidget.routeName,
                                             context.mounted);
                                       }
                                     }

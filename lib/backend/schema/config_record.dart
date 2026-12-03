@@ -31,11 +31,40 @@ class ConfigRecord extends FirestoreRecord {
   double get platformFeeCap => _platformFeeCap ?? 0.0;
   bool hasPlatformFeeCap() => _platformFeeCap != null;
 
+  // "farm_types" field.
+  List<ReferenceItemStructStruct>? _farmTypes;
+  List<ReferenceItemStructStruct> get farmTypes => _farmTypes ?? const [];
+  bool hasFarmTypes() => _farmTypes != null;
+
+  // "farm_practices" field.
+  List<ReferenceItemStructStruct>? _farmPractices;
+  List<ReferenceItemStructStruct> get farmPractices =>
+      _farmPractices ?? const [];
+  bool hasFarmPractices() => _farmPractices != null;
+
+  // "farm_specialties" field.
+  List<ReferenceItemStructStruct>? _farmSpecialties;
+  List<ReferenceItemStructStruct> get farmSpecialties =>
+      _farmSpecialties ?? const [];
+  bool hasFarmSpecialties() => _farmSpecialties != null;
+
   void _initializeFields() {
     _platformFee = castToType<double>(snapshotData['platform_fee']);
     _weightProductDeposit =
         castToType<double>(snapshotData['weight_product_deposit']);
     _platformFeeCap = castToType<double>(snapshotData['platform_fee_cap']);
+    _farmTypes = getStructList(
+      snapshotData['farm_types'],
+      ReferenceItemStructStruct.fromMap,
+    );
+    _farmPractices = getStructList(
+      snapshotData['farm_practices'],
+      ReferenceItemStructStruct.fromMap,
+    );
+    _farmSpecialties = getStructList(
+      snapshotData['farm_specialties'],
+      ReferenceItemStructStruct.fromMap,
+    );
   }
 
   static CollectionReference get collection =>
@@ -91,14 +120,24 @@ class ConfigRecordDocumentEquality implements Equality<ConfigRecord> {
 
   @override
   bool equals(ConfigRecord? e1, ConfigRecord? e2) {
+    const listEquality = ListEquality();
     return e1?.platformFee == e2?.platformFee &&
         e1?.weightProductDeposit == e2?.weightProductDeposit &&
-        e1?.platformFeeCap == e2?.platformFeeCap;
+        e1?.platformFeeCap == e2?.platformFeeCap &&
+        listEquality.equals(e1?.farmTypes, e2?.farmTypes) &&
+        listEquality.equals(e1?.farmPractices, e2?.farmPractices) &&
+        listEquality.equals(e1?.farmSpecialties, e2?.farmSpecialties);
   }
 
   @override
-  int hash(ConfigRecord? e) => const ListEquality()
-      .hash([e?.platformFee, e?.weightProductDeposit, e?.platformFeeCap]);
+  int hash(ConfigRecord? e) => const ListEquality().hash([
+        e?.platformFee,
+        e?.weightProductDeposit,
+        e?.platformFeeCap,
+        const ListEquality().hash(e?.farmTypes),
+        const ListEquality().hash(e?.farmPractices),
+        const ListEquality().hash(e?.farmSpecialties)
+      ]);
 
   @override
   bool isValidKey(Object? o) => o is ConfigRecord;

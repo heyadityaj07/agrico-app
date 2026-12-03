@@ -216,7 +216,7 @@ class _ProductDetailsPageWidgetState extends State<ProductDetailsPageWidget> {
                                           return Icon(
                                             Icons.favorite,
                                             color: FlutterFlowTheme.of(context)
-                                                .tometoRed,
+                                                .orange,
                                             size: 24.0,
                                           );
                                         } else {
@@ -2123,6 +2123,9 @@ class _ProductDetailsPageWidgetState extends State<ProductDetailsPageWidget> {
                                                                       .white,
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .bold,
                                                                   useGoogleFonts:
                                                                       !FlutterFlowTheme.of(
                                                                               context)

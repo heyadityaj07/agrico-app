@@ -11,6 +11,7 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/pages/commancard/commancard_widget.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
@@ -77,7 +78,21 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                   ),
             ),
           ),
-          actions: [],
+          actions: [
+            // Temporary button to seed config/ILSJrepZWwOH8KUWXxQ3; remove after running once.
+            TextButton(
+              onPressed: () async {
+                await actions.seedConfigReferenceLists(context);
+              },
+              child: Text(
+                'Seed Config',
+                style: TextStyle(
+                  color: FlutterFlowTheme.of(context).primarytheme,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ),
+          ],
           centerTitle: false,
           elevation: 0.0,
         ),

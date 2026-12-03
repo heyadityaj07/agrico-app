@@ -2382,13 +2382,22 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                     );
                                                                     for (int loop1Index =
                                                                             0;
-                                                                        loop1Index <=
-                                                                            _model.cartdata!.length -
-                                                                                1;
+                                                                        loop1Index >=
+                                                                                0 &&
+                                                                            loop1Index <=
+                                                                                (_model.cartdata!.length - 1);
                                                                         loop1Index++) {
-                                                                      final currentLoop1Item =
+                                                                      final loop$1Items =
                                                                           _model
-                                                                              .cartdata![loop1Index];
+                                                                              .cartdata;
+                                                                      if (loop$1Items ==
+                                                                              null ||
+                                                                          loop1Index >=
+                                                                              loop$1Items.length)
+                                                                        break;
+                                                                      final currentLoop1Item =
+                                                                          loop$1Items[
+                                                                              loop1Index];
                                                                     }
                                                                     _model.dynamicvendor =
                                                                         await actions

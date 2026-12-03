@@ -1796,14 +1796,19 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                           _model.manifestitem = [];
                                           safeSetState(() {});
                                           for (int loop1Index = 0;
-                                              loop1Index <=
-                                                  containerOrderRecord
-                                                          .orderItems.length -
-                                                      1;
+                                              loop1Index >= 0 &&
+                                                  loop1Index <=
+                                                      (containerOrderRecord
+                                                              .orderItems
+                                                              .length -
+                                                          1);
                                               loop1Index++) {
+                                            final loop$1Items =
+                                                containerOrderRecord.orderItems;
+                                            if (loop1Index >=
+                                                loop$1Items.length) break;
                                             final currentLoop1Item =
-                                                containerOrderRecord
-                                                    .orderItems[loop1Index];
+                                                loop$1Items[loop1Index];
                                             _model.productname =
                                                 await ProductRecord
                                                     .getDocumentOnce(

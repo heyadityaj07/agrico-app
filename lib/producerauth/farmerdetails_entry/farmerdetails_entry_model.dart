@@ -6,6 +6,7 @@ import '/components/selectlocationcomponent_widget.dart';
 import '/components/selectlocationcomponentedit_widget.dart';
 import '/components/upload_widget.dart';
 import '/flutter_flow/flutter_flow_expanded_image_view.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_media_display.dart';
 import '/flutter_flow/flutter_flow_pdf_viewer.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
@@ -185,6 +186,11 @@ class FarmerdetailsEntryModel
 
     return null;
   }
+
+  // Stores action output result for [Firestore Query - Query a collection] action in IconButton widget.
+  FarmsRecord? draftFarm;
+  // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
+  FarmsRecord? draftFarm2;
 
   @override
   void initState(BuildContext context) {

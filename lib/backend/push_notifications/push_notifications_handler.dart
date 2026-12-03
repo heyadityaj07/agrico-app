@@ -90,10 +90,10 @@ class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
   @override
   Widget build(BuildContext context) => _loading
       ? Container(
-          color: Colors.transparent,
+          color: FlutterFlowTheme.of(context).secondaryBackground,
           child: Image.asset(
             'assets/images/Agricou512.png',
-            fit: BoxFit.contain,
+            fit: BoxFit.fitWidth,
           ),
         )
       : widget.child;

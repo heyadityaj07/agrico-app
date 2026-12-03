@@ -2267,11 +2267,6 @@ class _FarmInformationWidgetState extends State<FarmInformationWidget> {
                                                   .CountryPhonePicker(
                                                 width: double.infinity,
                                                 height: 40.0,
-                                                initialCountryCode:
-                                                    FFLocalizations.of(context)
-                                                        .getText(
-                                                  'c9sbinim' /* in */,
-                                                ),
                                                 initialPhoneNumber:
                                                     farmInformationFarmsRecord
                                                         ?.contactPhoneNo,

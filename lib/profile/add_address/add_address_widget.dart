@@ -891,10 +891,6 @@ class _AddAddressWidgetState extends State<AddAddressWidget> {
                                       child: custom_widgets.CountryPhonePicker(
                                         width: double.infinity,
                                         height: 40.0,
-                                        initialCountryCode:
-                                            FFLocalizations.of(context).getText(
-                                          'lilj3agx' /* in */,
-                                        ),
                                         initialPhoneNumber: '',
                                         onPhoneChanged: (phoneNumber) async {
                                           safeSetState(() {});

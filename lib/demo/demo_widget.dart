@@ -121,7 +121,6 @@ class _DemoWidgetState extends State<DemoWidget> {
                   child: custom_widgets.CountryPhonePicker(
                     width: double.infinity,
                     height: 40.0,
-                    initialCountryCode: 'In',
                     initialPhoneNumber: currentPhoneNumber,
                     onPhoneChanged: (phoneNumber) async {},
                   ),

@@ -40,3 +40,5 @@ export '/custom_code/actions/resolve_uber_dispatch_context.dart'
     show resolveUberDispatchContext;
 export '/custom_code/actions/resume_interrupted_checkout.dart'
     show resumeInterruptedCheckout;
+export '/custom_code/actions/seed_config_reference_lists.dart'
+    show seedConfigReferenceLists;

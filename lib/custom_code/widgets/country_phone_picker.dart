@@ -21,14 +21,14 @@ class CountryPhonePicker extends StatefulWidget {
     super.key,
     this.width,
     this.height,
-    required this.initialCountryCode,
+    this.initialCountryCode,
     this.initialPhoneNumber,
     required this.onPhoneChanged,
   });
 
   final double? width;
   final double? height;
-  final String initialCountryCode;
+  final String? initialCountryCode;
   final String? initialPhoneNumber;
   final Future Function(String phoneNumber) onPhoneChanged;
 
@@ -88,9 +88,18 @@ class _CountryPhonePickerState extends State<CountryPhonePicker> {
       }
     }
 
+    final requestedCode = widget.initialCountryCode?.trim().toUpperCase();
+    final locale = WidgetsBinding.instance.platformDispatcher.locale;
+    final localeCode = locale.countryCode?.toUpperCase();
+    final detectedCode = _countries.any((c) => c["code"] == localeCode)
+        ? localeCode
+        : (locale.languageCode.toLowerCase() == "fr" ? "FR" : null);
     final country = _countries.firstWhere(
-      (c) => c["code"] == widget.initialCountryCode.toUpperCase(),
-      orElse: () => _countries.first,
+      (c) => c["code"] == requestedCode && requestedCode!.isNotEmpty,
+      orElse: () => _countries.firstWhere(
+        (c) => c["code"] == detectedCode,
+        orElse: () => _countries.firstWhere((c) => c["code"] == "FR"),
+      ),
     );
 
     _selectedCountry = country["code"];

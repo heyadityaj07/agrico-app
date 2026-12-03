@@ -1,12 +1,14 @@
 import '/auth/base_auth_user_provider.dart';
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/index.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
@@ -397,6 +399,317 @@ class _SelectOptionWidgetState extends State<SelectOptionWidget> {
                           ),
                         ),
                       ),
+                      if (loggedIn)
+                        Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 24.0, 0.0, 0.0),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.max,
+                            mainAxisAlignment:
+                                (FFMainAxisAlignment.start).flutterValue,
+                            crossAxisAlignment:
+                                (FFCrossAxisAlignment.center).flutterValue,
+                            textBaseline: TextBaseline.alphabetic,
+                            children: [
+                              if ((currentUserDocument?.termsAcceptedAt ==
+                                      null) ||
+                                  (currentUserDocument?.privacyAcknowledgedAt ==
+                                      null))
+                                AuthUserStreamWidget(
+                                  builder: (context) => Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.start)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.all(4.0),
+                                        child: Theme(
+                                          data: ThemeData(
+                                            checkboxTheme: CheckboxThemeData(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              materialTapTargetSize:
+                                                  MaterialTapTargetSize
+                                                      .shrinkWrap,
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(4.0),
+                                              ),
+                                            ),
+                                            unselectedWidgetColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .primarytheme,
+                                          ),
+                                          child: Checkbox(
+                                            value: _model
+                                                    .legalTermsAcceptedValue ??=
+                                                false,
+                                            onChanged: (newValue) async {
+                                              safeSetState(() => _model
+                                                      .legalTermsAcceptedValue =
+                                                  newValue!);
+                                            },
+                                            side: (FlutterFlowTheme.of(context)
+                                                        .primarytheme !=
+                                                    null)
+                                                ? BorderSide(
+                                                    width: 2,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primarytheme!,
+                                                  )
+                                                : null,
+                                            activeColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .primarytheme,
+                                            checkColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .info,
+                                          ),
+                                        ),
+                                      ),
+                                      Flexible(
+                                        child: Padding(
+                                          padding: EdgeInsets.all(4.0),
+                                          child: RichText(
+                                            textScaler: MediaQuery.of(context)
+                                                .textScaler,
+                                            text: TextSpan(
+                                              children: [
+                                                TextSpan(
+                                                  text: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    't4tb3rde' /* I agree to the  */,
+                                                  ),
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .textsecondary,
+                                                    fontSize: 13.0,
+                                                  ),
+                                                ),
+                                                TextSpan(
+                                                  text: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    '063xwoc0' /* Terms of Service */,
+                                                  ),
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primarytheme,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 13.0,
+                                                  ),
+                                                  mouseCursor:
+                                                      SystemMouseCursors.click,
+                                                  recognizer:
+                                                      TapGestureRecognizer()
+                                                        ..onTap = () async {
+                                                          context.pushNamed(
+                                                              TermsAndConditionWidget
+                                                                  .routeName);
+                                                        },
+                                                ),
+                                                TextSpan(
+                                                  text: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    'puv72s5a' /*  and acknowledge the  */,
+                                                  ),
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .textsecondary,
+                                                    fontSize: 13.0,
+                                                  ),
+                                                ),
+                                                TextSpan(
+                                                  text: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    'bbf7yj8l' /* Privacy Policy */,
+                                                  ),
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primarytheme,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 13.0,
+                                                  ),
+                                                  mouseCursor:
+                                                      SystemMouseCursors.click,
+                                                  recognizer:
+                                                      TapGestureRecognizer()
+                                                        ..onTap = () async {
+                                                          context.pushNamed(
+                                                              PrivacyPolicyWidget
+                                                                  .routeName);
+                                                        },
+                                                )
+                                              ],
+                                              style:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .override(
+                                                        fontFamily:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMediumFamily,
+                                                        fontSize: 13.0,
+                                                        letterSpacing: 0.0,
+                                                        useGoogleFonts:
+                                                            !FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMediumIsCustom,
+                                                      ),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ),
+                                      ),
+                                    ].divide(SizedBox(width: 8.0)),
+                                  ),
+                                ),
+                              if ((_model.type == 'producer') &&
+                                  (currentUserDocument
+                                          ?.producerTermsAcceptedAt ==
+                                      null))
+                                AuthUserStreamWidget(
+                                  builder: (context) => Row(
+                                    mainAxisSize: MainAxisSize.max,
+                                    mainAxisAlignment:
+                                        (FFMainAxisAlignment.start)
+                                            .flutterValue,
+                                    crossAxisAlignment:
+                                        (FFCrossAxisAlignment.center)
+                                            .flutterValue,
+                                    textBaseline: TextBaseline.alphabetic,
+                                    children: [
+                                      Padding(
+                                        padding: EdgeInsets.all(4.0),
+                                        child: Theme(
+                                          data: ThemeData(
+                                            checkboxTheme: CheckboxThemeData(
+                                              visualDensity:
+                                                  VisualDensity.compact,
+                                              materialTapTargetSize:
+                                                  MaterialTapTargetSize
+                                                      .shrinkWrap,
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(4.0),
+                                              ),
+                                            ),
+                                            unselectedWidgetColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .primarytheme,
+                                          ),
+                                          child: Checkbox(
+                                            value: _model
+                                                    .producerTermsAcceptedValue ??=
+                                                false,
+                                            onChanged: (newValue) async {
+                                              safeSetState(() => _model
+                                                      .producerTermsAcceptedValue =
+                                                  newValue!);
+                                            },
+                                            side: (FlutterFlowTheme.of(context)
+                                                        .primarytheme !=
+                                                    null)
+                                                ? BorderSide(
+                                                    width: 2,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primarytheme!,
+                                                  )
+                                                : null,
+                                            activeColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .primarytheme,
+                                            checkColor:
+                                                FlutterFlowTheme.of(context)
+                                                    .info,
+                                          ),
+                                        ),
+                                      ),
+                                      Flexible(
+                                        child: Padding(
+                                          padding: EdgeInsets.all(4.0),
+                                          child: RichText(
+                                            textScaler: MediaQuery.of(context)
+                                                .textScaler,
+                                            text: TextSpan(
+                                              children: [
+                                                TextSpan(
+                                                  text: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    'dxf4hz0k' /* I agree to the Producer  */,
+                                                  ),
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .textsecondary,
+                                                    fontSize: 13.0,
+                                                  ),
+                                                ),
+                                                TextSpan(
+                                                  text: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    'td2dg0cf' /* Terms & Conditions */,
+                                                  ),
+                                                  style: TextStyle(
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primarytheme,
+                                                    fontWeight: FontWeight.bold,
+                                                    fontSize: 13.0,
+                                                  ),
+                                                  mouseCursor:
+                                                      SystemMouseCursors.click,
+                                                  recognizer:
+                                                      TapGestureRecognizer()
+                                                        ..onTap = () async {
+                                                          context.pushNamed(
+                                                              ProducerTermWidget
+                                                                  .routeName);
+                                                        },
+                                                )
+                                              ],
+                                              style:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMedium
+                                                      .override(
+                                                        fontFamily:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMediumFamily,
+                                                        fontSize: 13.0,
+                                                        letterSpacing: 0.0,
+                                                        useGoogleFonts:
+                                                            !FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMediumIsCustom,
+                                                      ),
+                                            ),
+                                            textAlign: TextAlign.center,
+                                          ),
+                                        ),
+                                      ),
+                                    ].divide(SizedBox(width: 8.0)),
+                                  ),
+                                ),
+                            ].divide(SizedBox(height: 8.0)),
+                          ),
+                        ),
                       Padding(
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 57.0, 0.0, 0.0),
@@ -413,18 +726,95 @@ class _SelectOptionWidgetState extends State<SelectOptionWidget> {
                                 if (_shouldSetState) safeSetState(() {});
                                 return;
                               }
+                              if (((currentUserDocument?.termsAcceptedAt ==
+                                          null) ||
+                                      (currentUserDocument
+                                              ?.privacyAcknowledgedAt ==
+                                          null)) &&
+                                  !_model.legalTermsAcceptedValue!) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        enText:
+                                            'Please accept the Terms of Service and Privacy Policy to continue.',
+                                        frText:
+                                            'Veuillez accepter les Conditions d\'utilisation et la Politique de confidentialité pour continuer.',
+                                      ),
+                                      style: TextStyle(
+                                        color: FlutterFlowTheme.of(context)
+                                            .alternate,
+                                      ),
+                                    ),
+                                    duration: Duration(milliseconds: 4000),
+                                    backgroundColor:
+                                        FlutterFlowTheme.of(context).orange,
+                                  ),
+                                );
+                                if (_shouldSetState) safeSetState(() {});
+                                return;
+                              }
+                              if ((_model.type == 'producer') &&
+                                  (currentUserDocument
+                                          ?.producerTermsAcceptedAt ==
+                                      null) &&
+                                  !_model.producerTermsAcceptedValue!) {
+                                ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                    content: Text(
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        enText:
+                                            'Please accept the Producer Terms & Conditions to continue.',
+                                        frText:
+                                            'Veuillez accepter les Conditions générales Producteur pour continuer.',
+                                      ),
+                                      style: TextStyle(
+                                        color: FlutterFlowTheme.of(context)
+                                            .alternate,
+                                      ),
+                                    ),
+                                    duration: Duration(milliseconds: 4000),
+                                    backgroundColor:
+                                        FlutterFlowTheme.of(context).orange,
+                                  ),
+                                );
+                                if (_shouldSetState) safeSetState(() {});
+                                return;
+                              }
 
                               await currentUserReference!
                                   .update(createUsersRecordData(
                                 role: _model.type,
                               ));
-                              if (valueOrDefault(
-                                      currentUserDocument?.role, '') ==
-                                  'producer') {
+                              if ((currentUserDocument?.termsAcceptedAt ==
+                                      null) ||
+                                  (currentUserDocument?.privacyAcknowledgedAt ==
+                                      null)) {
+                                await currentUserReference!
+                                    .update(createUsersRecordData(
+                                  termsAcceptedAt: getCurrentTimestamp,
+                                  termsVersion: '2026-09-20',
+                                  privacyAcknowledgedAt: getCurrentTimestamp,
+                                  privacyVersion: '2026-09-20',
+                                ));
+                              }
+                              if (_model.type == 'producer') {
                                 await currentUserReference!
                                     .update(createUsersRecordData(
                                   subscriptionPlanName: 'Free Trial',
                                 ));
+                                if (currentUserDocument
+                                        ?.producerTermsAcceptedAt ==
+                                    null) {
+                                  await currentUserReference!
+                                      .update(createUsersRecordData(
+                                    producerTermsAcceptedAt:
+                                        getCurrentTimestamp,
+                                    producerTermsVersion: '2026-09-20',
+                                  ));
+                                }
 
                                 var farmsRecordReference =
                                     FarmsRecord.collection.doc();
@@ -433,12 +823,14 @@ class _SelectOptionWidgetState extends State<SelectOptionWidget> {
                                   userRef: currentUserReference,
                                   approvalStatus: false,
                                   createdAt: getCurrentTimestamp,
+                                  registrationCompleted: false,
                                 ));
                                 _model.fams = FarmsRecord.getDocumentFromData(
                                     createFarmsRecordData(
                                       userRef: currentUserReference,
                                       approvalStatus: false,
                                       createdAt: getCurrentTimestamp,
+                                      registrationCompleted: false,
                                     ),
                                     farmsRecordReference);
                                 _shouldSetState = true;
@@ -446,9 +838,7 @@ class _SelectOptionWidgetState extends State<SelectOptionWidget> {
                                 context
                                     .goNamed(FarmerOnbordingWidget.routeName);
                               } else {
-                                if (valueOrDefault(
-                                        currentUserDocument?.role, '') ==
-                                    'consumer') {
+                                if (_model.type == 'consumer') {
                                   context.goNamed(HomePageWidget.routeName);
                                 }
                               }
@@ -457,7 +847,7 @@ class _SelectOptionWidgetState extends State<SelectOptionWidget> {
                                 SnackBar(
                                   content: Text(
                                     FFLocalizations.of(context).getVariableText(
-                                      enText: 'Please Selcet Your Type',
+                                      enText: 'Please Select Your Type',
                                       frText:
                                           'Veuillez sélectionner votre type',
                                     ),
@@ -468,7 +858,7 @@ class _SelectOptionWidgetState extends State<SelectOptionWidget> {
                                   ),
                                   duration: Duration(milliseconds: 4000),
                                   backgroundColor:
-                                      FlutterFlowTheme.of(context).primarytheme,
+                                      FlutterFlowTheme.of(context).orange,
                                 ),
                               );
                             }
@@ -502,6 +892,32 @@ class _SelectOptionWidgetState extends State<SelectOptionWidget> {
                           ),
                         ),
                       ),
+                      if (loggedIn)
+                        FFButtonWidget(
+                          onPressed: () async {
+                            GoRouter.of(context).prepareAuthEvent();
+                            await authManager.signOut();
+                            GoRouter.of(context).clearRedirectLocation();
+
+                            context.goNamedAuth(
+                                LoginpageWidget.routeName, context.mounted);
+                          },
+                          text: FFLocalizations.of(context).getText(
+                            'p5q3eve9' /* Switch account */,
+                          ),
+                          options: FFButtonOptions(
+                            padding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            iconPadding: EdgeInsetsDirectional.fromSTEB(
+                                0.0, 0.0, 0.0, 0.0),
+                            color: Colors.transparent,
+                            textStyle: TextStyle(
+                              color: FlutterFlowTheme.of(context).textsecondary,
+                            ),
+                            elevation: 0.0,
+                            borderRadius: BorderRadius.circular(8.0),
+                          ),
+                        ),
                     ].addToEnd(SizedBox(height: 50.0)),
                   ),
                 ),

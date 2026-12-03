@@ -454,15 +454,12 @@ class _ScaduleWidgetState extends State<ScaduleWidget> {
                                             width: 100.0,
                                             height: 156.0,
                                             decoration: BoxDecoration(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryBackground,
+                                              color: Color(0xFFFFFCF6),
                                               borderRadius:
-                                                  BorderRadius.circular(12.0),
+                                                  BorderRadius.circular(16.0),
                                               border: Border.all(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .boderdivder,
+                                                color: Color(0xFFE5DFD0),
+                                                width: 1.0,
                                               ),
                                             ),
                                             child: Column(
@@ -568,17 +565,6 @@ class _ScaduleWidgetState extends State<ScaduleWidget> {
                                                     ),
                                                   ],
                                                 ),
-                                                ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          0.0),
-                                                  child: Image.asset(
-                                                    'assets/images/doc1.png',
-                                                    width: double.infinity,
-                                                    height: 80.0,
-                                                    fit: BoxFit.fill,
-                                                  ),
-                                                ),
                                               ],
                                             ),
                                           ),
@@ -588,15 +574,12 @@ class _ScaduleWidgetState extends State<ScaduleWidget> {
                                             width: 100.0,
                                             height: 156.0,
                                             decoration: BoxDecoration(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryBackground,
+                                              color: Color(0xFFFFFCF6),
                                               borderRadius:
-                                                  BorderRadius.circular(12.0),
+                                                  BorderRadius.circular(16.0),
                                               border: Border.all(
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .boderdivder,
+                                                color: Color(0xFFE5DFD0),
+                                                width: 1.0,
                                               ),
                                             ),
                                             child: Column(
@@ -701,17 +684,6 @@ class _ScaduleWidgetState extends State<ScaduleWidget> {
                                                       ),
                                                     ),
                                                   ],
-                                                ),
-                                                ClipRRect(
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          0.0),
-                                                  child: Image.asset(
-                                                    'assets/images/yellowdoc.png',
-                                                    width: double.infinity,
-                                                    height: 80.0,
-                                                    fit: BoxFit.fill,
-                                                  ),
                                                 ),
                                               ],
                                             ),

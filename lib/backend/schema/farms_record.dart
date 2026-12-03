@@ -191,6 +191,11 @@ class FarmsRecord extends FirestoreRecord {
   int get reviewCount => _reviewCount ?? 0;
   bool hasReviewCount() => _reviewCount != null;
 
+  // "registrationCompleted" field.
+  bool? _registrationCompleted;
+  bool get registrationCompleted => _registrationCompleted ?? false;
+  bool hasRegistrationCompleted() => _registrationCompleted != null;
+
   void _initializeFields() {
     _farmProfilePhoto = snapshotData['farm_profile_photo'] as String?;
     _farmPhotos = getDataList(snapshotData['farm_photos']);
@@ -240,6 +245,7 @@ class FarmsRecord extends FirestoreRecord {
     _farmAddress = snapshotData['farm_address'] as String?;
     _averageRating = castToType<double>(snapshotData['average_rating']);
     _reviewCount = castToType<int>(snapshotData['review_count']);
+    _registrationCompleted = snapshotData['registrationCompleted'] as bool?;
   }
 
   static CollectionReference get collection =>
@@ -304,6 +310,7 @@ Map<String, dynamic> createFarmsRecordData({
   String? farmAddress,
   double? averageRating,
   int? reviewCount,
+  bool? registrationCompleted,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -336,6 +343,7 @@ Map<String, dynamic> createFarmsRecordData({
       'farm_address': farmAddress,
       'average_rating': averageRating,
       'review_count': reviewCount,
+      'registrationCompleted': registrationCompleted,
     }.withoutNulls,
   );
 
@@ -395,7 +403,8 @@ class FarmsRecordDocumentEquality implements Equality<FarmsRecord> {
         e1?.agricooDelivery == e2?.agricooDelivery &&
         e1?.farmAddress == e2?.farmAddress &&
         e1?.averageRating == e2?.averageRating &&
-        e1?.reviewCount == e2?.reviewCount;
+        e1?.reviewCount == e2?.reviewCount &&
+        e1?.registrationCompleted == e2?.registrationCompleted;
   }
 
   @override
@@ -433,7 +442,8 @@ class FarmsRecordDocumentEquality implements Equality<FarmsRecord> {
         e?.agricooDelivery,
         e?.farmAddress,
         e?.averageRating,
-        e?.reviewCount
+        e?.reviewCount,
+        e?.registrationCompleted
       ]);
 
   @override

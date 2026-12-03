@@ -1745,7 +1745,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                                                                     } else {
                                                                                       return Icon(
                                                                                         Icons.favorite_border,
-                                                                                        color: FlutterFlowTheme.of(context).tometoRed,
+                                                                                        color: FlutterFlowTheme.of(context).orange,
                                                                                         size: 24.0,
                                                                                       );
                                                                                     }
@@ -2410,7 +2410,7 @@ class _SearchWidgetState extends State<SearchWidget> {
                                                         color:
                                                             FlutterFlowTheme.of(
                                                                     context)
-                                                                .tometoRed,
+                                                                .orange,
                                                         size: 15.0,
                                                       ),
                                                     ),

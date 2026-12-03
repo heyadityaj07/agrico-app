@@ -1071,6 +1071,7 @@ class _WeightBalanceWidgetState extends State<WeightBalanceWidget> {
                                                   FlutterFlowTheme.of(context)
                                                       .alternate,
                                               letterSpacing: 0.0,
+                                              fontWeight: FontWeight.bold,
                                               useGoogleFonts:
                                                   !FlutterFlowTheme.of(context)
                                                       .titleSmallIsCustom,

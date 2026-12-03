@@ -924,10 +924,6 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                       child: custom_widgets.CountryPhonePicker(
                                         width: double.infinity,
                                         height: 40.0,
-                                        initialCountryCode:
-                                            FFLocalizations.of(context).getText(
-                                          'h0oq0h51' /* in */,
-                                        ),
                                         initialPhoneNumber:
                                             FFAppState().phonnumber,
                                         onPhoneChanged: (phoneNumber) async {
