@@ -134,7 +134,6 @@ final parametersBuilderMap =
           'product': getParameter<DocumentReference>(data, 'product'),
         },
       ),
-  'mapsPage': ParameterData.none(),
   'farmProfile': (data) async => ParameterData(
         allParams: {
           'farm': getParameter<DocumentReference>(data, 'farm'),
@@ -241,21 +240,12 @@ final parametersBuilderMap =
           'farmRef': getParameter<DocumentReference>(data, 'farmRef'),
         },
       ),
-  'selectOptionCopy': ParameterData.none(),
-  'checkoutCopy': (data) async => ParameterData(
-        allParams: {
-          'vouchercode': getParameter<String>(data, 'vouchercode'),
-          'note': getParameter<String>(data, 'note'),
-          'tip': getParameter<double>(data, 'tip'),
-        },
-      ),
   'ProducerTerm': ParameterData.none(),
   'WeightBalance': (data) async => ParameterData(
         allParams: {
           'orderRef': getParameter<DocumentReference>(data, 'orderRef'),
         },
       ),
-  'HomePageCopy': ParameterData.none(),
 };
 
 Map<String, dynamic> getInitialParameterData(Map<String, dynamic> data) {

@@ -873,93 +873,172 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                           Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 16.0, 0.0, 0.0),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.max,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1.0, -1.0),
-                                  child: Text(
-                                    FFLocalizations.of(context).getText(
-                                      'ffyxrjk0' /* Product category */,
-                                    ),
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          fontFamily:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMediumFamily,
-                                          color: FlutterFlowTheme.of(context)
-                                              .textprimary,
-                                          letterSpacing: 0.0,
-                                          useGoogleFonts:
-                                              !FlutterFlowTheme.of(context)
-                                                  .bodyMediumIsCustom,
+                            child: StreamBuilder<List<FarmsRecord>>(
+                              stream: queryFarmsRecord(
+                                queryBuilder: (farmsRecord) =>
+                                    farmsRecord.where(
+                                  'user_ref',
+                                  isEqualTo: currentUserReference,
+                                ),
+                                singleRecord: true,
+                              ),
+                              builder: (context, snapshot) {
+                                // Customize what your widget looks like when it's loading.
+                                if (!snapshot.hasData) {
+                                  return Center(
+                                    child: SizedBox(
+                                      width: 50,
+                                      height: 50,
+                                      child: CircularProgressIndicator(
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                          Colors.transparent,
                                         ),
-                                  ),
-                                ),
-                                FlutterFlowDropDown<String>(
-                                  controller: _model
-                                          .prodcutCategoryDropDownValueController ??=
-                                      FormFieldController<String>(
-                                    _model.prodcutCategoryDropDownValue ??=
-                                        containerProductRecord.category,
-                                  ),
-                                  options: [
-                                    FFLocalizations.of(context).getText(
-                                      '6yan6mqr' /* Fruits */,
-                                    ),
-                                    FFLocalizations.of(context).getText(
-                                      '8w14lqpa' /* Vegetables */,
-                                    ),
-                                    FFLocalizations.of(context).getText(
-                                      'eh8jkxwi' /* Meat */,
-                                    ),
-                                    FFLocalizations.of(context).getText(
-                                      'yhh39ukz' /* Milk */,
-                                    ),
-                                    FFLocalizations.of(context).getText(
-                                      '702t5u2c' /* Grains */,
-                                    )
-                                  ],
-                                  onChanged: (val) => safeSetState(() => _model
-                                      .prodcutCategoryDropDownValue = val),
-                                  width: double.infinity,
-                                  height: 40.0,
-                                  textStyle: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        fontFamily: FlutterFlowTheme.of(context)
-                                            .bodyMediumFamily,
-                                        letterSpacing: 0.0,
-                                        useGoogleFonts:
-                                            !FlutterFlowTheme.of(context)
-                                                .bodyMediumIsCustom,
                                       ),
-                                  hintText: FFLocalizations.of(context).getText(
-                                    'yt980wlm' /* product category */,
-                                  ),
-                                  icon: Icon(
-                                    Icons.keyboard_arrow_down_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryText,
-                                    size: 24.0,
-                                  ),
-                                  fillColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                  elevation: 2.0,
-                                  borderColor:
-                                      FlutterFlowTheme.of(context).boderdivder,
-                                  borderWidth: 0.0,
-                                  borderRadius: 8.0,
-                                  margin: EdgeInsetsDirectional.fromSTEB(
-                                      12.0, 0.0, 12.0, 0.0),
-                                  hidesUnderline: true,
-                                  isOverButton: false,
-                                  isSearchable: false,
-                                  isMultiSelect: false,
-                                ),
-                              ].divide(SizedBox(height: 8.0)),
+                                    ),
+                                  );
+                                }
+                                List<FarmsRecord> columnFarmsRecordList =
+                                    snapshot.data!;
+                                // Return an empty Container when the item does not exist.
+                                if (snapshot.data!.isEmpty) {
+                                  return Container();
+                                }
+                                final columnFarmsRecord =
+                                    columnFarmsRecordList.isNotEmpty
+                                        ? columnFarmsRecordList.first
+                                        : null;
+
+                                return Column(
+                                  mainAxisSize: MainAxisSize.max,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Align(
+                                      alignment:
+                                          AlignmentDirectional(-1.0, -1.0),
+                                      child: Text(
+                                        FFLocalizations.of(context).getText(
+                                          'ffyxrjk0' /* Product category */,
+                                        ),
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .textprimary,
+                                              letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
+                                            ),
+                                      ),
+                                    ),
+                                    StreamBuilder<List<ConfigRecord>>(
+                                      stream: queryConfigRecord(
+                                        singleRecord: true,
+                                      ),
+                                      builder: (context, snapshot) {
+                                        // Customize what your widget looks like when it's loading.
+                                        if (!snapshot.hasData) {
+                                          return Center(
+                                            child: SizedBox(
+                                              width: 50,
+                                              height: 50,
+                                              child: CircularProgressIndicator(
+                                                valueColor:
+                                                    AlwaysStoppedAnimation<
+                                                        Color>(
+                                                  Colors.transparent,
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                        List<ConfigRecord>
+                                            prodcutCategoryDropDownConfigRecordList =
+                                            snapshot.data!;
+                                        // Return an empty Container when the item does not exist.
+                                        if (snapshot.data!.isEmpty) {
+                                          return Container();
+                                        }
+                                        final prodcutCategoryDropDownConfigRecord =
+                                            prodcutCategoryDropDownConfigRecordList
+                                                    .isNotEmpty
+                                                ? prodcutCategoryDropDownConfigRecordList
+                                                    .first
+                                                : null;
+
+                                        return FlutterFlowDropDown<String>(
+                                          controller: _model
+                                                  .prodcutCategoryDropDownValueController ??=
+                                              FormFieldController<String>(
+                                            _model.prodcutCategoryDropDownValue ??=
+                                                containerProductRecord
+                                                    .categoryId,
+                                          ),
+                                          options: List<String>.from(
+                                              prodcutCategoryDropDownConfigRecord!
+                                                  .farmSpecialties
+                                                  .map((e) => e.id)
+                                                  .toList()),
+                                          optionLabels:
+                                              prodcutCategoryDropDownConfigRecord!
+                                                  .farmSpecialties
+                                                  .map((e) => e.en)
+                                                  .toList(),
+                                          onChanged: (val) => safeSetState(() =>
+                                              _model.prodcutCategoryDropDownValue =
+                                                  val),
+                                          width: double.infinity,
+                                          height: 40.0,
+                                          textStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .bodyMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
+                                              ),
+                                          hintText: FFLocalizations.of(context)
+                                              .getText(
+                                            'yt980wlm' /* product category */,
+                                          ),
+                                          icon: Icon(
+                                            Icons.keyboard_arrow_down_rounded,
+                                            color: FlutterFlowTheme.of(context)
+                                                .secondaryText,
+                                            size: 24.0,
+                                          ),
+                                          fillColor:
+                                              FlutterFlowTheme.of(context)
+                                                  .secondaryBackground,
+                                          elevation: 2.0,
+                                          borderColor:
+                                              FlutterFlowTheme.of(context)
+                                                  .boderdivder,
+                                          borderWidth: 0.0,
+                                          borderRadius: 8.0,
+                                          margin:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  12.0, 0.0, 12.0, 0.0),
+                                          hidesUnderline: true,
+                                          isOverButton: false,
+                                          isSearchable: false,
+                                          isMultiSelect: false,
+                                        );
+                                      },
+                                    ),
+                                  ].divide(SizedBox(height: 8.0)),
+                                );
+                              },
                             ),
                           ),
                           Column(
@@ -1862,8 +1941,7 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     custom_widgets.LocalizedMultiSelectWidget(
                                       width: double.infinity,
                                       height: 70.0,
-                                      options: functions.productbadges(
-                                          _model.prodcutCategoryDropDownValue!),
+                                      options: functions.productbadges(''),
                                       selectedOptions: _model.selectedbedge,
                                       onChanged: (value) async {
                                         _model.selectedbedge =
@@ -1922,30 +2000,26 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                   flex: 2,
                                   child: FFButtonWidget(
                                     onPressed: () async {
+                                      if (!containerProductRecord
+                                              .isVariableWeight &&
+                                          (_model.unitDropDownValue == null ||
+                                              _model.unitDropDownValue == '')) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'Select a unit',
+                                              style: TextStyle(),
+                                            ),
+                                            duration:
+                                                Duration(milliseconds: 4000),
+                                          ),
+                                        );
+                                        return;
+                                      }
                                       if (_model.formKey.currentState == null ||
                                           !_model.formKey.currentState!
                                               .validate()) {
-                                        return;
-                                      }
-                                      if (_model.unitDropDownValue == null) {
-                                        await showDialog(
-                                          context: context,
-                                          builder: (alertDialogContext) {
-                                            return AlertDialog(
-                                              title: Text('Alert'),
-                                              content:
-                                                  Text('Please select unit'),
-                                              actions: [
-                                                TextButton(
-                                                  onPressed: () =>
-                                                      Navigator.pop(
-                                                          alertDialogContext),
-                                                  child: Text('Ok'),
-                                                ),
-                                              ],
-                                            );
-                                          },
-                                        );
                                         return;
                                       }
 
@@ -1958,9 +2032,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                               _model.textController2.text,
                                           batchInformation:
                                               _model.textController4.text,
-                                          price: double.tryParse(
-                                              _model.textController5.text),
-                                          unit: _model.unitDropDownValue,
+                                          price: containerProductRecord
+                                                  .isVariableWeight
+                                              ? containerProductRecord.price
+                                              : double.tryParse(
+                                                  _model.textController5.text),
+                                          unit: containerProductRecord
+                                                  .isVariableWeight
+                                              ? containerProductRecord.unit
+                                              : _model.unitDropDownValue,
                                           category: _model
                                               .prodcutCategoryDropDownValue,
                                           totalStock: int.tryParse(
@@ -1990,6 +2070,8 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                           stockQuantity: int.tryParse(
                                               _model.textController3.text),
                                           approvalStatus: false,
+                                          categoryId: _model
+                                              .prodcutCategoryDropDownValue,
                                         ),
                                         ...mapToFirestore(
                                           {

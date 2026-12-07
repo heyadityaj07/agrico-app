@@ -5,6 +5,7 @@ import '/components/data_load_widget.dart';
 import '/components/selectlocationcomponent_widget.dart';
 import '/components/selectlocationcomponentedit_widget.dart';
 import '/components/upload_widget.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_expanded_image_view.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_media_display.dart';
@@ -13,9 +14,11 @@ import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_video_player.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
 import '/profile/log_out/log_out_widget.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'farmerdetails_entry_widget.dart' show FarmerdetailsEntryWidget;
@@ -89,22 +92,16 @@ class FarmerdetailsEntryModel
     return null;
   }
 
+  // State field(s) for type widget.
+  List<String>? typeValue;
+  FormFieldController<List<String>>? typeValueController;
+  // State field(s) for otherFarmTypeTextField widget.
+  FocusNode? otherFarmTypeTextFieldFocusNode;
+  TextEditingController? otherFarmTypeTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      otherFarmTypeTextFieldTextControllerValidator;
   // State field(s) for TextField widget.
   FocusNode? textFieldFocusNode1;
-  TextEditingController? textController2;
-  String? Function(BuildContext, String?)? textController2Validator;
-  String? _textController2Validator(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return FFLocalizations.of(context).getText(
-        '11mnlajr' /*  farm type is required */,
-      );
-    }
-
-    return null;
-  }
-
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode2;
   TextEditingController? textController3;
   String? Function(BuildContext, String?)? textController3Validator;
   String? _textController3Validator(BuildContext context, String? val) {
@@ -118,7 +115,7 @@ class FarmerdetailsEntryModel
   }
 
   // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode3;
+  FocusNode? textFieldFocusNode2;
   TextEditingController? textController4;
   String? Function(BuildContext, String?)? textController4Validator;
   String? _textController4Validator(BuildContext context, String? val) {
@@ -132,7 +129,7 @@ class FarmerdetailsEntryModel
   }
 
   // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode4;
+  FocusNode? textFieldFocusNode3;
   TextEditingController? textController5;
   String? Function(BuildContext, String?)? textController5Validator;
   String? _textController5Validator(BuildContext context, String? val) {
@@ -145,36 +142,24 @@ class FarmerdetailsEntryModel
     return null;
   }
 
+  // State field(s) for speciality widget.
+  List<String>? specialityValue;
+  FormFieldController<List<String>>? specialityValueController;
+  // State field(s) for otherFarmSpecialtyTextField widget.
+  FocusNode? otherFarmSpecialtyTextFieldFocusNode;
+  TextEditingController? otherFarmSpecialtyTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      otherFarmSpecialtyTextFieldTextControllerValidator;
+  // State field(s) for practice widget.
+  List<String>? practiceValue;
+  FormFieldController<List<String>>? practiceValueController;
+  // State field(s) for otherFarmPracticeTextField widget.
+  FocusNode? otherFarmPracticeTextFieldFocusNode;
+  TextEditingController? otherFarmPracticeTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      otherFarmPracticeTextFieldTextControllerValidator;
   // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode5;
-  TextEditingController? textController6;
-  String? Function(BuildContext, String?)? textController6Validator;
-  String? _textController6Validator(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return FFLocalizations.of(context).getText(
-        'l45bt6ad' /* farm specialities is required */,
-      );
-    }
-
-    return null;
-  }
-
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode6;
-  TextEditingController? textController7;
-  String? Function(BuildContext, String?)? textController7Validator;
-  String? _textController7Validator(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return FFLocalizations.of(context).getText(
-        'niinh2sx' /*  farm practices  is required */,
-      );
-    }
-
-    return null;
-  }
-
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode7;
+  FocusNode? textFieldFocusNode4;
   TextEditingController? textController8;
   String? Function(BuildContext, String?)? textController8Validator;
   String? _textController8Validator(BuildContext context, String? val) {
@@ -195,12 +180,9 @@ class FarmerdetailsEntryModel
   @override
   void initState(BuildContext context) {
     farmNameTextControllerValidator = _farmNameTextControllerValidator;
-    textController2Validator = _textController2Validator;
     textController3Validator = _textController3Validator;
     textController4Validator = _textController4Validator;
     textController5Validator = _textController5Validator;
-    textController6Validator = _textController6Validator;
-    textController7Validator = _textController7Validator;
     textController8Validator = _textController8Validator;
   }
 
@@ -209,25 +191,25 @@ class FarmerdetailsEntryModel
     farmNameFocusNode?.dispose();
     farmNameTextController?.dispose();
 
-    textFieldFocusNode1?.dispose();
-    textController2?.dispose();
+    otherFarmTypeTextFieldFocusNode?.dispose();
+    otherFarmTypeTextFieldTextController?.dispose();
 
-    textFieldFocusNode2?.dispose();
+    textFieldFocusNode1?.dispose();
     textController3?.dispose();
 
-    textFieldFocusNode3?.dispose();
+    textFieldFocusNode2?.dispose();
     textController4?.dispose();
 
-    textFieldFocusNode4?.dispose();
+    textFieldFocusNode3?.dispose();
     textController5?.dispose();
 
-    textFieldFocusNode5?.dispose();
-    textController6?.dispose();
+    otherFarmSpecialtyTextFieldFocusNode?.dispose();
+    otherFarmSpecialtyTextFieldTextController?.dispose();
 
-    textFieldFocusNode6?.dispose();
-    textController7?.dispose();
+    otherFarmPracticeTextFieldFocusNode?.dispose();
+    otherFarmPracticeTextFieldTextController?.dispose();
 
-    textFieldFocusNode7?.dispose();
+    textFieldFocusNode4?.dispose();
     textController8?.dispose();
   }
 }

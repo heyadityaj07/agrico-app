@@ -39,3 +39,7 @@ export '/custom_code/functions/is_weight_outside_range.dart';
 export '/custom_code/functions/total_order_balance.dart';
 export '/custom_code/functions/order_total_with_balance.dart';
 export '/custom_code/functions/get_refund_status_message.dart';
+export '/custom_code/functions/farm_matches_map_filters.dart';
+export '/custom_code/functions/map_reference_ids.dart';
+export '/custom_code/functions/map_filter_has_value.dart';
+export '/custom_code/functions/map_reference_labels.dart';

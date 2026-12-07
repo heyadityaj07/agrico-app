@@ -32,6 +32,9 @@ class Mapcomponenet extends StatefulWidget {
     required this.routwidget,
     this.selectedCategory,
     this.selectedFarmingMethods,
+    this.selectedFarmTypes = const [],
+    this.selectedFarmSpecialties = const [],
+    this.selectedFarmPractices = const [],
     required this.filter,
   });
 
@@ -43,6 +46,9 @@ class Mapcomponenet extends StatefulWidget {
   final Widget Function() routwidget;
   final String? selectedCategory;
   final List<String>? selectedFarmingMethods;
+  final List<String> selectedFarmTypes;
+  final List<String> selectedFarmSpecialties;
+  final List<String> selectedFarmPractices;
   final Widget Function() filter;
 
   @override
@@ -59,11 +65,40 @@ class _MapcomponenetState extends State<Mapcomponenet> {
   final TextEditingController _searchController = TextEditingController();
 
   Map<String, google_maps.BitmapDescriptor> _customMarkers = {};
+  List<ReferenceItemStructStruct> _farmTypes = [];
 
   @override
   void initState() {
     super.initState();
+    _loadConfig();
     _initLocation();
+  }
+
+  Future<void> _loadConfig() async {
+    final records = await queryConfigRecordOnce(singleRecord: true);
+    if (mounted && records.isNotEmpty) {
+      setState(() => _farmTypes = records.first.farmTypes);
+    }
+  }
+
+  String _farmTypeLabel(FarmsRecord farm) {
+    final french =
+        FFLocalizations.of(context).languageCode.toLowerCase().startsWith('fr');
+    final ids = farm.farmTypeIds;
+    final labels = <String>[];
+    for (final id in ids) {
+      for (final item in _farmTypes) {
+        if (item.id == id) {
+          final label =
+              french ? (item.fr.isNotEmpty ? item.fr : item.en) : item.en;
+          if (label.isNotEmpty) labels.add(label);
+          break;
+        }
+      }
+    }
+    if (labels.isNotEmpty) return labels.join(', ');
+    if (farm.farmType.isNotEmpty) return farm.farmType;
+    return french ? 'Ferme' : 'Farm';
   }
 
   @override
@@ -207,7 +242,7 @@ class _MapcomponenetState extends State<Mapcomponenet> {
     return widget.farms!.where((farm) {
       final nameMatch = farm.farmName.toLowerCase().contains(query);
       final stateMatch = farm.state.toLowerCase().contains(query);
-      final typeMatch = farm.farmType.toLowerCase().contains(query);
+      final typeMatch = _farmTypeLabel(farm).toLowerCase().contains(query);
       final aboutMatch = farm.aboutFarm.toLowerCase().contains(query);
       return nameMatch || stateMatch || typeMatch || aboutMatch;
     }).toList();
@@ -222,20 +257,15 @@ class _MapcomponenetState extends State<Mapcomponenet> {
               LatLng(f.farmLocation!.latitude, f.farmLocation!.longitude),
               mapCenter!);
           bool isWithinDistance = dist <= widget.defaultRadius;
-          bool matchesCategory = (widget.selectedCategory == null ||
-              widget.selectedCategory == '' ||
-              f.farmType == widget.selectedCategory);
-          bool matchesFarmingMethod = true;
-          if (widget.selectedFarmingMethods != null &&
-              widget.selectedFarmingMethods!.isNotEmpty) {
-            var farmMethods = f.farmingMethod
-                .toList()
-                .map((e) => e.trim().toLowerCase())
-                .toList();
-            matchesFarmingMethod = widget.selectedFarmingMethods!.every(
-                (selected) => farmMethods.contains(selected.toLowerCase()));
-          }
-          return isWithinDistance && matchesCategory && matchesFarmingMethod;
+          final matchesFilters = farmMatchesMapFilters(
+            f.farmTypeIds,
+            f.farmSpecialtyIds,
+            f.farmPracticeIds,
+            widget.selectedFarmTypes,
+            widget.selectedFarmSpecialties,
+            widget.selectedFarmPractices,
+          );
+          return isWithinDistance && matchesFilters;
         }).toList() ??
         [];
 
@@ -386,9 +416,7 @@ class _MapcomponenetState extends State<Mapcomponenet> {
                                     subtitle: Text(
                                       farm.state.isNotEmpty
                                           ? farm.state
-                                          : (farm.farmType.isNotEmpty
-                                              ? farm.farmType
-                                              : 'Farm'),
+                                          : _farmTypeLabel(farm),
                                       style: TextStyle(
                                           color: Colors.grey.shade700,
                                           fontSize: 12),

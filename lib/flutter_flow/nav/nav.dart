@@ -153,11 +153,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: MapsPageWidget.routeName,
-          path: MapsPageWidget.routePath,
-          builder: (context, params) => MapsPageWidget(),
-        ),
-        FFRoute(
           name: FarmProfileWidget.routeName,
           path: FarmProfileWidget.routePath,
           builder: (context, params) => FarmProfileWidget(
@@ -499,29 +494,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: SelectOptionCopyWidget.routeName,
-          path: SelectOptionCopyWidget.routePath,
-          builder: (context, params) => SelectOptionCopyWidget(),
-        ),
-        FFRoute(
-          name: CheckoutCopyWidget.routeName,
-          path: CheckoutCopyWidget.routePath,
-          builder: (context, params) => CheckoutCopyWidget(
-            vouchercode: params.getParam(
-              'vouchercode',
-              ParamType.String,
-            ),
-            note: params.getParam(
-              'note',
-              ParamType.String,
-            ),
-            tip: params.getParam(
-              'tip',
-              ParamType.double,
-            ),
-          ),
-        ),
-        FFRoute(
           name: ProducerTermWidget.routeName,
           path: ProducerTermWidget.routePath,
           builder: (context, params) => ProducerTermWidget(),
@@ -537,11 +509,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               collectionNamePath: ['order'],
             ),
           ),
-        ),
-        FFRoute(
-          name: HomePageCopyWidget.routeName,
-          path: HomePageCopyWidget.routePath,
-          builder: (context, params) => HomePageCopyWidget(),
         )
       ].map((r) => r.toRoute(appStateNotifier)).toList(),
       observers: ffNavigatorObservers,

@@ -5,10 +5,12 @@ import '/components/data_load_widget.dart';
 import '/components/filter_widget.dart';
 import '/components/rout_widget.dart';
 import '/components/suspend_widget.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_google_map.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/form_field_controller.dart';
 import 'dart:ui';
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
@@ -22,10 +24,6 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:provider/provider.dart';
 
 class MapsPageModel extends FlutterFlowModel<MapsPageWidget> {
-  ///  Local state fields for this page.
-
-  String? selectedavailbility;
-
   ///  State fields for stateful widgets in this page.
 
   // State field(s) for GoogleMap widget.
@@ -42,8 +40,21 @@ class MapsPageModel extends FlutterFlowModel<MapsPageWidget> {
   // State field(s) for Expandable widget.
   late ExpandableController expandableExpandableController1;
 
+  // State field(s) for DropDown widget.
+  List<String>? dropDownValue1;
+  FormFieldController<List<String>>? dropDownValueController1;
   // State field(s) for Expandable widget.
   late ExpandableController expandableExpandableController2;
+
+  // State field(s) for DropDown widget.
+  List<String>? dropDownValue2;
+  FormFieldController<List<String>>? dropDownValueController2;
+  // State field(s) for Expandable widget.
+  late ExpandableController expandableExpandableController3;
+
+  // State field(s) for Dropdown widget.
+  List<String>? dropdownValue;
+  FormFieldController<List<String>>? dropdownValueController;
 
   @override
   void initState(BuildContext context) {
@@ -61,5 +72,6 @@ class MapsPageModel extends FlutterFlowModel<MapsPageWidget> {
     suspendModel.dispose();
     expandableExpandableController1.dispose();
     expandableExpandableController2.dispose();
+    expandableExpandableController3.dispose();
   }
 }

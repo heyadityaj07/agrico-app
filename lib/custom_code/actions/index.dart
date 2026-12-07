@@ -40,5 +40,9 @@ export '/custom_code/actions/resolve_uber_dispatch_context.dart'
     show resolveUberDispatchContext;
 export '/custom_code/actions/resume_interrupted_checkout.dart'
     show resumeInterruptedCheckout;
-export '/custom_code/actions/seed_config_reference_lists.dart'
-    show seedConfigReferenceLists;
+export '/custom_code/actions/submit_reference_suggestion.dart'
+    show submitReferenceSuggestion;
+export '/custom_code/actions/reauthenticate_for_account_deletion.dart'
+    show reauthenticateForAccountDeletion;
+export '/custom_code/actions/has_email_password_provider_for_account_deletion.dart'
+    show hasEmailPasswordProviderForAccountDeletion;

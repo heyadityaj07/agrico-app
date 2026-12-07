@@ -63,5 +63,14 @@ List<String> productunit(String category) {
   };
 
   // Return the corresponding unit list based on the category
-  return categoryUnits[category] ?? [];
+  return categoryUnits[category] ??
+      [
+        'kg',
+        'g',
+        'Each',
+        'Bunch',
+        'Bag',
+        'Bottle',
+        'Pack',
+      ];
 }

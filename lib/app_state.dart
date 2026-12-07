@@ -583,6 +583,96 @@ class FFAppState extends ChangeNotifier {
     selectedWeightBreakdown.insert(index, value);
   }
 
+  /// App state selectedFarmTypes
+  List<String> _selectedFarmTypes = [];
+  List<String> get selectedFarmTypes => _selectedFarmTypes;
+  set selectedFarmTypes(List<String> value) {
+    _selectedFarmTypes = value;
+  }
+
+  void addToSelectedFarmTypes(String value) {
+    selectedFarmTypes.add(value);
+  }
+
+  void removeFromSelectedFarmTypes(String value) {
+    selectedFarmTypes.remove(value);
+  }
+
+  void removeAtIndexFromSelectedFarmTypes(int index) {
+    selectedFarmTypes.removeAt(index);
+  }
+
+  void updateSelectedFarmTypesAtIndex(
+    int index,
+    String Function(String) updateFn,
+  ) {
+    selectedFarmTypes[index] = updateFn(_selectedFarmTypes[index]);
+  }
+
+  void insertAtIndexInSelectedFarmTypes(int index, String value) {
+    selectedFarmTypes.insert(index, value);
+  }
+
+  /// App state selectedFarmSpecialties
+  List<String> _selectedFarmSpecialties = [];
+  List<String> get selectedFarmSpecialties => _selectedFarmSpecialties;
+  set selectedFarmSpecialties(List<String> value) {
+    _selectedFarmSpecialties = value;
+  }
+
+  void addToSelectedFarmSpecialties(String value) {
+    selectedFarmSpecialties.add(value);
+  }
+
+  void removeFromSelectedFarmSpecialties(String value) {
+    selectedFarmSpecialties.remove(value);
+  }
+
+  void removeAtIndexFromSelectedFarmSpecialties(int index) {
+    selectedFarmSpecialties.removeAt(index);
+  }
+
+  void updateSelectedFarmSpecialtiesAtIndex(
+    int index,
+    String Function(String) updateFn,
+  ) {
+    selectedFarmSpecialties[index] = updateFn(_selectedFarmSpecialties[index]);
+  }
+
+  void insertAtIndexInSelectedFarmSpecialties(int index, String value) {
+    selectedFarmSpecialties.insert(index, value);
+  }
+
+  /// App state selectedFarmPractices
+  List<String> _selectedFarmPractices = [];
+  List<String> get selectedFarmPractices => _selectedFarmPractices;
+  set selectedFarmPractices(List<String> value) {
+    _selectedFarmPractices = value;
+  }
+
+  void addToSelectedFarmPractices(String value) {
+    selectedFarmPractices.add(value);
+  }
+
+  void removeFromSelectedFarmPractices(String value) {
+    selectedFarmPractices.remove(value);
+  }
+
+  void removeAtIndexFromSelectedFarmPractices(int index) {
+    selectedFarmPractices.removeAt(index);
+  }
+
+  void updateSelectedFarmPracticesAtIndex(
+    int index,
+    String Function(String) updateFn,
+  ) {
+    selectedFarmPractices[index] = updateFn(_selectedFarmPractices[index]);
+  }
+
+  void insertAtIndexInSelectedFarmPractices(int index, String value) {
+    selectedFarmPractices.insert(index, value);
+  }
+
   final _productManager = StreamRequestManager<List<ProductRecord>>();
   Stream<List<ProductRecord>> product({
     String? uniqueQueryKey,

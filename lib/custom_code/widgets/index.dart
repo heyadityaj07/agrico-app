@@ -25,3 +25,5 @@ export '/custom_code/widgets/producer_product_reviews_widget.dart'
     show ProducerProductReviewsWidget;
 export '/custom_code/widgets/dynamic_shimmer_widget.dart'
     show DynamicShimmerWidget;
+export '/custom_code/widgets/map_reference_multi_select.dart'
+    show MapReferenceMultiSelect;
