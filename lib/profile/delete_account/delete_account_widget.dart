@@ -1,10 +1,13 @@
-import '/auth/firebase_auth/account_deletion.dart';
+import '/auth/firebase_auth/auth_util.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/index.dart';
 import 'package:flutter/material.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'delete_account_model.dart';
@@ -19,7 +22,6 @@ class DeleteAccountWidget extends StatefulWidget {
 
 class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
   late DeleteAccountModel _model;
-  bool _isDeleting = false;
 
   @override
   void setState(VoidCallback callback) {
@@ -31,6 +33,19 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
   void initState() {
     super.initState();
     _model = createModel(context, () => DeleteAccountModel());
+
+    // On component load action.
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      _model.hasEmailPasswordProvider =
+          await actions.hasEmailPasswordProviderForAccountDeletion(
+        context,
+      );
+      _model.requiresPassword = _model.hasEmailPasswordProvider;
+      safeSetState(() {});
+    });
+
+    _model.deletePasswordTextController ??= TextEditingController();
+    _model.deletePasswordFocusNode ??= FocusNode();
   }
 
   @override
@@ -75,7 +90,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
                 child: Text(
                   FFLocalizations.of(context).getText(
-                    'xpbs2lvo' /* Deleting your account is permanent. Agrico will clean up associated data on its servers after your sign-in account is removed. This may take time. */,
+                    'xpbs2lvo' /* Deleting your account is perma... */,
                   ),
                   textAlign: TextAlign.center,
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -88,38 +103,242 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                       ),
                 ),
               ),
+              if (_model.requiresPassword ?? true)
+                Padding(
+                  padding: EdgeInsetsDirectional.fromSTEB(0.0, 16.0, 0.0, 0.0),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.max,
+                    mainAxisAlignment: (FFMainAxisAlignment.start).flutterValue,
+                    crossAxisAlignment:
+                        (FFCrossAxisAlignment.start).flutterValue,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      Align(
+                        alignment: AlignmentDirectional(-1.0, -1.0),
+                        child: Text(
+                          FFLocalizations.of(context).getText(
+                            '1xol82lg' /* Current password (for email ac... */,
+                          ),
+                          style: FlutterFlowTheme.of(context)
+                              .bodyMedium
+                              .override(
+                                fontFamily: FlutterFlowTheme.of(context)
+                                    .bodyMediumFamily,
+                                color: FlutterFlowTheme.of(context).textprimary,
+                                letterSpacing: 0.0,
+                                useGoogleFonts: !FlutterFlowTheme.of(context)
+                                    .bodyMediumIsCustom,
+                              ),
+                        ),
+                      ),
+                      if (_model.requiresPassword ?? true)
+                        Padding(
+                          padding: EdgeInsetsDirectional.fromSTEB(
+                              0.0, 8.0, 0.0, 0.0),
+                          child: Container(
+                            width: double.infinity,
+                            child: TextFormField(
+                              controller: _model.deletePasswordTextController,
+                              focusNode: _model.deletePasswordFocusNode,
+                              obscureText: !_model.deletePasswordVisibility,
+                              decoration: InputDecoration(
+                                labelStyle: FlutterFlowTheme.of(context)
+                                    .labelMedium
+                                    .override(
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .labelMediumFamily,
+                                      color: FlutterFlowTheme.of(context)
+                                          .textsecondary,
+                                      letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .labelMediumIsCustom,
+                                    ),
+                                hintText: FFLocalizations.of(context).getText(
+                                  'glxlkhxv' /* Enter your current password */,
+                                ),
+                                hintStyle: FlutterFlowTheme.of(context)
+                                    .labelMedium
+                                    .override(
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .labelMediumFamily,
+                                      color: FlutterFlowTheme.of(context)
+                                          .textsecondary,
+                                      letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .labelMediumIsCustom,
+                                    ),
+                                enabledBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .boderdivder,
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                ),
+                                focusedBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color: FlutterFlowTheme.of(context)
+                                        .boderdivder,
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                ),
+                                errorBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color:
+                                        FlutterFlowTheme.of(context).tometoRed,
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                ),
+                                focusedErrorBorder: OutlineInputBorder(
+                                  borderSide: BorderSide(
+                                    color:
+                                        FlutterFlowTheme.of(context).tometoRed,
+                                    width: 1.0,
+                                  ),
+                                  borderRadius: BorderRadius.circular(8.0),
+                                ),
+                                filled: true,
+                                fillColor: Color(0x03000003),
+                                suffixIcon: InkWell(
+                                  onTap: () async {
+                                    await ffTogglePasswordVisibility(
+                                      _model.deletePasswordFocusNode,
+                                      _model.deletePasswordTextController,
+                                      () => safeSetState(() =>
+                                          _model.deletePasswordVisibility =
+                                              !_model.deletePasswordVisibility),
+                                    );
+                                  },
+                                  focusNode: _model
+                                      .deletePasswordPasswordVisibilityFocusNode
+                                    ..skipTraversal = !(false),
+                                  child: Icon(
+                                    _model.deletePasswordVisibility
+                                        ? Icons.visibility_outlined
+                                        : Icons.visibility_off_outlined,
+                                    size: 22,
+                                  ),
+                                ),
+                              ),
+                              style: FlutterFlowTheme.of(context)
+                                  .bodyMedium
+                                  .override(
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
+                                    color: FlutterFlowTheme.of(context)
+                                        .textprimary,
+                                    letterSpacing: 0.0,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
+                                  ),
+                              cursorColor:
+                                  FlutterFlowTheme.of(context).primaryText,
+                              validator: _model
+                                  .deletePasswordTextControllerValidator
+                                  .asValidator(context),
+                            ),
+                          ),
+                        ),
+                    ].divide(SizedBox(height: 8.0)),
+                  ),
+                ),
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 12.0),
                 child: FFButtonWidget(
-                  onPressed: _isDeleting
+                  onPressed: _model.deleting!
                       ? null
                       : () async {
-                          setState(() => _isDeleting = true);
-                          final error = await deleteCurrentAccount(context);
-                          if (!mounted) return;
-                          if (error != null) {
-                            setState(() => _isDeleting = false);
-                            ScaffoldMessenger.of(context)
-                              ..hideCurrentSnackBar()
-                              ..showSnackBar(SnackBar(content: Text(error)));
+                          var _shouldSetState = false;
+                          _model.deleting = true;
+                          safeSetState(() {});
+                          _model.reauthPassed =
+                              await actions.reauthenticateForAccountDeletion(
+                            context,
+                            _model.deletePasswordTextController.text,
+                          );
+                          _shouldSetState = true;
+                          if (!_model.reauthPassed!) {
+                            _model.deleting = false;
+                            safeSetState(() {});
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  FFLocalizations.of(context).getVariableText(
+                                    enText:
+                                        'We could not verify your identity. Check your password or try again with your linked sign-in provider.',
+                                    frText:
+                                        'Nous n’avons pas pu vérifier votre identité. Vérifiez votre mot de passe ou réessayez avec votre fournisseur de connexion associé.',
+                                  ),
+                                  style: TextStyle(
+                                    color:
+                                        FlutterFlowTheme.of(context).alternate,
+                                  ),
+                                ),
+                                duration: Duration(milliseconds: 4000),
+                                backgroundColor:
+                                    FlutterFlowTheme.of(context).orange,
+                              ),
+                            );
+                            if (_shouldSetState) safeSetState(() {});
                             return;
                           }
-                          try {
-                            await FirebaseAuth.instance.signOut();
-                          } catch (_) {
-                            // Auth deletion already invalidated this identity.
-                          }
-                          if (!context.mounted) return;
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Your sign-in account was deleted. Agrico server cleanup may continue after you leave.',
+                          _model.deleteError = null;
+                          await authManager.deleteUser(
+                            context,
+                            onError: (error) => _model.deleteError = error,
+                            showErrorSnackbar: false,
+                          );
+                          _shouldSetState = true;
+                          if (_model.deleteError != null &&
+                              _model.deleteError != '') {
+                            _model.deleting = false;
+                            safeSetState(() {});
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  FFLocalizations.of(context).getVariableText(
+                                    enText:
+                                        'We could not delete your account. Please try again.',
+                                    frText:
+                                        'Nous n’avons pas pu supprimer votre compte. Veuillez réessayer.',
+                                  ),
+                                  style: TextStyle(
+                                    color:
+                                        FlutterFlowTheme.of(context).alternate,
+                                  ),
+                                ),
+                                duration: Duration(milliseconds: 4000),
+                                backgroundColor:
+                                    FlutterFlowTheme.of(context).orange,
                               ),
+                            );
+                            if (_shouldSetState) safeSetState(() {});
+                            return;
+                          }
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(
+                                FFLocalizations.of(context).getVariableText(
+                                  enText: 'Your account has been deleted.',
+                                  frText: 'Votre compte a été supprimé.',
+                                ),
+                                style: TextStyle(
+                                  color: FlutterFlowTheme.of(context).alternate,
+                                ),
+                              ),
+                              duration: Duration(milliseconds: 4000),
+                              backgroundColor:
+                                  FlutterFlowTheme.of(context).primarytheme,
                             ),
                           );
-                          if (!context.mounted) return;
+
                           context.goNamed(
-                            'loginpage',
+                            LoginpageWidget.routeName,
                             extra: <String, dynamic>{
                               '__transition_info__': TransitionInfo(
                                 hasTransition: true,
@@ -128,6 +347,8 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                               ),
                             },
                           );
+
+                          if (_shouldSetState) safeSetState(() {});
                         },
                   text: FFLocalizations.of(context).getText(
                     '3032wnse' /* Yes, Delete */,
@@ -143,7 +364,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                     textStyle: FlutterFlowTheme.of(context).titleSmall.override(
                           fontFamily:
                               FlutterFlowTheme.of(context).titleSmallFamily,
-                          color: FlutterFlowTheme.of(context).alternate,
+                          color: FlutterFlowTheme.of(context).primaryText,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.bold,
                           useGoogleFonts:
@@ -174,7 +395,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                     textStyle: FlutterFlowTheme.of(context).titleSmall.override(
                           fontFamily:
                               FlutterFlowTheme.of(context).titleSmallFamily,
-                          color: FlutterFlowTheme.of(context).alternate,
+                          color: FlutterFlowTheme.of(context).primaryText,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.bold,
                           useGoogleFonts:

@@ -12,7 +12,6 @@ export '/auth/select_option/select_option_widget.dart' show SelectOptionWidget;
 export '/pages/search/search_widget.dart' show SearchWidget;
 export '/pages/product_details_page/product_details_page_widget.dart'
     show ProductDetailsPageWidget;
-export '/pages/maps_page/maps_page_widget.dart' show MapsPageWidget;
 export '/farms/farm_profile/farm_profile_widget.dart' show FarmProfileWidget;
 export '/chat/chat/chat_widget.dart' show ChatWidget;
 export '/chat/chat_conversation/chat_conversation_widget.dart'
@@ -89,12 +88,7 @@ export '/producerprofile/rootdeliverysetting/rootdeliverysetting_widget.dart'
     show RootdeliverysettingWidget;
 export '/producerprofile/flavourdeliverysetting/flavourdeliverysetting_widget.dart'
     show FlavourdeliverysettingWidget;
-export '/auth/select_option_copy/select_option_copy_widget.dart'
-    show SelectOptionCopyWidget;
-export '/carts/checkout_copy/checkout_copy_widget.dart' show CheckoutCopyWidget;
 export '/profile/producer_term/producer_term_widget.dart'
     show ProducerTermWidget;
 export '/oders/weight_balance/weight_balance_widget.dart'
     show WeightBalanceWidget;
-export '/pages/home_page_copy/home_page_copy_widget.dart'
-    show HomePageCopyWidget;

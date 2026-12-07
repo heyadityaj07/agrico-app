@@ -24,6 +24,7 @@ import 'schema/stripe_connect_accounts_record.dart';
 import 'schema/subscription_payments_record.dart';
 import 'schema/config_record.dart';
 import 'schema/public_reviews_record.dart';
+import 'schema/reference_suggestions_record.dart';
 import 'dart:async';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
@@ -53,6 +54,7 @@ export 'schema/stripe_connect_accounts_record.dart';
 export 'schema/subscription_payments_record.dart';
 export 'schema/config_record.dart';
 export 'schema/public_reviews_record.dart';
+export 'schema/reference_suggestions_record.dart';
 
 /// Functions to query UsersRecords (as a Stream and as a Future).
 Future<int> queryUsersRecordCount({
@@ -1555,6 +1557,86 @@ Future<FFFirestorePage<PublicReviewsRecord>> queryPublicReviewsRecordPage({
       }
       return page;
     });
+
+/// Functions to query ReferenceSuggestionsRecords (as a Stream and as a Future).
+Future<int> queryReferenceSuggestionsRecordCount({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+}) =>
+    queryCollectionCount(
+      ReferenceSuggestionsRecord.collection,
+      queryBuilder: queryBuilder,
+      limit: limit,
+    );
+
+Stream<List<ReferenceSuggestionsRecord>> queryReferenceSuggestionsRecord({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollection(
+      ReferenceSuggestionsRecord.collection,
+      ReferenceSuggestionsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+
+Future<List<ReferenceSuggestionsRecord>> queryReferenceSuggestionsRecordOnce({
+  Query Function(Query)? queryBuilder,
+  int limit = -1,
+  bool singleRecord = false,
+}) =>
+    queryCollectionOnce(
+      ReferenceSuggestionsRecord.collection,
+      ReferenceSuggestionsRecord.fromSnapshot,
+      queryBuilder: queryBuilder,
+      limit: limit,
+      singleRecord: singleRecord,
+    );
+Future<FFFirestorePage<ReferenceSuggestionsRecord>>
+    queryReferenceSuggestionsRecordPage({
+  Query Function(Query)? queryBuilder,
+  DocumentSnapshot? nextPageMarker,
+  required int pageSize,
+  required bool isStream,
+  required PagingController<DocumentSnapshot?, ReferenceSuggestionsRecord>
+      controller,
+  List<StreamSubscription?>? streamSubscriptions,
+}) =>
+        queryCollectionPage(
+          ReferenceSuggestionsRecord.collection,
+          ReferenceSuggestionsRecord.fromSnapshot,
+          queryBuilder: queryBuilder,
+          nextPageMarker: nextPageMarker,
+          pageSize: pageSize,
+          isStream: isStream,
+        ).then((page) {
+          controller.appendPage(
+            page.data,
+            page.nextPageMarker,
+          );
+          if (isStream) {
+            final streamSubscription = (page.dataStream)
+                ?.listen((List<ReferenceSuggestionsRecord> data) {
+              data.forEach((item) {
+                final itemIndexes = controller.itemList!
+                    .asMap()
+                    .map((k, v) => MapEntry(v.reference.id, k));
+                final index = itemIndexes[item.reference.id];
+                final items = controller.itemList!;
+                if (index != null) {
+                  items.replaceRange(index, index + 1, [item]);
+                  controller.itemList = {
+                    for (var item in items) item.reference: item
+                  }.values.toList();
+                }
+              });
+            });
+            streamSubscriptions?.add(streamSubscription);
+          }
+          return page;
+        });
 
 Future<int> queryCollectionCount(
   Query collection, {

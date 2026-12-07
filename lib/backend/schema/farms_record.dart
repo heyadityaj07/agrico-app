@@ -196,6 +196,21 @@ class FarmsRecord extends FirestoreRecord {
   bool get registrationCompleted => _registrationCompleted ?? false;
   bool hasRegistrationCompleted() => _registrationCompleted != null;
 
+  // "farm_type_ids" field.
+  List<String>? _farmTypeIds;
+  List<String> get farmTypeIds => _farmTypeIds ?? const [];
+  bool hasFarmTypeIds() => _farmTypeIds != null;
+
+  // "farm_specialty_ids" field.
+  List<String>? _farmSpecialtyIds;
+  List<String> get farmSpecialtyIds => _farmSpecialtyIds ?? const [];
+  bool hasFarmSpecialtyIds() => _farmSpecialtyIds != null;
+
+  // "farm_practice_ids" field.
+  List<String>? _farmPracticeIds;
+  List<String> get farmPracticeIds => _farmPracticeIds ?? const [];
+  bool hasFarmPracticeIds() => _farmPracticeIds != null;
+
   void _initializeFields() {
     _farmProfilePhoto = snapshotData['farm_profile_photo'] as String?;
     _farmPhotos = getDataList(snapshotData['farm_photos']);
@@ -246,6 +261,9 @@ class FarmsRecord extends FirestoreRecord {
     _averageRating = castToType<double>(snapshotData['average_rating']);
     _reviewCount = castToType<int>(snapshotData['review_count']);
     _registrationCompleted = snapshotData['registrationCompleted'] as bool?;
+    _farmTypeIds = getDataList(snapshotData['farm_type_ids']);
+    _farmSpecialtyIds = getDataList(snapshotData['farm_specialty_ids']);
+    _farmPracticeIds = getDataList(snapshotData['farm_practice_ids']);
   }
 
   static CollectionReference get collection =>
@@ -404,7 +422,10 @@ class FarmsRecordDocumentEquality implements Equality<FarmsRecord> {
         e1?.farmAddress == e2?.farmAddress &&
         e1?.averageRating == e2?.averageRating &&
         e1?.reviewCount == e2?.reviewCount &&
-        e1?.registrationCompleted == e2?.registrationCompleted;
+        e1?.registrationCompleted == e2?.registrationCompleted &&
+        listEquality.equals(e1?.farmTypeIds, e2?.farmTypeIds) &&
+        listEquality.equals(e1?.farmSpecialtyIds, e2?.farmSpecialtyIds) &&
+        listEquality.equals(e1?.farmPracticeIds, e2?.farmPracticeIds);
   }
 
   @override
@@ -443,7 +464,10 @@ class FarmsRecordDocumentEquality implements Equality<FarmsRecord> {
         e?.farmAddress,
         e?.averageRating,
         e?.reviewCount,
-        e?.registrationCompleted
+        e?.registrationCompleted,
+        const ListEquality().hash(e?.farmTypeIds),
+        const ListEquality().hash(e?.farmSpecialtyIds),
+        const ListEquality().hash(e?.farmPracticeIds)
       ]);
 
   @override
