@@ -5658,9 +5658,9 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'xpbs2lvo': {
       'en':
-          'Deleting your account is permanent. All your analysis history will be erased. This action cannot be undone.',
+          'Deleting your Agrico account is permanent. Agrico will clean up associated data on its servers after your sign-in account is removed. This may take time.',
       'fr':
-          'La suppression de votre compte est définitive. Tout votre historique d\'analyses sera effacé. Cette action est irréversible.',
+          'La suppression de votre compte Agrico est définitive. Agrico nettoiera les données associées sur ses serveurs après la suppression de votre compte de connexion. Cela peut prendre du temps.',
     },
     '3032wnse': {
       'en': 'Yes, Delete',

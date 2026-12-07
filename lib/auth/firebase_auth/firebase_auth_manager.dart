@@ -10,6 +10,7 @@ import '../../flutter_flow/flutter_flow_util.dart';
 import '/backend/backend.dart';
 import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:stream_transform/stream_transform.dart';
+import 'account_deletion.dart';
 import 'anonymous_auth.dart';
 import 'apple_auth.dart';
 import 'email_auth.dart';
@@ -67,29 +68,28 @@ class FirebaseAuthManager extends AuthManager
   }
 
   @override
-  Future deleteUser(
+  Future<bool> deleteUser(
     BuildContext context, {
     void Function(String)? onError,
     bool showErrorSnackbar = true,
   }) async {
-    try {
-      if (!loggedIn) {
-        print('Error: delete user attempted with no logged in user!');
-        return;
-      }
-      await currentUser?.delete();
-    } on FirebaseAuthException catch (e) {
-      final errorMsg = e.code == 'requires-recent-login'
-          ? 'Too long since most recent sign in. Sign in again before deleting your account.'
-          : 'Error: ${e.message!}';
-      if (showErrorSnackbar) {
-        ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(errorMsg)),
-        );
-      }
+    final messenger =
+        showErrorSnackbar ? ScaffoldMessenger.maybeOf(context) : null;
+    if (!loggedIn) {
+      const errorMsg = 'Your session has ended. Please sign in again.';
       onError?.call(errorMsg);
+      messenger?.showSnackBar(const SnackBar(content: Text(errorMsg)));
+      return false;
     }
+
+    final errorMsg = await deleteCurrentAccount(context);
+    if (errorMsg == null) return true;
+
+    onError?.call(errorMsg);
+    messenger
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(errorMsg)));
+    return false;
   }
 
   @override

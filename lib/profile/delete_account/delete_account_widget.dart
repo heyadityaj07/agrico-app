@@ -1,10 +1,10 @@
-import '/auth/firebase_auth/auth_util.dart';
+import '/auth/firebase_auth/account_deletion.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
-import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'delete_account_model.dart';
@@ -19,6 +19,7 @@ class DeleteAccountWidget extends StatefulWidget {
 
 class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
   late DeleteAccountModel _model;
+  bool _isDeleting = false;
 
   @override
   void setState(VoidCallback callback) {
@@ -74,7 +75,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 4.0, 0.0, 0.0),
                 child: Text(
                   FFLocalizations.of(context).getText(
-                    'xpbs2lvo' /* Deleting your account is perma... */,
+                    'xpbs2lvo' /* Deleting your account is permanent. Agrico will clean up associated data on its servers after your sign-in account is removed. This may take time. */,
                   ),
                   textAlign: TextAlign.center,
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
@@ -90,20 +91,44 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
               Padding(
                 padding: EdgeInsetsDirectional.fromSTEB(0.0, 24.0, 0.0, 12.0),
                 child: FFButtonWidget(
-                  onPressed: () async {
-                    await authManager.deleteUser(context);
-
-                    context.goNamed(
-                      LoginpageWidget.routeName,
-                      extra: <String, dynamic>{
-                        '__transition_info__': TransitionInfo(
-                          hasTransition: true,
-                          transitionType: PageTransitionType.fade,
-                          duration: Duration(milliseconds: 0),
-                        ),
-                      },
-                    );
-                  },
+                  onPressed: _isDeleting
+                      ? null
+                      : () async {
+                          setState(() => _isDeleting = true);
+                          final error = await deleteCurrentAccount(context);
+                          if (!mounted) return;
+                          if (error != null) {
+                            setState(() => _isDeleting = false);
+                            ScaffoldMessenger.of(context)
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(SnackBar(content: Text(error)));
+                            return;
+                          }
+                          try {
+                            await FirebaseAuth.instance.signOut();
+                          } catch (_) {
+                            // Auth deletion already invalidated this identity.
+                          }
+                          if (!context.mounted) return;
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text(
+                                'Your sign-in account was deleted. Agrico server cleanup may continue after you leave.',
+                              ),
+                            ),
+                          );
+                          if (!context.mounted) return;
+                          context.goNamed(
+                            'loginpage',
+                            extra: <String, dynamic>{
+                              '__transition_info__': TransitionInfo(
+                                hasTransition: true,
+                                transitionType: PageTransitionType.fade,
+                                duration: Duration(milliseconds: 0),
+                              ),
+                            },
+                          );
+                        },
                   text: FFLocalizations.of(context).getText(
                     '3032wnse' /* Yes, Delete */,
                   ),

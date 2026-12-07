@@ -7,7 +7,7 @@ import 'base_auth_user_provider.dart';
 // * showErrorSnackbar: set to false to not show the error in a snackbar.
 abstract class AuthManager {
   Future signOut();
-  Future deleteUser(
+  Future<bool> deleteUser(
     BuildContext context, {
     void Function(String)? onError,
     bool showErrorSnackbar = true,
