@@ -19,12 +19,54 @@ The client does not delete Firestore documents or Storage objects as part of acc
 
 The login screen exposes email/password, Google, and Apple sign-in.
 
-- Email/password: only requests a password after Firebase returns requires-recent-login, then reauthenticates the same Firebase user.
-- Google: obtains a Google credential and reauthenticates the same Firebase user on native platforms.
-- Apple: obtains a fresh Apple credential and reauthenticates the same Firebase user.
-- Google on web and providers without an implemented account sign-in flow: the app gives an actionable sign-out/sign-in instruction and does not retry deletion. The user can then return and request deletion again.
+### Actual delete-dialog sequence
 
-Deletion is retried exactly once after successful reauthentication. A failed or cancelled reauthentication never triggers the retry. Passwords and credentials are not persisted.
+1. The delete dialog's "Yes, Delete" action first calls
+   `reauthenticateForAccountDeletion(context, password)`.
+2. If that returns `false`, the dialog shows an identity-verification error and
+   returns without calling `authManager.deleteUser`.
+3. If it returns `true`, the dialog calls `authManager.deleteUser`.
+4. `authManager.deleteUser` delegates to `deleteCurrentAccount`.
+5. `deleteCurrentAccount` calls `runAccountDeletion` in
+   `account_deletion.dart`, passing `delete: user.delete` and an internal
+   reauthentication callback.
+6. `runAccountDeletion` attempts `user.delete()` first. If deletion throws
+   `requires-recent-login`, it invokes its internal reauthentication callback
+   and retries deletion exactly once.
+7. Success returns `true` to the dialog, which shows the server-cleanup message
+   and navigates to login. Failure returns `false` and keeps the user in the
+   app.
+
+The dialog always performs the explicit pre-reauthentication in step 1. The
+delete-first/reauth-retry sequence in `runAccountDeletion` is a defensive
+fallback: because step 1 normally satisfies Firebase's recent-login
+requirement, the fallback is not normally reached. It only occurs if Firebase
+still reports `requires-recent-login` or the session changes between the two
+steps. The dialog itself never calls `user.delete()` directly and does not call
+`account_deletion.dart` directly.
+
+### Provider behavior
+
+- Email/password: the dialog shows a password field for accounts with a
+  password provider and reauthenticates the same Firebase user with an email
+  credential. The helper fallback also requests a password.
+- Google: the dialog uses Firebase's provider reauthentication
+  (`reauthenticateWithProvider(GoogleAuthProvider())`). The helper fallback
+  obtains a Google credential and reauthenticates the same user. Google web
+  fallback is unsupported and returns an actionable sign-out/sign-in error.
+- Apple: both the dialog action and the helper fallback use the same nonce
+  flow: a SHA-256 nonce is sent to Apple, and the raw nonce plus Apple identity
+  token are sent to Firebase via `OAuthProvider('apple.com')`. They do not use
+  Firebase's Apple provider flow.
+- Providers without an implemented account sign-in flow: the app returns an
+  actionable error and does not retry deletion.
+
+A failed or cancelled reauthentication never triggers deletion. Passwords and
+credentials are not persisted.
+
+Success means the Firebase Auth identity was deleted. The dialog text explains
+that server-side cleanup may continue afterward; the client does not claim that
+all associated Firestore, Storage, or Stripe cleanup has finished.
 
 ## FlutterFlow maintenance
 

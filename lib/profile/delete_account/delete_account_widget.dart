@@ -261,6 +261,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             context,
                             _model.deletePasswordTextController.text,
                           );
+                          if (!context.mounted) return;
                           _shouldSetState = true;
                           if (!_model.reauthPassed!) {
                             _model.deleting = false;
@@ -288,14 +289,16 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             return;
                           }
                           _model.deleteError = null;
-                          await authManager.deleteUser(
+                          final deleted = await authManager.deleteUser(
                             context,
                             onError: (error) => _model.deleteError = error,
                             showErrorSnackbar: false,
                           );
+                          if (!context.mounted) return;
                           _shouldSetState = true;
-                          if (_model.deleteError != null &&
-                              _model.deleteError != '') {
+                          if (!deleted ||
+                              (_model.deleteError != null &&
+                                  _model.deleteError != '')) {
                             _model.deleting = false;
                             safeSetState(() {});
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -324,8 +327,10 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             SnackBar(
                               content: Text(
                                 FFLocalizations.of(context).getVariableText(
-                                  enText: 'Your account has been deleted.',
-                                  frText: 'Votre compte a été supprimé.',
+                                  enText:
+                                      'Your sign-in account has been deleted. Agrico server cleanup may continue.',
+                                  frText:
+                                      'Votre compte de connexion a été supprimé. Le nettoyage des données sur les serveurs Agrico peut se poursuivre.',
                                 ),
                                 style: TextStyle(
                                   color: FlutterFlowTheme.of(context).alternate,
@@ -337,6 +342,7 @@ class _DeleteAccountWidgetState extends State<DeleteAccountWidget> {
                             ),
                           );
 
+                          if (!context.mounted) return;
                           context.goNamed(
                             LoginpageWidget.routeName,
                             extra: <String, dynamic>{
