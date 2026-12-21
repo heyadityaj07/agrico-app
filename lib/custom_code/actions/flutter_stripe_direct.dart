@@ -4,24 +4,18 @@ import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom actions
+import '/custom_code/actions/index.dart'; // Imports other custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
-
 import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:http/http.dart' as http;
-
 import 'dart:convert';
 import 'dart:io';
 import 'dart:async';
-
 import 'package:firebase_auth/firebase_auth.dart';
-
-import '/backend/checkout/checkout_v1_client.dart';
-import '/backend/currency/currency_utils.dart';
 
 // ---------------------------------------------------------------------------
 // Agrico payment environment configuration (P1-08 / P3-03).
@@ -73,15 +67,19 @@ Future<String> flutterStripeDirect(
   String? customerId,
   String? locallanguage,
   List<dynamic>? vendors,
-  String? producerId, {
-  bool isBalancePayment = false,
-  bool useOrderTotals = false,
+  String? producerId,
+  bool isBalancePayment,
+  bool useOrderTotals,
   String? quoteId,
-}) async {
+) async {
+  // Add your function code here!
   try {
-    final paymentCurrency = currencyCodeForLanguage(
-      FFLocalizations.of(context).languageCode,
-    );
+    final paymentCurrency =
+        (locallanguage ?? FFLocalizations.of(context).languageCode)
+                .toLowerCase()
+                .startsWith('fr')
+            ? 'EUR'
+            : 'USD';
 
     final currentUser = FirebaseAuth.instance.currentUser;
     final String? idToken = await currentUser?.getIdToken(true);
@@ -100,14 +98,14 @@ Future<String> flutterStripeDirect(
             "locale": locallanguage,
           }
         : useOrderTotals
-            // Backend-owned checkout-v1: the server derives every amount from the
-            // persisted order/quote. Never send amount, vendors or producer ID.
-            ? buildCheckoutV1PaymentIntentRequest(
-                orderId: orderId ?? '',
-                currency: paymentCurrency,
-                locale: locallanguage,
-                quoteId: quoteId,
-              )
+            ? <String, dynamic>{
+                "orderId": orderId?.trim(),
+                "currency": paymentCurrency.toUpperCase(),
+                "locale": locallanguage ?? 'en',
+                "useOrderTotals": true,
+                if (quoteId != null && quoteId.isNotEmpty)
+                  "quoteId": quoteId.trim(),
+              }
             : <String, dynamic>{
                 "amount": amount ?? 0,
                 "locale": locallanguage,
@@ -118,16 +116,42 @@ Future<String> flutterStripeDirect(
                 "vendors": vendors,
               };
 
-    final response = await http
-        .post(
-          Uri.parse('$_kPaymentsFunctionBaseUrl/$endpointPath'),
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': 'Bearer $idToken',
-          },
-          body: jsonEncode(requestBody),
-        )
-        .timeout(const Duration(seconds: 30));
+    http.Response? response;
+    for (var attempt = 1; attempt <= 3; attempt++) {
+      try {
+        response = await http
+            .post(
+              Uri.parse('$_kPaymentsFunctionBaseUrl/$endpointPath'),
+              headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer $idToken',
+              },
+              body: jsonEncode(requestBody),
+            )
+            .timeout(const Duration(seconds: 30));
+
+        if (response.statusCode == 200) {
+          break;
+        }
+
+        print(
+            '$endpointPath attempt $attempt returned ${response.statusCode}: ${response.body}');
+        if (attempt < 3) {
+          await Future<void>.delayed(const Duration(milliseconds: 800));
+        }
+      } catch (e) {
+        print('$endpointPath attempt $attempt error: $e');
+        if (attempt < 3) {
+          await Future<void>.delayed(const Duration(milliseconds: 800));
+        } else {
+          rethrow;
+        }
+      }
+    }
+
+    if (response == null) {
+      return 'ambiguous';
+    }
 
     if (response.statusCode != 200) {
       final decodedBody = _decodeJson(response.body);
@@ -141,23 +165,7 @@ Future<String> flutterStripeDirect(
           ? (decodedBody['code'] ?? decodedBody['error'] ?? '')
           : '';
       print(
-        '$endpointPath failed (${response.statusCode})${errorDetail.toString().isEmpty ? '' : ': $errorDetail'}',
-      );
-      if (useOrderTotals) {
-        // Checkout-v1 uses the shared server error classifier. Unknown/empty
-        // codes stay retryable and never become a definitive failure.
-        final outcome = classifyCheckoutErrorCode(errorDetail.toString());
-        if (outcome == CheckoutPaymentOutcome.alreadyConfirmed) {
-          return 'alreadyConfirmed';
-        }
-        if (outcome == CheckoutPaymentOutcome.needsSupport) {
-          return 'needsSupport';
-        }
-        if (outcome == CheckoutPaymentOutcome.terminal) {
-          return 'failed';
-        }
-        return 'ambiguous';
-      }
+          '$endpointPath failed (${response.statusCode})${errorDetail.toString().isEmpty ? '' : ': $errorDetail'}');
       // 5xx or an unresolved/ambiguous backend payment state is not a
       // confirmed failure: classify it ambiguously so the caller never
       // treats it as "payment failed" and never deletes/recreates orders.
@@ -188,11 +196,6 @@ Future<String> flutterStripeDirect(
             ? 'refundDue'
             : 'noPaymentRequired';
       }
-    } else if (useOrderTotals && responseData['alreadyConfirmed'] == true) {
-      // Checkout-v1: the webhook may already have finalized the payment.
-      // The caller still waits for the backend-owned order state.
-      print("Payment already confirmed for this checkout order");
-      return 'alreadyConfirmed';
     } else if (responseData['alreadyConfirmed'] == true) {
       // P1-08 farm-checkout follow-up: backend confirmed the payment is
       // already done; the caller completes without presenting the sheet.
@@ -241,7 +244,7 @@ Future<String> flutterStripeDirect(
     await Stripe.instance.presentPaymentSheet();
 
     print("PaymentSheet completed");
-    return isBalancePayment || useOrderTotals ? 'sheetCompleted' : 'success';
+    return isBalancePayment ? 'sheetCompleted' : 'success';
   } on TimeoutException catch (e) {
     // Ambiguous: the backend may still have created (or completed) a
     // PaymentIntent. The caller must not report failure or recreate orders.
@@ -276,7 +279,7 @@ Future<String> flutterStripeDirect(
     //    the order.
     print('Stripe Error: ${e.error.localizedMessage}');
     if (e.error.code == FailureCode.Canceled) {
-      return isBalancePayment || useOrderTotals ? 'cancelled' : 'failed';
+      return isBalancePayment ? 'cancelled' : 'failed';
     }
     if (e.error.type == 'card_error' &&
         e.error.declineCode != null &&

@@ -1,10 +1,30 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/carts/view_cart/view_cart_widget.dart';
+import '/components/data_load_widget.dart';
+import '/components/no_chat_producer_widget.dart';
 import '/components/suspend_widget.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:async';
+import 'dart:ui';
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
+import 'dart:math' as math;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'search_widget.dart' show SearchWidget;
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:collection/collection.dart';
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:expandable/expandable.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class SearchModel extends FlutterFlowModel<SearchWidget> {
   ///  Local state fields for this page.
@@ -74,10 +94,10 @@ class SearchModel extends FlutterFlowModel<SearchWidget> {
 
   ///  State fields for stateful widgets in this page.
 
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode;
-  TextEditingController? textController;
-  String? Function(BuildContext, String?)? textControllerValidator;
+  // State field(s) for searchInput widget.
+  FocusNode? searchInputFocusNode;
+  TextEditingController? searchInputTextController;
+  String? Function(BuildContext, String?)? searchInputTextControllerValidator;
   // Stores action output result for [Firestore Query - Query a collection] action in Container widget.
   List<CartRecord>? carts;
   // Stores action output result for [Backend Call - Read Document] action in Container widget.
@@ -103,8 +123,8 @@ class SearchModel extends FlutterFlowModel<SearchWidget> {
 
   @override
   void dispose() {
-    textFieldFocusNode?.dispose();
-    textController?.dispose();
+    searchInputFocusNode?.dispose();
+    searchInputTextController?.dispose();
 
     suspendModel.dispose();
     expandableExpandableController1.dispose();

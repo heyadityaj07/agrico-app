@@ -1,24 +1,29 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
-import '/backend/currency/currency_utils.dart';
-import '/backend/orders/order_rejection_status.dart';
 import '/backend/push_notifications/push_notifications_util.dart';
+import '/backend/schema/structs/index.dart';
 import '/components/add_weight_order_widget.dart';
-import '/components/order_rejection_status_card.dart';
-import '/components/rejectorder_widget.dart';
+import '/components/data_load_widget.dart';
+import '/components/order_rejection_status_card_widget.dart';
+import '/components/product_detail_shimmer_widget.dart';
+import '/components/rejectorder_dialogue_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:styled_divider/styled_divider.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'orderdatails_model.dart';
 export 'orderdatails_model.dart';
 
@@ -61,20 +66,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
     return Align(
       alignment: AlignmentDirectional(0.0, 1.0),
       child: StreamBuilder<OrderRecord>(
-        stream: OrderRecord.getDocument(widget.orderRef!),
+        stream: OrderRecord.getDocument(widget!.orderRef!),
         builder: (context, snapshot) {
           // Customize what your widget looks like when it's loading.
           if (!snapshot.hasData) {
-            return Center(
-              child: SizedBox(
-                width: 50.0,
-                height: 50.0,
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    FlutterFlowTheme.of(context).primarytheme,
-                  ),
-                ),
-              ),
+            return ProductDetailShimmerWidget(
+              height: MediaQuery.sizeOf(context).height,
+              width: MediaQuery.sizeOf(context).width,
+              shimmerType: 'detail',
             );
           }
 
@@ -94,11 +93,6 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  OrderRejectionStatusCard(
-                    order: containerOrderRecord,
-                    showProducerDetails: true,
-                    margin: EdgeInsetsDirectional.fromSTEB(12.0, 12.0, 12.0, 0.0),
-                  ),
                   Padding(
                     padding: EdgeInsets.all(12.0),
                     child: Column(
@@ -119,12 +113,16 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       fontSize: 18.0,
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.w500,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                               FlutterFlowIconButton(
@@ -155,10 +153,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
-                                    fontFamily: 'Satoshi',
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
                                     color: FlutterFlowTheme.of(context)
                                         .textsecondary,
                                     letterSpacing: 0.0,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
                                   ),
                             ),
                             Row(
@@ -172,10 +174,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                                 Text(
@@ -186,10 +192,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                               ],
@@ -205,10 +215,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                                 Text(
@@ -226,10 +240,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                               ],
@@ -245,10 +263,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                                 Container(
@@ -266,10 +288,6 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                               .orderStatus ==
                                           'Preparing') {
                                         return Color(0x1CCB30E0);
-                                      } else if (containerOrderRecord
-                                              .orderStatus ==
-                                          'Rejected') {
-                                        return Color(0x1FE63946);
                                       } else {
                                         return Color(0x1FF58D2A);
                                       }
@@ -286,7 +304,9 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color: () {
                                                 if (containerOrderRecord
                                                         .orderStatus ==
@@ -304,12 +324,6 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                                         .orderStatus ==
                                                     'Preparing') {
                                                   return Color(0xFFCB30E0);
-                                                } else if (containerOrderRecord
-                                                        .orderStatus ==
-                                                    'Rejected') {
-                                                  return FlutterFlowTheme.of(
-                                                          context)
-                                                      .tometoRed;
                                                 } else {
                                                   return FlutterFlowTheme.of(
                                                           context)
@@ -317,6 +331,9 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                                 }
                                               }(),
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -336,16 +353,11 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                           builder: (context, snapshot) {
                             // Customize what your widget looks like when it's loading.
                             if (!snapshot.hasData) {
-                              return Center(
-                                child: SizedBox(
-                                  width: 50.0,
-                                  height: 50.0,
-                                  child: CircularProgressIndicator(
-                                    valueColor: AlwaysStoppedAnimation<Color>(
-                                      FlutterFlowTheme.of(context).primarytheme,
-                                    ),
-                                  ),
-                                ),
+                              return DataLoadWidget(
+                                height: 80.0,
+                                width: MediaQuery.sizeOf(context).width,
+                                cmncolor:
+                                    FlutterFlowTheme.of(context).boderdivder,
                               );
                             }
 
@@ -362,10 +374,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textsecondary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                                 Row(
@@ -380,10 +396,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                     Text(
@@ -391,10 +412,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                   ],
@@ -411,10 +437,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                     Text(
@@ -422,10 +453,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                   ],
@@ -442,10 +478,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                     Text(
@@ -453,10 +494,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                   ],
@@ -481,10 +527,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
-                                    fontFamily: 'Satoshi',
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
                                     color: FlutterFlowTheme.of(context)
                                         .textsecondary,
                                     letterSpacing: 0.0,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
                                   ),
                             ),
                             Row(
@@ -498,10 +548,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                                 Text(
@@ -509,10 +563,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                               ],
@@ -528,10 +586,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                                 Text(
@@ -539,10 +601,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                               ],
@@ -564,10 +630,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
-                                    fontFamily: 'Satoshi',
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
                                     color: FlutterFlowTheme.of(context)
                                         .textsecondary,
                                     letterSpacing: 0.0,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
                                   ),
                             ),
                             Builder(
@@ -586,19 +656,13 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       builder: (context, snapshot) {
                                         // Customize what your widget looks like when it's loading.
                                         if (!snapshot.hasData) {
-                                          return Center(
-                                            child: SizedBox(
-                                              width: 50.0,
-                                              height: 50.0,
-                                              child: CircularProgressIndicator(
-                                                valueColor:
-                                                    AlwaysStoppedAnimation<
-                                                        Color>(
-                                                  FlutterFlowTheme.of(context)
-                                                      .primarytheme,
-                                                ),
-                                              ),
-                                            ),
+                                          return DataLoadWidget(
+                                            height: 80.0,
+                                            width: MediaQuery.sizeOf(context)
+                                                .width,
+                                            cmncolor:
+                                                FlutterFlowTheme.of(context)
+                                                    .boderdivder,
                                           );
                                         }
 
@@ -609,230 +673,231 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                           mainAxisAlignment:
                                               MainAxisAlignment.spaceBetween,
                                           children: [
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(12.0),
+                                              child: CachedNetworkImage(
+                                                fadeInDuration:
+                                                    Duration(milliseconds: 500),
+                                                fadeOutDuration:
+                                                    Duration(milliseconds: 500),
+                                                imageUrl: rowProductRecord
+                                                    .productImage,
+                                                width: 52.0,
+                                                height: 52.0,
+                                                fit: BoxFit.cover,
+                                                errorWidget: (context, error,
+                                                        stackTrace) =>
+                                                    Image.asset(
+                                                  'assets/images/error_image.png',
+                                                  width: 52.0,
+                                                  height: 52.0,
+                                                  fit: BoxFit.cover,
+                                                ),
+                                              ),
+                                            ),
                                             Expanded(
-                                              child: Row(
-                                                mainAxisSize: MainAxisSize.max,
-                                                children: [
-                                                  ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            12.0),
-                                                    child: CachedNetworkImage(
-                                                      fadeInDuration: Duration(
-                                                          milliseconds: 500),
-                                                      fadeOutDuration: Duration(
-                                                          milliseconds: 500),
-                                                      imageUrl: rowProductRecord
-                                                          .productImage,
-                                                      width: 52.0,
-                                                      height: 52.0,
-                                                      fit: BoxFit.cover,
-                                                      errorWidget: (context,
-                                                              error,
-                                                              stackTrace) =>
-                                                          Image.asset(
-                                                        'assets/images/error_image.png',
-                                                        width: 52.0,
-                                                        height: 52.0,
-                                                        fit: BoxFit.cover,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                  Padding(
-                                                    padding:
-                                                        EdgeInsetsDirectional
-                                                            .fromSTEB(14.0, 0.0,
-                                                                0.0, 0.0),
-                                                    child: Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .spaceEvenly,
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      children: [
-                                                        Text(
-                                                          '${rowProductRecord.productName}${ordersItem.isVariableWeight ? (ordersItem.actualWeight > 0.0 ? ' (${formatNumber(
-                                                              ordersItem
-                                                                  .actualWeight,
-                                                              formatType:
-                                                                  FormatType
-                                                                      .custom,
-                                                              format: '#.##',
-                                                              locale: '',
-                                                            )} kg)' : ' (${formatNumber(
-                                                              ordersItem
-                                                                  .minWeight,
-                                                              formatType:
-                                                                  FormatType
-                                                                      .custom,
-                                                              format: '#.##',
-                                                              locale: '',
-                                                            )} - ${formatNumber(
-                                                              ordersItem
-                                                                  .maxWeight,
-                                                              formatType:
-                                                                  FormatType
-                                                                      .custom,
-                                                              format: '#.##',
-                                                              locale: '',
-                                                            )} kg)') : ''}',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .textprimary,
-                                                                fontSize: 12.0,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                              ),
-                                                        ),
-                                                        Text(
+                                              child: Padding(
+                                                padding: EdgeInsetsDirectional
+                                                    .fromSTEB(
+                                                        14.0, 0.0, 0.0, 0.0),
+                                                child: Column(
+                                                  mainAxisSize:
+                                                      MainAxisSize.max,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceEvenly,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    Text(
+                                                      '${rowProductRecord.productName}${ordersItem.isVariableWeight ? (ordersItem.actualWeight > 0.0 ? ' (${formatNumber(
                                                           ordersItem
-                                                                  .isVariableWeight
-                                                              ? '${FFLocalizations.of(context).getVariableText(
-                                                                  enText:
-                                                                      'Quantity: ',
-                                                                  frText:
-                                                                      'Quantité : ',
-                                                                )}${formatNumber(
-                                                                  ordersItem
-                                                                      .totalItems,
-                                                                  formatType:
-                                                                      FormatType
-                                                                          .custom,
-                                                                  format:
-                                                                      '#.##',
-                                                                  locale: '',
-                                                                )}'
-                                                              : '1${rowProductRecord.unit} x ${formatNumber(
-                                                                  ordersItem
-                                                                      .totalItems,
-                                                                  formatType:
-                                                                      FormatType
-                                                                          .custom,
-                                                                  format:
-                                                                      '#.##',
-                                                                  locale: '',
-                                                                )}',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
-                                                                color: FlutterFlowTheme.of(
+                                                              .actualWeight,
+                                                          formatType:
+                                                              FormatType.custom,
+                                                          format: '#.##',
+                                                          locale: '',
+                                                        )} kg)' : ' (${formatNumber(
+                                                          ordersItem.minWeight,
+                                                          formatType:
+                                                              FormatType.custom,
+                                                          format: '#.##',
+                                                          locale: '',
+                                                        )} - ${formatNumber(
+                                                          ordersItem.maxWeight,
+                                                          formatType:
+                                                              FormatType.custom,
+                                                          format: '#.##',
+                                                          locale: '',
+                                                        )} kg)') : ''}',
+                                                      maxLines: 1,
+                                                      style: FlutterFlowTheme
+                                                              .of(context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
                                                                         context)
-                                                                    .primarytheme,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w500,
-                                                              ),
-                                                        ),
-                                                        if (ordersItem
-                                                                .isVariableWeight &&
-                                                            (ordersItem
-                                                                    .actualWeight <=
-                                                                0.0) &&
-                                                            (containerOrderRecord
-                                                                    .orderStatus ==
-                                                                'Preparing'))
-                                                          Builder(
-                                                            builder: (context) =>
-                                                                FFButtonWidget(
-                                                              onPressed:
-                                                                  () async {
-                                                                await showDialog(
-                                                                  context:
-                                                                      context,
-                                                                  builder:
-                                                                      (dialogContext) {
-                                                                    return Dialog(
-                                                                      elevation:
-                                                                          0,
-                                                                      insetPadding:
-                                                                          EdgeInsets
-                                                                              .zero,
-                                                                      backgroundColor:
-                                                                          Colors
-                                                                              .transparent,
-                                                                      alignment: AlignmentDirectional(
-                                                                              0.0,
-                                                                              0.0)
-                                                                          .resolve(
-                                                                              Directionality.of(context)),
-                                                                      child:
-                                                                          AddWeightOrderWidget(
-                                                                        orderRef:
-                                                                            widget.orderRef,
-                                                                        productRef:
-                                                                            ordersItem.productRef,
-                                                                        minWeight:
-                                                                            ordersItem.minWeight,
-                                                                        maxWeight:
-                                                                            ordersItem.maxWeight,
-                                                                        itemIndex:
-                                                                            ordersIndex,
-                                                                      ),
-                                                                    );
-                                                                  },
+                                                                    .bodyMediumFamily,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .textprimary,
+                                                            fontSize: 12.0,
+                                                            letterSpacing: 0.0,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumIsCustom,
+                                                          ),
+                                                      overflow:
+                                                          TextOverflow.ellipsis,
+                                                    ),
+                                                    Text(
+                                                      ordersItem
+                                                              .isVariableWeight
+                                                          ? '${FFLocalizations.of(context).getVariableText(
+                                                              enText:
+                                                                  'Quantity: ',
+                                                              frText:
+                                                                  'Quantité : ',
+                                                            )}${formatNumber(
+                                                              ordersItem
+                                                                  .totalItems,
+                                                              formatType:
+                                                                  FormatType
+                                                                      .custom,
+                                                              format: '#.##',
+                                                              locale: '',
+                                                            )}'
+                                                          : '1${rowProductRecord.unit} x ${formatNumber(
+                                                              ordersItem
+                                                                  .totalItems,
+                                                              formatType:
+                                                                  FormatType
+                                                                      .custom,
+                                                              format: '#.##',
+                                                              locale: '',
+                                                            )}',
+                                                      style: FlutterFlowTheme
+                                                              .of(context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .primarytheme,
+                                                            letterSpacing: 0.0,
+                                                            fontWeight:
+                                                                FontWeight.w500,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumIsCustom,
+                                                          ),
+                                                    ),
+                                                    if (ordersItem
+                                                            .isVariableWeight &&
+                                                        (ordersItem
+                                                                .actualWeight <=
+                                                            0.0) &&
+                                                        (containerOrderRecord
+                                                                .orderStatus ==
+                                                            'Preparing') &&
+                                                        (containerOrderRecord
+                                                                .balancePaymentStatus !=
+                                                            'payment_requested'))
+                                                      Builder(
+                                                        builder: (context) =>
+                                                            FFButtonWidget(
+                                                          onPressed: () async {
+                                                            await showDialog(
+                                                              context: context,
+                                                              builder:
+                                                                  (dialogContext) {
+                                                                return Dialog(
+                                                                  elevation: 0,
+                                                                  insetPadding:
+                                                                      EdgeInsets
+                                                                          .zero,
+                                                                  backgroundColor:
+                                                                      Colors
+                                                                          .transparent,
+                                                                  alignment: AlignmentDirectional(
+                                                                          0.0,
+                                                                          0.0)
+                                                                      .resolve(
+                                                                          Directionality.of(
+                                                                              context)),
+                                                                  child:
+                                                                      AddWeightOrderWidget(
+                                                                    orderRef:
+                                                                        widget!
+                                                                            .orderRef,
+                                                                    productRef:
+                                                                        ordersItem
+                                                                            .productRef,
+                                                                    minWeight:
+                                                                        ordersItem
+                                                                            .minWeight,
+                                                                    maxWeight:
+                                                                        ordersItem
+                                                                            .maxWeight,
+                                                                    itemIndex:
+                                                                        ordersIndex,
+                                                                  ),
                                                                 );
                                                               },
-                                                              text: FFLocalizations
-                                                                      .of(context)
-                                                                  .getVariableText(
-                                                                enText:
-                                                                    'Add/Update actual weight',
-                                                                frText:
-                                                                    'Ajouter/Mettre à jour le poids réel',
-                                                              ),
-                                                              options:
-                                                                  FFButtonOptions(
-                                                                height: 40.0,
-                                                                padding: EdgeInsetsDirectional
+                                                            );
+                                                          },
+                                                          text: FFLocalizations
+                                                                  .of(context)
+                                                              .getVariableText(
+                                                            enText:
+                                                                'Add/Update actual weight',
+                                                            frText:
+                                                                'Ajouter/Mettre à jour le poids réel',
+                                                          ),
+                                                          options:
+                                                              FFButtonOptions(
+                                                            height: 40.0,
+                                                            padding:
+                                                                EdgeInsetsDirectional
                                                                     .fromSTEB(
                                                                         16.0,
                                                                         0.0,
                                                                         16.0,
                                                                         0.0),
-                                                                iconPadding:
-                                                                    EdgeInsetsDirectional
-                                                                        .fromSTEB(
-                                                                            0.0,
-                                                                            0.0,
-                                                                            0.0,
-                                                                            0.0),
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .primarytheme,
-                                                                textStyle:
-                                                                    TextStyle(
-                                                                  color: FlutterFlowTheme.of(
-                                                                          context)
-                                                                      .alternate,
-                                                                ),
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .circular(
-                                                                            8.0),
-                                                              ),
+                                                            iconPadding:
+                                                                EdgeInsetsDirectional
+                                                                    .fromSTEB(
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0,
+                                                                        0.0),
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .primarytheme,
+                                                            textStyle:
+                                                                TextStyle(
+                                                              color: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .alternate,
                                                             ),
+                                                            borderRadius:
+                                                                BorderRadius
+                                                                    .circular(
+                                                                        8.0),
                                                           ),
-                                                      ],
-                                                    ),
-                                                  ),
-                                                ],
+                                                        ),
+                                                      ),
+                                                  ],
+                                                ),
                                               ),
                                             ),
                                             Padding(
@@ -850,18 +915,110 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                                     mainAxisSize:
                                                         MainAxisSize.max,
                                                     children: [
-                                                      Text(
-                                                          ordersItem.isVariableWeight
-                                                              ? '${formatLanguageCurrency(ordersItem.pricePerKg, FFLocalizations.of(context).languageCode)}/kg'
-                                                              : formatLanguageCurrency(rowProductRecord.price, FFLocalizations.of(context).languageCode),
-                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                            fontFamily: 'Satoshi',
-                                                            color: FlutterFlowTheme.of(context).textprimary,
-                                                            fontSize: 16.0,
-                                                            letterSpacing: 0.0,
-                                                            fontWeight: FontWeight.w500,
+                                                      Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.max,
+                                                        children: [
+                                                          if (FFLocalizations.of(
+                                                                      context)
+                                                                  .languageCode !=
+                                                              'fr')
+                                                            Text(
+                                                              FFLocalizations.of(
+                                                                      context)
+                                                                  .getText(
+                                                                '3bt3xmg9' /* $ */,
+                                                              ),
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    fontFamily:
+                                                                        FlutterFlowTheme.of(context)
+                                                                            .bodyMediumFamily,
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .textprimary,
+                                                                    fontSize:
+                                                                        16.0,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    useGoogleFonts:
+                                                                        !FlutterFlowTheme.of(context)
+                                                                            .bodyMediumIsCustom,
+                                                                  ),
+                                                            ),
+                                                          Text(
+                                                            valueOrDefault<
+                                                                String>(
+                                                              ordersItem
+                                                                      .isVariableWeight
+                                                                  ? '${ordersItem.pricePerKg.toString()}/kg'
+                                                                  : rowProductRecord
+                                                                      .price
+                                                                      .toString(),
+                                                              '0',
+                                                            ),
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  fontFamily: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMediumFamily,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .textprimary,
+                                                                  fontSize:
+                                                                      16.0,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w500,
+                                                                  useGoogleFonts:
+                                                                      !FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMediumIsCustom,
+                                                                ),
                                                           ),
-                                                        ),
+                                                          if (FFLocalizations.of(
+                                                                      context)
+                                                                  .languageCode ==
+                                                              'fr')
+                                                            Text(
+                                                              FFLocalizations.of(
+                                                                      context)
+                                                                  .getText(
+                                                                'drm85sfv' /* € */,
+                                                              ),
+                                                              style: FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMedium
+                                                                  .override(
+                                                                    fontFamily:
+                                                                        FlutterFlowTheme.of(context)
+                                                                            .bodyMediumFamily,
+                                                                    color: FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .textprimary,
+                                                                    fontSize:
+                                                                        16.0,
+                                                                    letterSpacing:
+                                                                        0.0,
+                                                                    fontWeight:
+                                                                        FontWeight
+                                                                            .w500,
+                                                                    useGoogleFonts:
+                                                                        !FlutterFlowTheme.of(context)
+                                                                            .bodyMediumIsCustom,
+                                                                  ),
+                                                            ),
+                                                        ],
+                                                      ),
                                                     ],
                                                   ),
                                                 ],
@@ -891,10 +1048,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                                 Row(
@@ -910,13 +1071,18 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w500,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     Text(
@@ -928,12 +1094,17 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             fontSize: 16.0,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.w500,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                     if (FFLocalizations.of(context)
@@ -946,13 +1117,18 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               fontSize: 16.0,
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w500,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                   ],
@@ -975,22 +1151,91 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
-                                Text(
-                                      formatLanguageCurrency(containerOrderRecord.totalAmmount, FFLocalizations.of(context).languageCode),
-                                      style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                        fontFamily: 'Satoshi',
-                                        color: FlutterFlowTheme.of(context).textprimary,
-                                        fontSize: 16.0,
-                                        letterSpacing: 0.0,
-                                        fontWeight: FontWeight.w500,
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    if (FFLocalizations.of(context)
+                                            .languageCode !=
+                                        'fr')
+                                      Text(
+                                        FFLocalizations.of(context).getText(
+                                          'y1hs73k7' /* $ */,
+                                        ),
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .textprimary,
+                                              fontSize: 16.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w500,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
+                                            ),
                                       ),
+                                    Text(
+                                      valueOrDefault<String>(
+                                        containerOrderRecord.totalAmmount
+                                            .toString(),
+                                        '0',
+                                      ),
+                                      style: FlutterFlowTheme.of(context)
+                                          .bodyMedium
+                                          .override(
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
+                                            color: FlutterFlowTheme.of(context)
+                                                .textprimary,
+                                            fontSize: 16.0,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.w500,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
+                                          ),
                                     ),
+                                    if (FFLocalizations.of(context)
+                                            .languageCode ==
+                                        'fr')
+                                      Text(
+                                        FFLocalizations.of(context).getText(
+                                          'ztvsrv1m' /* € */,
+                                        ),
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .textprimary,
+                                              fontSize: 16.0,
+                                              letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w500,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
+                                            ),
+                                      ),
+                                  ],
+                                ),
                               ],
                             ),
                           ].divide(SizedBox(height: 12.0)),
@@ -1002,9 +1247,7 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                     padding:
                         EdgeInsetsDirectional.fromSTEB(16.0, 0.0, 16.0, 12.0),
                     child: Container(
-                      decoration: BoxDecoration(
-                        color: FlutterFlowTheme.of(context).card,
-                      ),
+                      decoration: BoxDecoration(),
                       child: Padding(
                         padding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 25.0, 0.0, 0.0),
@@ -1017,7 +1260,8 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                         'Rejected') &&
                                     (containerOrderRecord.orderStatus !=
                                         'Canceled')) &&
-                                (containerOrderRecord.trackingUrl != '') &&
+                                (containerOrderRecord.trackingUrl != null &&
+                                    containerOrderRecord.trackingUrl != '') &&
                                 (containerOrderRecord.isAgricoDeliver == true))
                               InkWell(
                                 splashColor: Colors.transparent,
@@ -1040,12 +1284,17 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .orange,
                                             letterSpacing: 0.0,
                                             decoration:
                                                 TextDecoration.underline,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                   ),
@@ -1073,17 +1322,28 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textsecondary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                               ),
+                            wrapWithModel(
+                              model: _model.orderRejectionStatusCardModel,
+                              updateCallback: () => safeSetState(() {}),
+                              child: OrderRejectionStatusCardWidget(
+                                order: containerOrderRecord,
+                                showProducerDetails: true,
+                              ),
+                            ),
                             if ((containerOrderRecord.orderStatus ==
                                     'Preparing') &&
-                                (containerOrderRecord.isVariableWeightOrder ==
-                                    true) &&
+                                containerOrderRecord.isVariableWeightOrder &&
                                 (containerOrderRecord.isSuspend == false) &&
                                 (containerOrderRecord.orderItems
                                         .where((e) =>
@@ -1102,17 +1362,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                 onPressed: () async {
                                   await actions.sendWeightPaymentRequest(
                                     context,
-                                    containerOrderRecord.reference.id,
+                                    widget!.orderRef!.id,
                                   );
                                 },
-                                text: FFLocalizations.of(context)
-                                    .getVariableText(
-                                  enText: 'Send Payment Request',
-                                  frText: 'Envoyer la demande de paiement',
+                                text: FFLocalizations.of(context).getText(
+                                  'z3wu6aaz' /* Send Payment Request */,
                                 ),
                                 options: FFButtonOptions(
                                   width: double.infinity,
-                                  height: 48.0,
+                                  height: 45.0,
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       16.0, 0.0, 16.0, 0.0),
                                   iconPadding: EdgeInsetsDirectional.fromSTEB(
@@ -1122,33 +1380,34 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .titleSmallFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.bold,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .titleSmallIsCustom,
                                       ),
                                   elevation: 0.0,
-                                  borderSide: BorderSide(
-                                    color: FlutterFlowTheme.of(context)
-                                        .primarytheme,
-                                  ),
-                                  borderRadius: BorderRadius.circular(12.0),
+                                  borderRadius: BorderRadius.circular(8.0),
                                 ),
                               ),
-                            if ((containerOrderRecord.isVariableWeightOrder ==
-                                    true) &&
-                                ((containerOrderRecord
-                                            .settlementRefundAmount() ??
-                                        0.0) >
+                            if (containerOrderRecord.isVariableWeightOrder &&
+                                (containerOrderRecord.refundDueAmount > 0.0) &&
+                                (containerOrderRecord.orderStatus ==
+                                    'Preparing') &&
+                                (containerOrderRecord.orderItems
+                                        .where((e) =>
+                                            e.isVariableWeight &&
+                                            (e.actualWeight <= 0.0))
+                                        .toList()
+                                        .length ==
                                     0) &&
                                 ((containerOrderRecord.refundStatus == '') ||
                                     (containerOrderRecord.refundStatus ==
-                                        'failed')) &&
-                                ((containerOrderRecord.orderStatus ==
-                                        'Preparing') ||
-                                    (containerOrderRecord.orderStatus ==
-                                        'Picked Up')))
+                                        'failed')))
                               FFButtonWidget(
                                 onPressed: () async {
                                   await actions.createWeightRefund(
@@ -1157,10 +1416,10 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   );
                                 },
                                 text:
-                                    'Refund customer ${formatLanguageCurrency(containerOrderRecord.settlementRefundAmount()!, FFLocalizations.of(context).languageCode)}',
+                                    'Refund customer ${FFLocalizations.of(context).languageCode == 'fr' ? '€' : '\$'}${containerOrderRecord.refundDueAmount.toString()}',
                                 options: FFButtonOptions(
                                   width: double.infinity,
-                                  height: 48.0,
+                                  height: 45.0,
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       16.0, 0.0, 16.0, 0.0),
                                   iconPadding: EdgeInsetsDirectional.fromSTEB(
@@ -1170,18 +1429,18 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                        fontFamily: 'Satoshi',
-                                        color:
-                                            FlutterFlowTheme.of(context).alternate,
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .titleSmallFamily,
+                                        color: FlutterFlowTheme.of(context)
+                                            .alternate,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.bold,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .titleSmallIsCustom,
                                       ),
                                   elevation: 0.0,
-                                  borderSide: BorderSide(
-                                    color: FlutterFlowTheme.of(context)
-                                        .primarytheme,
-                                  ),
-                                  borderRadius: BorderRadius.circular(12.0),
+                                  borderRadius: BorderRadius.circular(8.0),
                                 ),
                               ),
                             if (((containerOrderRecord.orderStatus !=
@@ -1194,6 +1453,7 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                     'farmpickup'))
                               FFButtonWidget(
                                 onPressed: () async {
+                                  var _shouldSetState = false;
                                   if ((containerOrderRecord.orderStatus ==
                                           'Preparing') &&
                                       (containerOrderRecord.orderItems
@@ -1212,7 +1472,9 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                         frText:
                                             'Ajoutez le poids réel de chaque produit vendu au poids. Le client doit régler le solde restant avant que vous puissiez mettre à jour le statut de la commande.',
                                       ),
+                                      Colors.red,
                                     );
+                                    if (_shouldSetState) safeSetState(() {});
                                     return;
                                   }
                                   if (containerOrderRecord.orderStatus ==
@@ -1278,20 +1540,62 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                     } else {
                                       if (containerOrderRecord.orderStatus ==
                                           'Preparing') {
-                                        final dispatchResult =
-                                            await actions
-                                                .updateOrderFulfilmentStatus(
+                                        _model.statusUpdated = await actions
+                                            .updateOrderFulfilmentStatus(
                                           context,
-                                          containerOrderRecord.reference.id,
+                                          widget!.orderRef!.id,
                                           'Picked Up',
                                         );
-                                        if (dispatchResult.isEmpty) return;
-                                        if (dispatchResult == 'changed') {
+                                        _shouldSetState = true;
+                                        if (_model.statusUpdated != 'changed') {
+                                          if (_shouldSetState)
+                                            safeSetState(() {});
+                                          return;
+                                        }
+                                        triggerPushNotification(
+                                          notificationTitle: 'Order Picked Up',
+                                          notificationText:
+                                              'Your order has been  ready for pickup .',
+                                          userRefs: [
+                                            containerOrderRecord.userRef!
+                                          ],
+                                          initialPageName: 'OrderDetails',
+                                          parameterData: {
+                                            'orderRef':
+                                                containerOrderRecord.reference,
+                                          },
+                                        );
+
+                                        await containerOrderRecord.userRef!
+                                            .update({
+                                          ...mapToFirestore(
+                                            {
+                                              'notification_count':
+                                                  FieldValue.increment(1),
+                                            },
+                                          ),
+                                        });
+                                      } else {
+                                        if (containerOrderRecord.orderStatus ==
+                                            'Picked Up') {
+                                          _model.statusUpdate = await actions
+                                              .updateOrderFulfilmentStatus(
+                                            context,
+                                            widget!.orderRef!.id,
+                                            'Delivered',
+                                          );
+                                          _shouldSetState = true;
+                                          if (_model.statusUpdate !=
+                                              'changed') {
+                                            if (_shouldSetState)
+                                              safeSetState(() {});
+                                            return;
+                                          }
                                           triggerPushNotification(
                                             notificationTitle:
-                                                'Order Picked Up',
+                                                'Order Delivered',
                                             notificationText:
-                                                'Your order has been  ready for pickup .',
+                                                'Your order has been successfully delivered. Enjoy!',
                                             userRefs: [
                                               containerOrderRecord.userRef!
                                             ],
@@ -1312,48 +1616,11 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                             ),
                                           });
                                         }
-                                      } else {
-                                        if (containerOrderRecord.orderStatus ==
-                                            'Picked Up') {
-                                          final dispatchResult =
-                                              await actions
-                                                  .updateOrderFulfilmentStatus(
-                                            context,
-                                            containerOrderRecord.reference.id,
-                                            'Delivered',
-                                          );
-                                          if (dispatchResult.isEmpty) return;
-                                          if (dispatchResult == 'changed') {
-                                            triggerPushNotification(
-                                              notificationTitle:
-                                                  'Order Delivered',
-                                              notificationText:
-                                                  'Your order has been successfully delivered. Enjoy!',
-                                              userRefs: [
-                                                containerOrderRecord.userRef!
-                                              ],
-                                              initialPageName: 'OrderDetails',
-                                              parameterData: {
-                                                'orderRef':
-                                                    containerOrderRecord
-                                                        .reference,
-                                              },
-                                            );
-
-                                            await containerOrderRecord.userRef!
-                                                .update({
-                                              ...mapToFirestore(
-                                                {
-                                                  'notification_count':
-                                                      FieldValue.increment(1),
-                                                },
-                                              ),
-                                            });
-                                          }
-                                        }
                                       }
                                     }
                                   }
+
+                                  if (_shouldSetState) safeSetState(() {});
                                 },
                                 text:
                                     '${FFLocalizations.of(context).getVariableText(
@@ -1404,11 +1671,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .titleSmallFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.bold,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .titleSmallIsCustom,
                                       ),
                                   elevation: 0.0,
                                   borderRadius: BorderRadius.circular(8.0),
@@ -1451,6 +1722,7 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                         frText:
                                             'Ajoutez le poids réel de chaque produit vendu au poids. Le client doit régler le solde restant avant que vous puissiez mettre à jour le statut de la commande.',
                                       ),
+                                      Colors.red,
                                     );
                                     if (_shouldSetState) safeSetState(() {});
                                     return;
@@ -1524,14 +1796,19 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                           _model.manifestitem = [];
                                           safeSetState(() {});
                                           for (int loop1Index = 0;
-                                              loop1Index <=
-                                                  containerOrderRecord
-                                                          .orderItems.length -
-                                                      1;
+                                              loop1Index >= 0 &&
+                                                  loop1Index <=
+                                                      (containerOrderRecord
+                                                              .orderItems
+                                                              .length -
+                                                          1);
                                               loop1Index++) {
+                                            final loop$1Items =
+                                                containerOrderRecord.orderItems;
+                                            if (loop1Index >=
+                                                loop$1Items.length) break;
                                             final currentLoop1Item =
-                                                containerOrderRecord
-                                                    .orderItems[loop1Index];
+                                                loop$1Items[loop1Index];
                                             _model.productname =
                                                 await ProductRecord
                                                     .getDocumentOnce(
@@ -1549,201 +1826,167 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                             safeSetState(() {});
                                           }
                                         } else {
-                                          final dispatchResult =
-                                              await actions
-                                                  .updateOrderFulfilmentStatus(
+                                          _model.statusUpdated1 = await actions
+                                              .updateOrderFulfilmentStatus(
                                             context,
-                                            containerOrderRecord.reference.id,
+                                            widget!.orderRef!.id,
                                             'Picked Up',
                                           );
-                                          if (dispatchResult.isEmpty) return;
-                                          if (dispatchResult == 'changed') {
-                                            triggerPushNotification(
-                                              notificationTitle:
-                                                  'Order Picked Up',
-                                              notificationText:
-                                                  'Your order has been picked up and is ready for transit.',
-                                              userRefs: [
-                                                containerOrderRecord.userRef!
-                                              ],
-                                              initialPageName: 'OrderDetails',
-                                              parameterData: {
-                                                'orderRef':
-                                                    containerOrderRecord
-                                                        .reference,
-                                              },
-                                            );
-
-                                            await containerOrderRecord.userRef!
-                                                .update({
-                                              ...mapToFirestore(
-                                                {
-                                                  'notification_count':
-                                                      FieldValue.increment(1),
-                                                },
-                                              ),
-                                            });
+                                          _shouldSetState = true;
+                                          if (_model.statusUpdated1 !=
+                                              'changed') {
+                                            if (_shouldSetState)
+                                              safeSetState(() {});
+                                            return;
                                           }
+                                          triggerPushNotification(
+                                            notificationTitle:
+                                                'Order Picked Up',
+                                            notificationText:
+                                                'Your order has been picked up and is ready for transit.',
+                                            userRefs: [
+                                              containerOrderRecord.userRef!
+                                            ],
+                                            initialPageName: 'OrderDetails',
+                                            parameterData: {
+                                              'orderRef': containerOrderRecord
+                                                  .reference,
+                                            },
+                                          );
+
+                                          await containerOrderRecord.userRef!
+                                              .update({
+                                            ...mapToFirestore(
+                                              {
+                                                'notification_count':
+                                                    FieldValue.increment(1),
+                                              },
+                                            ),
+                                          });
                                           Navigator.pop(context);
                                           if (_shouldSetState)
                                             safeSetState(() {});
                                           return;
                                         }
 
-                                        final uberIdToken =
-                                            await actions.getFirebaseIdToken();
-                                        if (uberIdToken == null ||
-                                            uberIdToken.isEmpty) {
-                                          await actions.toast(
-                                            context,
-                                            FFLocalizations.of(context)
-                                                .getVariableText(
-                                              enText:
-                                                  'Your session has expired. Please sign in again.',
-                                              frText:
-                                                  'Votre session a expiré. Veuillez vous reconnecter.',
-                                            ),
-                                          );
-                                          if (_shouldSetState)
-                                            safeSetState(() {});
-                                          return;
-                                        }
-
-                                        // P4-04 T5 F7: resolve the same
-                                        // trusted addresses the backend uses
-                                        // for the server-owned Uber payload.
-                                        final dispatchContext =
-                                            await actions
-                                                .resolveUberDispatchContext(
-                                          containerOrderRecord.reference.id,
+                                        _model.dispatchContext = await actions
+                                            .resolveUberDispatchContext(
+                                          widget!.orderRef!.id,
                                         );
-                                        final pickupAddress =
-                                            dispatchContext['pickup_address'] ??
-                                                '';
-                                        final dropoffAddress =
-                                            dispatchContext['dropoff_address'] ??
-                                                '';
-                                        if (pickupAddress.isEmpty ||
-                                            dropoffAddress.isEmpty) {
-                                          await actions.toast(
-                                            context,
-                                            FFLocalizations.of(context)
-                                                .getVariableText(
-                                              enText:
-                                                  'The delivery address could not be resolved from this order. Update the order address before dispatching.',
-                                              frText:
-                                                  'L’adresse de livraison n’a pas pu être déterminée à partir de cette commande. Mettez à jour l’adresse avant l’expédition.',
-                                            ),
+                                        _shouldSetState = true;
+                                        if ((getJsonField(
+                                                  _model.dispatchContext,
+                                                  r'''$.pickup_address''',
+                                                ) !=
+                                                null) ||
+                                            (getJsonField(
+                                                  _model.dispatchContext,
+                                                  r'''$.dropoff_address''',
+                                                ) !=
+                                                null)) {
+                                          _model.quoteResponse =
+                                              await GetDeliveryQuoteCall.call(
+                                            pickupAddress: getJsonField(
+                                              _model.dispatchContext,
+                                              r'''$.pickup_address''',
+                                            ).toString(),
+                                            dropoffAddress: getJsonField(
+                                              _model.dispatchContext,
+                                              r'''$.dropoff_address''',
+                                            ).toString(),
+                                            orderId: widget!.orderRef?.id,
                                           );
-                                          if (_shouldSetState)
-                                            safeSetState(() {});
-                                          return;
-                                        }
 
-                                        // P4-04 T5 F2: request a FRESH quote
-                                        // associated with this order on every
-                                        // dispatch attempt. Never reuse the
-                                        // checkout display quote.
-                                        final quoteResponse =
-                                            await GetDeliveryQuoteCall.call(
-                                          pickupAddress: pickupAddress,
-                                          dropoffAddress: dropoffAddress,
-                                          orderId:
-                                              containerOrderRecord.reference.id,
-                                        );
-                                        final quoteId =
-                                            (quoteResponse.succeeded ?? false)
-                                                ? actions
-                                                    .classifyUberQuoteResponse(
-                                                    quoteResponse.jsonBody,
-                                                  )
-                                                : null;
-                                        if (quoteId == null) {
-                                          final quoteCode =
-                                              actions.uberDispatchErrorCode(
-                                            quoteResponse.jsonBody,
-                                          );
-                                          await actions.toast(
-                                            context,
-                                            _uberDispatchErrorMessage(
+                                          _shouldSetState = true;
+                                          if (!(_model
+                                                  .quoteResponse?.succeeded ??
+                                              true)) {
+                                            await actions.toast(
                                               context,
-                                              quoteCode,
                                               GetDeliveryQuoteCall.error(
-                                                quoteResponse.jsonBody,
-                                              ),
-                                            ),
+                                                (_model.quoteResponse
+                                                        ?.jsonBody ??
+                                                    ''),
+                                              )!,
+                                              FlutterFlowTheme.of(context)
+                                                  .error,
+                                            );
+                                            if (_shouldSetState)
+                                              safeSetState(() {});
+                                            return;
+                                          }
+                                        } else {
+                                          await actions.toast(
+                                            context,
+                                            'The delivery address could not be resolved from this order. Update the order address before dispatching.',
+                                            FlutterFlowTheme.of(context).error,
                                           );
                                           if (_shouldSetState)
                                             safeSetState(() {});
                                           return;
                                         }
 
-                                        // P4-04 T5 F3/F4: creation sends the
-                                        // persisted quote id and no test-only
-                                        // specifications.
                                         _model.apiResult7q6 =
                                             await CreateDeliveryCopyCall.call(
-                                          pickupAddress: pickupAddress,
-                                          dropoffAddress: dropoffAddress,
+                                          pickupAddress: getJsonField(
+                                            _model.dispatchContext,
+                                            r'''$.pickup_address''',
+                                          ).toString(),
+                                          dropoffAddress: getJsonField(
+                                            _model.dispatchContext,
+                                            r'''$.dropoff_address''',
+                                          ).toString(),
+                                          dropoffName: containerOrderRecord
+                                              .delievryAddress.fullName,
+                                          dropoffPhoneNumber:
+                                              containerOrderRecord
+                                                  .delievryAddress.phoneNo,
                                           manifestItemsJson: _model.manifestitem
                                               .map((e) => e.toMap())
                                               .toList(),
-                                          orderId:
-                                              containerOrderRecord.reference.id,
-                                          quoteId: quoteId,
-                                          idToken: uberIdToken,
+                                          orderId: widget!.orderRef?.id,
+                                          token: currentJwtToken,
+                                          quoteId: GetDeliveryQuoteCall.id(
+                                            (_model.quoteResponse?.jsonBody ??
+                                                ''),
+                                          ),
                                         );
 
                                         _shouldSetState = true;
-
-                                        // P4-04 T5 F5: only a verified
-                                        // success envelope with a non-empty
-                                        // delivery id counts as success.
-                                        final createResult = actions
-                                            .classifyUberDeliveryCreateResponse(
-                                          _model.apiResult7q6?.jsonBody ?? '',
-                                          orderId: containerOrderRecord
-                                              .reference.id,
-                                        );
-                                        if (!createResult.succeeded) {
-                                          final createCode =
-                                              actions.uberDispatchErrorCode(
-                                            _model.apiResult7q6?.jsonBody ?? '',
-                                          );
-                                          await actions.toast(
+                                        if ((_model.apiResult7q6?.succeeded ??
+                                            true)) {
+                                          if (CreateDeliveryCopyCall
+                                                      .uberDeliveryId(
+                                                    (_model.apiResult7q6
+                                                            ?.jsonBody ??
+                                                        ''),
+                                                  ) ==
+                                                  null ||
+                                              CreateDeliveryCopyCall
+                                                      .uberDeliveryId(
+                                                    (_model.apiResult7q6
+                                                            ?.jsonBody ??
+                                                        ''),
+                                                  ) ==
+                                                  '') {
+                                            if (_shouldSetState)
+                                              safeSetState(() {});
+                                            return;
+                                          }
+                                          _model.statusUpdated2 = await actions
+                                              .updateOrderFulfilmentStatus(
                                             context,
-                                            _uberDispatchErrorMessage(
-                                              context,
-                                              createCode,
-                                              CreateDeliveryCopyCall.error(
-                                                _model.apiResult7q6?.jsonBody ??
-                                                    '',
-                                              ),
-                                            ),
+                                            widget!.orderRef!.id,
+                                            'Picked Up',
                                           );
-                                          if (_shouldSetState)
-                                            safeSetState(() {});
-                                          return;
-                                        }
+                                          _shouldSetState = true;
+                                          if (_model.statusUpdated2 !=
+                                              'changed') {
+                                            if (_shouldSetState)
+                                              safeSetState(() {});
+                                            return;
+                                          }
 
-                                        // The backend persists the Uber
-                                        // delivery ID, status, tracking URL and
-                                        // costs itself; only the trusted
-                                        // fulfilment transition is requested
-                                        // here. An idempotent `alreadyCreated`
-                                        // response still goes through the
-                                        // server transition, which reports
-                                        // `alreadyAtStatus` without a duplicate
-                                        // notification.
-                                        final dispatchResult =
-                                            await actions
-                                                .updateOrderFulfilmentStatus(
-                                          context,
-                                          containerOrderRecord.reference.id,
-                                          'Picked Up',
-                                        );
-                                        if (dispatchResult.isEmpty) return;
-                                        if (dispatchResult == 'changed') {
                                           await containerOrderRecord.userRef!
                                               .update({
                                             ...mapToFirestore(
@@ -1754,7 +1997,8 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                             ),
                                           });
                                           triggerPushNotification(
-                                            notificationTitle: 'Order Picked Up',
+                                            notificationTitle:
+                                                'Order Picked Up',
                                             notificationText:
                                                 'Your order has been picked up and is ready for transit.',
                                             userRefs: [
@@ -1762,54 +2006,120 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                             ],
                                             initialPageName: 'OrderDetails',
                                             parameterData: {
-                                              'orderRef':
-                                                  containerOrderRecord.reference,
+                                              'orderRef': containerOrderRecord
+                                                  .reference,
                                             },
                                           );
-                                        }
-                                        ScaffoldMessenger.of(context)
-                                            .showSnackBar(
-                                          SnackBar(
-                                            content: Text(
-                                              'agrico is coming to pick up product',
-                                              style: TextStyle(
-                                                color: FlutterFlowTheme.of(
-                                                        context)
-                                                    .primaryText,
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                'agrico is coming to pick up product',
+                                                style: TextStyle(
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .primaryText,
+                                                ),
                                               ),
+                                              duration:
+                                                  Duration(milliseconds: 4000),
+                                              backgroundColor:
+                                                  FlutterFlowTheme.of(context)
+                                                      .secondary,
                                             ),
-                                            duration:
-                                                Duration(milliseconds: 4000),
-                                            backgroundColor:
-                                                FlutterFlowTheme.of(context)
-                                                    .secondary,
-                                          ),
-                                        );
+                                          );
+                                        } else {
+                                          ScaffoldMessenger.of(context)
+                                              .showSnackBar(
+                                            SnackBar(
+                                              content: Text(
+                                                CreateDeliveryCopyCall.error(
+                                                  (_model.apiResult7q6
+                                                          ?.jsonBody ??
+                                                      ''),
+                                                )!,
+                                                style: TextStyle(
+                                                  color: FlutterFlowTheme.of(
+                                                          context)
+                                                      .primaryText,
+                                                ),
+                                              ),
+                                              duration:
+                                                  Duration(milliseconds: 4000),
+                                              backgroundColor:
+                                                  Color(0xFF4B39EF),
+                                            ),
+                                          );
+                                        }
                                       } else {
                                         if (containerOrderRecord.orderStatus ==
                                             'Picked Up') {
-                                          final dispatchResult =
-                                              await actions
-                                                  .updateOrderFulfilmentStatus(
+                                          _model.statusUpdated4 = await actions
+                                              .updateOrderFulfilmentStatus(
                                             context,
-                                            containerOrderRecord.reference.id,
+                                            widget!.orderRef!.id,
                                             'In Transit',
                                           );
-                                          if (dispatchResult.isEmpty) return;
-                                          if (dispatchResult == 'changed') {
+                                          _shouldSetState = true;
+                                          if (_model.statusUpdated4 !=
+                                              'changed') {
+                                            if (_shouldSetState)
+                                              safeSetState(() {});
+                                            return;
+                                          }
+                                          triggerPushNotification(
+                                            notificationTitle:
+                                                'Order on the Way',
+                                            notificationText:
+                                                'Great news! Your order is in transit and moving toward you.',
+                                            userRefs: [
+                                              containerOrderRecord.userRef!
+                                            ],
+                                            initialPageName: 'OrderDetails',
+                                            parameterData: {
+                                              'orderRef': containerOrderRecord
+                                                  .reference,
+                                            },
+                                          );
+
+                                          await containerOrderRecord.userRef!
+                                              .update({
+                                            ...mapToFirestore(
+                                              {
+                                                'notification_count':
+                                                    FieldValue.increment(1),
+                                              },
+                                            ),
+                                          });
+                                        } else {
+                                          if (containerOrderRecord
+                                                  .orderStatus ==
+                                              'In Transit') {
+                                            _model.statusUpdated5 = await actions
+                                                .updateOrderFulfilmentStatus(
+                                              context,
+                                              widget!.orderRef!.id,
+                                              'Delivered',
+                                            );
+                                            _shouldSetState = true;
+                                            if (_model.statusUpdated5 !=
+                                                'changed') {
+                                              if (_shouldSetState)
+                                                safeSetState(() {});
+                                              return;
+                                            }
                                             triggerPushNotification(
                                               notificationTitle:
-                                                  'Order on the Way',
+                                                  'Order Delivered',
                                               notificationText:
-                                                  'Great news! Your order is in transit and moving toward you.',
+                                                  'Your order has been successfully delivered. Enjoy!',
                                               userRefs: [
                                                 containerOrderRecord.userRef!
                                               ],
                                               initialPageName: 'OrderDetails',
                                               parameterData: {
-                                                'orderRef':
-                                                    containerOrderRecord
-                                                        .reference,
+                                                'orderRef': containerOrderRecord
+                                                    .reference,
                                               },
                                             );
 
@@ -1822,49 +2132,6 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                                 },
                                               ),
                                             });
-                                          }
-                                        } else {
-                                          if (containerOrderRecord
-                                                  .orderStatus ==
-                                              'In Transit') {
-                                            final dispatchResult =
-                                                await actions
-                                                    .updateOrderFulfilmentStatus(
-                                              context,
-                                              containerOrderRecord
-                                                  .reference.id,
-                                              'Delivered',
-                                            );
-                                            if (dispatchResult.isEmpty) return;
-                                            if (dispatchResult == 'changed') {
-                                              triggerPushNotification(
-                                                notificationTitle:
-                                                    'Order Delivered',
-                                                notificationText:
-                                                    'Your order has been successfully delivered. Enjoy!',
-                                                userRefs: [
-                                                  containerOrderRecord.userRef!
-                                                ],
-                                                initialPageName:
-                                                    'OrderDetails',
-                                                parameterData: {
-                                                  'orderRef':
-                                                      containerOrderRecord
-                                                          .reference,
-                                                },
-                                              );
-
-                                              await containerOrderRecord
-                                                  .userRef!
-                                                  .update({
-                                                ...mapToFirestore(
-                                                  {
-                                                    'notification_count':
-                                                        FieldValue.increment(1),
-                                                  },
-                                                ),
-                                              });
-                                            }
                                           }
                                         }
                                       }
@@ -1930,11 +2197,15 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .titleSmallFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.bold,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .titleSmallIsCustom,
                                       ),
                                   elevation: 0.0,
                                   borderSide: BorderSide(
@@ -1944,13 +2215,22 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   borderRadius: BorderRadius.circular(12.0),
                                 ),
                               ),
-                            if (canProducerReject(containerOrderRecord))
+                            if ((containerOrderRecord.orderConfiramtionTime == null) &&
+                                ((containerOrderRecord.orderStatus !=
+                                        'Delivered') &&
+                                    (containerOrderRecord.orderStatus !=
+                                        'Rejected') &&
+                                    (containerOrderRecord.orderStatus !=
+                                        'Picked Up') &&
+                                    (containerOrderRecord.orderStatus !=
+                                        'In Transit') &&
+                                    (containerOrderRecord.orderStatus !=
+                                        'Canceled')))
                               Builder(
                                 builder: (context) => FFButtonWidget(
                                   onPressed: () async {
                                     await showDialog(
                                       context: context,
-                                      barrierDismissible: false,
                                       builder: (dialogContext) {
                                         return Dialog(
                                           elevation: 0,
@@ -1960,72 +2240,32 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                                   0.0, 0.0)
                                               .resolve(
                                                   Directionality.of(context)),
-                                          child: RejectorderWidget(
+                                          child: RejectorderDialogueWidget(
                                             rejectAction: () async {
-                                              // Trusted backend endpoint: owns
-                                              // the status transition, payment
-                                              // cancellation/refund, inventory
-                                              // restoration and notification.
-                                              // No Firestore writes here.
-                                              final outcome =
+                                              _model.rejectionOutcome =
                                                   await actions.rejectOrder(
                                                 context,
-                                                containerOrderRecord
-                                                    .reference.id,
+                                                widget!.orderRef!.id,
                                               );
-                                              if (!context.mounted) return;
-                                              if (!isRejectOrderSuccess(
-                                                  outcome)) {
-                                                return;
+                                              if ((_model.rejectionOutcome ==
+                                                      'rejected') ||
+                                                  (_model.rejectionOutcome ==
+                                                      'alreadyRejected')) {
+                                                await actions.toast(
+                                                  context,
+                                                  'The order was rejected.',
+                                                  FlutterFlowTheme.of(context)
+                                                      .primarytheme,
+                                                );
                                               }
-
-                                              // Reload the trusted server state
-                                              // before closing the dialog. The
-                                              // screen stream also updates.
-                                              await containerOrderRecord
-                                                  .reference
-                                                  .get();
-                                              if (!context.mounted) return;
-                                              Navigator.pop(dialogContext);
-                                              if (!context.mounted) return;
-                                              final message = FFLocalizations.of(
-                                                      context)
-                                                  .getVariableText(
-                                                enText: outcome ==
-                                                        RejectOrderOutcome
-                                                            .alreadyRejected
-                                                    ? 'This order was already rejected.'
-                                                    : 'The order was rejected.',
-                                                frText: outcome ==
-                                                        RejectOrderOutcome
-                                                            .alreadyRejected
-                                                    ? 'Cette commande avait déjà été refusée.'
-                                                    : 'La commande a été refusée.',
-                                              );
-                                              ScaffoldMessenger.of(context)
-                                                  .showSnackBar(
-                                                SnackBar(
-                                                  content: Text(
-                                                    message,
-                                                    style: TextStyle(
-                                                      color: FlutterFlowTheme.of(
-                                                              context)
-                                                          .alternate,
-                                                    ),
-                                                  ),
-                                                  backgroundColor:
-                                                      FlutterFlowTheme.of(
-                                                              context)
-                                                          .primarytheme,
-                                                  duration: const Duration(
-                                                      milliseconds: 4000),
-                                                ),
-                                              );
+                                              Navigator.pop(context);
                                             },
                                           ),
                                         );
                                       },
                                     );
+
+                                    safeSetState(() {});
                                   },
                                   text: FFLocalizations.of(context).getText(
                                     'ahn95aps' /* Reject Order */,
@@ -2042,11 +2282,16 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                     textStyle: FlutterFlowTheme.of(context)
                                         .titleSmall
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .titleSmallFamily,
                                           color:
                                               FlutterFlowTheme.of(context).card,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.bold,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .titleSmallIsCustom,
                                         ),
                                     elevation: 0.0,
                                     borderSide: BorderSide(
@@ -2073,7 +2318,7 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                           ?.where((e) => e.users.contains(
                                               containerOrderRecord.userRef))
                                           .toList()
-                                          .length !=
+                                          ?.length !=
                                       0) {
                                     context.pushNamed(
                                       ProducerChatConversationWidget.routeName,
@@ -2083,7 +2328,7 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                               ?.where((e) => e.users.contains(
                                                   containerOrderRecord.userRef))
                                               .toList()
-                                              .firstOrNull,
+                                              ?.firstOrNull,
                                           ParamType.Document,
                                         ),
                                       }.withoutNulls,
@@ -2092,7 +2337,7 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                             ?.where((e) => e.users.contains(
                                                 containerOrderRecord.userRef))
                                             .toList()
-                                            .firstOrNull,
+                                            ?.firstOrNull,
                                       },
                                     );
                                   } else {
@@ -2172,10 +2417,14 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .titleSmallFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .titleSmallIsCustom,
                                       ),
                                   elevation: 0.0,
                                   borderSide: BorderSide(
@@ -2199,56 +2448,4 @@ class _OrderdatailsWidgetState extends State<OrderdatailsWidget> {
       ),
     );
   }
-}
-
-/// P4-04 T5 — user-facing message for Uber quote/create failures.
-///
-/// Ambiguous/uncertain outcomes never claim failure or success; the producer
-/// is told to reopen the order and verify before retrying.
-String _uberDispatchErrorMessage(
-  BuildContext context,
-  String? code,
-  String? serverError,
-) {
-  final isFrench = FFLocalizations.of(context).languageCode == 'fr';
-  switch (code) {
-    case 'quote_expired':
-    case 'quote_unavailable':
-    case 'quote_order_mismatch':
-    case 'quote_context_mismatch':
-    case 'quote_fee_invalid':
-    case 'quote_currency_invalid':
-    case 'quote_expiry_missing':
-    case 'quote_expiry_malformed':
-    case 'quote_id_required':
-      return isFrench
-          ? 'Le devis de livraison a expiré ou ne correspond plus à la commande. Rouvrez la commande et réessayez.'
-          : 'The delivery quote has expired or no longer matches the order. Reopen the order and try again.';
-    case 'dispatch_in_progress':
-    case 'dispatch_reconciliation_required':
-    case 'dispatch_outcome_uncertain':
-    case 'dispatch_state_persistence_unavailable':
-    case 'dispatch_response_invalid':
-      return isFrench
-          ? 'Le résultat de la livraison n’a pas pu être confirmé. Rouvrez la commande pour vérifier son statut avant de réessayer.'
-          : 'The delivery outcome could not be confirmed. Reopen the order to verify its status before trying again.';
-    case 'order_not_dispatchable':
-      return isFrench
-          ? 'Cette commande ne peut plus être expédiée dans son état actuel.'
-          : 'This order can no longer be dispatched in its current state.';
-    case 'delivery_fields_required':
-      return isFrench
-          ? 'Les informations de livraison sont incomplètes dans la commande. Mettez-les à jour avant l’expédition.'
-          : 'The delivery information is incomplete in the order. Update it before dispatching.';
-    case 'dispatch_failed':
-      return isFrench
-          ? 'Uber a refusé la demande de livraison. L’essai a été enregistré et peut être réessayé.'
-          : 'Uber rejected the delivery request. The attempt was recorded and may be retried.';
-  }
-
-  final fallback = serverError?.trim() ?? '';
-  if (fallback.isNotEmpty) return fallback;
-  return isFrench
-      ? 'La livraison n’a pas pu être créée. Aucune confirmation n’a été reçue ; rouvrez la commande pour vérifier son statut.'
-      : 'The delivery could not be created. No confirmation was received; reopen the order to verify its status.';
 }

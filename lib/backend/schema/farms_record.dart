@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
+import '/backend/schema/util/schema_util.dart';
 
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -180,6 +181,36 @@ class FarmsRecord extends FirestoreRecord {
   String get farmAddress => _farmAddress ?? '';
   bool hasFarmAddress() => _farmAddress != null;
 
+  // "average_rating" field.
+  double? _averageRating;
+  double get averageRating => _averageRating ?? 0.0;
+  bool hasAverageRating() => _averageRating != null;
+
+  // "review_count" field.
+  int? _reviewCount;
+  int get reviewCount => _reviewCount ?? 0;
+  bool hasReviewCount() => _reviewCount != null;
+
+  // "registrationCompleted" field.
+  bool? _registrationCompleted;
+  bool get registrationCompleted => _registrationCompleted ?? false;
+  bool hasRegistrationCompleted() => _registrationCompleted != null;
+
+  // "farm_type_ids" field.
+  List<String>? _farmTypeIds;
+  List<String> get farmTypeIds => _farmTypeIds ?? const [];
+  bool hasFarmTypeIds() => _farmTypeIds != null;
+
+  // "farm_specialty_ids" field.
+  List<String>? _farmSpecialtyIds;
+  List<String> get farmSpecialtyIds => _farmSpecialtyIds ?? const [];
+  bool hasFarmSpecialtyIds() => _farmSpecialtyIds != null;
+
+  // "farm_practice_ids" field.
+  List<String>? _farmPracticeIds;
+  List<String> get farmPracticeIds => _farmPracticeIds ?? const [];
+  bool hasFarmPracticeIds() => _farmPracticeIds != null;
+
   void _initializeFields() {
     _farmProfilePhoto = snapshotData['farm_profile_photo'] as String?;
     _farmPhotos = getDataList(snapshotData['farm_photos']);
@@ -227,6 +258,12 @@ class FarmsRecord extends FirestoreRecord {
                 snapshotData['SelfManagedSetup']);
     _agricooDelivery = snapshotData['agricoo_delivery'] as bool?;
     _farmAddress = snapshotData['farm_address'] as String?;
+    _averageRating = castToType<double>(snapshotData['average_rating']);
+    _reviewCount = castToType<int>(snapshotData['review_count']);
+    _registrationCompleted = snapshotData['registrationCompleted'] as bool?;
+    _farmTypeIds = getDataList(snapshotData['farm_type_ids']);
+    _farmSpecialtyIds = getDataList(snapshotData['farm_specialty_ids']);
+    _farmPracticeIds = getDataList(snapshotData['farm_practice_ids']);
   }
 
   static CollectionReference get collection =>
@@ -289,6 +326,9 @@ Map<String, dynamic> createFarmsRecordData({
   FarmDeliveryAreasStruct? selfManagedSetup,
   bool? agricooDelivery,
   String? farmAddress,
+  double? averageRating,
+  int? reviewCount,
+  bool? registrationCompleted,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -319,6 +359,9 @@ Map<String, dynamic> createFarmsRecordData({
       'SelfManagedSetup': FarmDeliveryAreasStruct().toMap(),
       'agricoo_delivery': agricooDelivery,
       'farm_address': farmAddress,
+      'average_rating': averageRating,
+      'review_count': reviewCount,
+      'registrationCompleted': registrationCompleted,
     }.withoutNulls,
   );
 
@@ -376,7 +419,13 @@ class FarmsRecordDocumentEquality implements Equality<FarmsRecord> {
             e2?.doyouofferyourowndeliveryservice &&
         e1?.selfManagedSetup == e2?.selfManagedSetup &&
         e1?.agricooDelivery == e2?.agricooDelivery &&
-        e1?.farmAddress == e2?.farmAddress;
+        e1?.farmAddress == e2?.farmAddress &&
+        e1?.averageRating == e2?.averageRating &&
+        e1?.reviewCount == e2?.reviewCount &&
+        e1?.registrationCompleted == e2?.registrationCompleted &&
+        listEquality.equals(e1?.farmTypeIds, e2?.farmTypeIds) &&
+        listEquality.equals(e1?.farmSpecialtyIds, e2?.farmSpecialtyIds) &&
+        listEquality.equals(e1?.farmPracticeIds, e2?.farmPracticeIds);
   }
 
   @override
@@ -412,7 +461,13 @@ class FarmsRecordDocumentEquality implements Equality<FarmsRecord> {
         e?.doyouofferyourowndeliveryservice,
         e?.selfManagedSetup,
         e?.agricooDelivery,
-        e?.farmAddress
+        e?.farmAddress,
+        e?.averageRating,
+        e?.reviewCount,
+        e?.registrationCompleted,
+        const ListEquality().hash(e?.farmTypeIds),
+        const ListEquality().hash(e?.farmSpecialtyIds),
+        const ListEquality().hash(e?.farmPracticeIds)
       ]);
 
   @override

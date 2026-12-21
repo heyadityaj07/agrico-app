@@ -1,6 +1,10 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'feature_item_model.dart';
 export 'feature_item_model.dart';
 
@@ -54,14 +58,16 @@ class _FeatureItemWidgetState extends State<FeatureItemWidget> {
           flex: 1,
           child: Text(
             valueOrDefault<String>(
-              widget.label,
+              widget!.label,
               'Product visibility in marketplace',
             ),
             maxLines: 1,
             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                  fontFamily: 'Satoshi',
+                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                   color: FlutterFlowTheme.of(context).primaryText,
                   letterSpacing: 0.0,
+                  useGoogleFonts:
+                      !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                 ),
             overflow: TextOverflow.ellipsis,
           ),

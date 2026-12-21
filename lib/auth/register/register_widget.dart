@@ -1,11 +1,13 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/components/data_load_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
-import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:collection/collection.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -89,12 +91,15 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
-                                  fontFamily: 'Satoshi',
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .bodyMediumFamily,
                                   color:
                                       FlutterFlowTheme.of(context).textprimary,
                                   fontSize: 30.0,
                                   letterSpacing: 0.0,
                                   fontWeight: FontWeight.bold,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .bodyMediumIsCustom,
                                 ),
                           ),
                         ),
@@ -112,12 +117,15 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
-                                  fontFamily: 'Satoshi',
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .bodyMediumFamily,
                                   color: FlutterFlowTheme.of(context)
                                       .textsecondary,
                                   fontSize: 16.0,
                                   letterSpacing: 0.0,
                                   fontWeight: FontWeight.normal,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .bodyMediumIsCustom,
                                 ),
                           ),
                         ),
@@ -140,12 +148,16 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         fontSize: 16.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.normal,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                               ),
@@ -165,8 +177,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       hintText:
                                           FFLocalizations.of(context).getText(
@@ -175,8 +192,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       hintStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
@@ -220,12 +242,17 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
-                                    keyboardType: TextInputType.emailAddress,
+                                    keyboardType: TextInputType.name,
                                     cursorColor: FlutterFlowTheme.of(context)
                                         .primaryText,
                                     enableInteractiveSelection: true,
@@ -256,12 +283,16 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         fontSize: 16.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.normal,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                               ),
@@ -281,8 +312,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       hintText:
                                           FFLocalizations.of(context).getText(
@@ -291,8 +327,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       hintStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
@@ -336,10 +377,15 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                     keyboardType: TextInputType.emailAddress,
                                     cursorColor: FlutterFlowTheme.of(context)
@@ -373,12 +419,16 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                   style: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textprimary,
                                         fontSize: 16.0,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.normal,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                 ),
                               ),
@@ -398,8 +448,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       hintText:
                                           FFLocalizations.of(context).getText(
@@ -408,10 +463,15 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       hintStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textsecondary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
@@ -453,9 +513,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       fillColor: Color(0x03000003),
                                       suffixIcon: InkWell(
                                         onTap: () async {
-                                          safeSetState(() =>
-                                              _model.passwordVisibility =
-                                                  !_model.passwordVisibility);
+                                          await ffTogglePasswordVisibility(
+                                            _model.textFieldFocusNode3,
+                                            _model.passwordTextController,
+                                            () => safeSetState(() =>
+                                                _model.passwordVisibility =
+                                                    !_model.passwordVisibility),
+                                          );
                                         },
                                         focusNode: _model
                                             .textFieldPasswordVisibilityFocusNode3
@@ -473,12 +537,17 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
-                                    keyboardType: TextInputType.emailAddress,
+                                    keyboardType: TextInputType.visiblePassword,
                                     cursorColor: FlutterFlowTheme.of(context)
                                         .primaryText,
                                     enableInteractiveSelection: true,
@@ -519,7 +588,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                               width: 2,
                                               color:
                                                   FlutterFlowTheme.of(context)
-                                                      .primarytheme,
+                                                      .primarytheme!,
                                             )
                                           : null,
                                       activeColor: FlutterFlowTheme.of(context)
@@ -542,18 +611,24 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                                   .getText(
                                                 'at4ghctt' /* I agree to the  */,
                                               ),
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .textsecondary,
-                                                        fontSize: 13.0,
-                                                        letterSpacing: 0.2,
-                                                      ),
+                                              style: FlutterFlowTheme.of(
+                                                      context)
+                                                  .bodyMedium
+                                                  .override(
+                                                    fontFamily:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMediumFamily,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .textsecondary,
+                                                    fontSize: 13.0,
+                                                    letterSpacing: 0.2,
+                                                    useGoogleFonts:
+                                                        !FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMediumIsCustom,
+                                                  ),
                                             ),
                                             TextSpan(
                                               text: FFLocalizations.of(context)
@@ -564,13 +639,20 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                                       context)
                                                   .bodyMedium
                                                   .override(
-                                                    fontFamily: 'Satoshi',
+                                                    fontFamily:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMediumFamily,
                                                     color: FlutterFlowTheme.of(
                                                             context)
                                                         .primarytheme,
                                                     fontSize: 13.0,
                                                     letterSpacing: 0.2,
                                                     fontWeight: FontWeight.bold,
+                                                    useGoogleFonts:
+                                                        !FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMediumIsCustom,
                                                   ),
                                               mouseCursor:
                                                   SystemMouseCursors.click,
@@ -602,13 +684,20 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                                       context)
                                                   .bodyMedium
                                                   .override(
-                                                    fontFamily: 'Satoshi',
+                                                    fontFamily:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMediumFamily,
                                                     color: FlutterFlowTheme.of(
                                                             context)
                                                         .primarytheme,
                                                     fontSize: 13.0,
                                                     letterSpacing: 0.2,
                                                     fontWeight: FontWeight.bold,
+                                                    useGoogleFonts:
+                                                        !FlutterFlowTheme.of(
+                                                                context)
+                                                            .bodyMediumIsCustom,
                                                   ),
                                               mouseCursor:
                                                   SystemMouseCursors.click,
@@ -623,10 +712,16 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
                                                 fontSize: 20.0,
                                                 letterSpacing: 0.0,
                                                 lineHeight: 1.5,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
                                               ),
                                         ),
                                         textAlign: TextAlign.center,
@@ -635,14 +730,14 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                   ),
                                 ],
                               ),
-                              if (valueOrDefault(
-                                      currentUserDocument?.role, '') ==
-                                  'producer')
-                                AuthUserStreamWidget(
-                                  builder: (context) => Row(
-                                    mainAxisSize: MainAxisSize.max,
-                                    children: [
-                                      Theme(
+                              if (FFAppState().role == 'producer')
+                                Row(
+                                  mainAxisSize: MainAxisSize.max,
+                                  children: [
+                                    Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 2.0, 0.0, 0.0),
+                                      child: Theme(
                                         data: ThemeData(
                                           checkboxTheme: CheckboxThemeData(
                                             visualDensity:
@@ -673,7 +768,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                                   width: 2,
                                                   color: FlutterFlowTheme.of(
                                                           context)
-                                                      .primarytheme,
+                                                      .primarytheme!,
                                                 )
                                               : null,
                                           activeColor:
@@ -683,82 +778,101 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                               FlutterFlowTheme.of(context).info,
                                         ),
                                       ),
-                                      Flexible(
-                                        child: Padding(
-                                          padding:
-                                              EdgeInsetsDirectional.fromSTEB(
-                                                  30.0, 5.0, 0.0, 0.0),
-                                          child: RichText(
-                                            textScaler: MediaQuery.of(context)
-                                                .textScaler,
-                                            text: TextSpan(
-                                              children: [
-                                                TextSpan(
-                                                  text: FFLocalizations.of(
-                                                          context)
-                                                      .getText(
-                                                    'a6ge6hnw' /* I agree to the Producer  */,
-                                                  ),
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .textsecondary,
-                                                        fontSize: 13.0,
-                                                        letterSpacing: 0.2,
-                                                      ),
+                                    ),
+                                    Flexible(
+                                      child: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            28.0, 3.0, 0.0, 0.0),
+                                        child: RichText(
+                                          textScaler:
+                                              MediaQuery.of(context).textScaler,
+                                          text: TextSpan(
+                                            children: [
+                                              TextSpan(
+                                                text:
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                  'a6ge6hnw' /* I agree to the Producer  */,
                                                 ),
-                                                TextSpan(
-                                                  text: FFLocalizations.of(
-                                                          context)
-                                                      .getText(
-                                                    'c0sw16yx' /* Terms & Conditions  */,
-                                                  ),
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .primarytheme,
-                                                        fontSize: 13.0,
-                                                        letterSpacing: 0.2,
-                                                        fontWeight:
-                                                            FontWeight.bold,
-                                                      ),
-                                                  mouseCursor:
-                                                      SystemMouseCursors.click,
-                                                  recognizer:
-                                                      TapGestureRecognizer()
-                                                        ..onTap = () async {
-                                                          context.pushNamed(
-                                                              ProducerTermWidget
-                                                                  .routeName);
-                                                        },
-                                                )
-                                              ],
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        fontSize: 20.0,
-                                                        letterSpacing: 0.0,
-                                                        lineHeight: 1.5,
-                                                      ),
-                                            ),
-                                            textAlign: TextAlign.center,
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumFamily,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .textsecondary,
+                                                      fontSize: 13.0,
+                                                      letterSpacing: 0.2,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumIsCustom,
+                                                    ),
+                                              ),
+                                              TextSpan(
+                                                text:
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                  'c0sw16yx' /* Terms & Conditions  */,
+                                                ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumFamily,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .primarytheme,
+                                                      fontSize: 13.0,
+                                                      letterSpacing: 0.2,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumIsCustom,
+                                                    ),
+                                                mouseCursor:
+                                                    SystemMouseCursors.click,
+                                                recognizer:
+                                                    TapGestureRecognizer()
+                                                      ..onTap = () async {
+                                                        context.pushNamed(
+                                                            ProducerTermWidget
+                                                                .routeName);
+                                                      },
+                                              )
+                                            ],
+                                            style: FlutterFlowTheme.of(context)
+                                                .bodyMedium
+                                                .override(
+                                                  fontFamily:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumFamily,
+                                                  fontSize: 20.0,
+                                                  letterSpacing: 0.0,
+                                                  lineHeight: 1.5,
+                                                  useGoogleFonts:
+                                                      !FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumIsCustom,
+                                                ),
                                           ),
+                                          textAlign: TextAlign.center,
                                         ),
                                       ),
-                                    ],
-                                  ),
+                                    ),
+                                  ],
                                 ),
                             ],
                           ),
@@ -775,17 +889,19 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                               return;
                             }
                             if (_model.checkboxValue1!) {
-                              if (valueOrDefault(
-                                      currentUserDocument?.role, '') ==
-                                  'consumer') {
-                              } else if (valueOrDefault(
-                                      currentUserDocument?.role, '') ==
-                                  'producer') {
+                              if (FFAppState().role == 'consumer') {
+                              } else if (FFAppState().role == 'producer') {
                                 if (!_model.checkboxValue2!) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                        'Please accept the Producer Terms & Conditions to continue.',
+                                        FFLocalizations.of(context)
+                                            .getVariableText(
+                                          enText:
+                                              'Please accept the Producer Terms & Conditions to continue.',
+                                          frText:
+                                              'Veuillez accepter les Conditions générales Producteur pour continuer.',
+                                        ),
                                         style: GoogleFonts.montserrat(
                                           color: FlutterFlowTheme.of(context)
                                               .alternate,
@@ -804,7 +920,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      'Please accept the Producer Terms & Conditions to create a producer account.',
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        enText:
+                                            'Please accept the Producer Terms & Conditions to continue.',
+                                        frText:
+                                            'Veuillez accepter les Conditions générales Producteur pour continuer.',
+                                      ),
                                       style: GoogleFonts.montserrat(
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
@@ -848,7 +970,12 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text(
-                                    'Please accept the Terms of Service before creating your account.',
+                                    FFLocalizations.of(context).getVariableText(
+                                      enText:
+                                          'Please accept the Terms of Service and Privacy Policy to continue.',
+                                      frText:
+                                          'Veuillez accepter les Conditions d\'utilisation et la Politique de confidentialité pour continuer.',
+                                    ),
                                     style: GoogleFonts.montserrat(
                                       color: FlutterFlowTheme.of(context)
                                           .alternate,
@@ -885,8 +1012,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                     FlutterFlowTheme.of(context).primarytheme,
                               ),
                             );
-                            if (valueOrDefault(currentUserDocument?.role, '') ==
-                                'producer') {
+                            if (FFAppState().role == 'producer') {
                               await currentUserReference!
                                   .update(createUsersRecordData(
                                 subscriptionPlanName: 'Free Trial',
@@ -901,12 +1027,14 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 userRef: currentUserReference,
                                 approvalStatus: false,
                                 createdAt: getCurrentTimestamp,
+                                registrationCompleted: false,
                               ));
                               _model.fams = FarmsRecord.getDocumentFromData(
                                   createFarmsRecordData(
                                     userRef: currentUserReference,
                                     approvalStatus: false,
                                     createdAt: getCurrentTimestamp,
+                                    registrationCompleted: false,
                                   ),
                                   farmsRecordReference);
                               _shouldSetState = true;
@@ -931,10 +1059,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             textStyle: FlutterFlowTheme.of(context)
                                 .titleSmall
                                 .override(
-                                  fontFamily: 'Satoshi',
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .titleSmallFamily,
                                   color: FlutterFlowTheme.of(context).alternate,
                                   letterSpacing: 0.0,
                                   fontWeight: FontWeight.bold,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .titleSmallIsCustom,
                                 ),
                             elevation: 0.0,
                             borderRadius: BorderRadius.circular(12.0),
@@ -963,11 +1094,15 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
-                                    fontFamily: 'Satoshi',
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
                                     color: FlutterFlowTheme.of(context)
                                         .textprimary,
                                     fontSize: 13.0,
                                     letterSpacing: 0.0,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
                                   ),
                             ),
                             Container(
@@ -992,19 +1127,17 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             highlightColor: Colors.transparent,
                             onTap: () async {
                               var _shouldSetState = false;
-                              _model.isloading = true;
-                              safeSetState(() {});
-                              GoRouter.of(context).prepareAuthEvent();
-                              final user =
-                                  await authManager.signInWithGoogle(context);
-                              if (user == null) {
-                                return;
-                              }
                               if (!_model.checkboxValue1!) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      'Please accept the Terms of Service and Privacy Policy to continue.',
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        enText:
+                                            'Please accept the Terms of Service and Privacy Policy to continue.',
+                                        frText:
+                                            'Veuillez accepter les Conditions d\'utilisation et la Politique de confidentialité pour continuer.',
+                                      ),
                                       style: GoogleFonts.montserrat(
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
@@ -1019,17 +1152,19 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 if (_shouldSetState) safeSetState(() {});
                                 return;
                               }
-                              if (valueOrDefault(
-                                      currentUserDocument?.role, '') ==
-                                  'consumer') {
-                              } else if (valueOrDefault(
-                                      currentUserDocument?.role, '') ==
-                                  'producer') {
+                              if (FFAppState().role == 'consumer') {
+                              } else if (FFAppState().role == 'producer') {
                                 if (!_model.checkboxValue2!) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                        'Please accept the Producer Terms & Conditions to continue.',
+                                        FFLocalizations.of(context)
+                                            .getVariableText(
+                                          enText:
+                                              'Please accept the Producer Terms & Conditions to continue.',
+                                          frText:
+                                              'Veuillez accepter les Conditions générales Producteur pour continuer.',
+                                        ),
                                         style: GoogleFonts.montserrat(
                                           color: FlutterFlowTheme.of(context)
                                               .alternate,
@@ -1048,7 +1183,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      'Please accept the Producer Terms & Conditions to create a producer account.',
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        enText:
+                                            'Please accept the Producer Terms & Conditions to continue.',
+                                        frText:
+                                            'Veuillez accepter les Conditions générales Producteur pour continuer.',
+                                      ),
                                       style: GoogleFonts.montserrat(
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
@@ -1064,9 +1205,20 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 return;
                               }
 
+                              _model.isloading = true;
+                              safeSetState(() {});
+                              GoRouter.of(context).prepareAuthEvent();
+                              final user =
+                                  await authManager.signInWithGoogle(context);
+                              if (user == null) {
+                                return;
+                              }
                               _model.isloading = false;
                               safeSetState(() {});
                               if (valueOrDefault(
+                                          currentUserDocument?.role, '') ==
+                                      null ||
+                                  valueOrDefault(
                                           currentUserDocument?.role, '') ==
                                       '') {
                                 await currentUserReference!
@@ -1077,12 +1229,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                   privacyAcknowledgedAt: getCurrentTimestamp,
                                   privacyVersion: '2026-09-20',
                                 ));
-                                if (valueOrDefault(
-                                        currentUserDocument?.role, '') ==
-                                    'producer') {
+                                if (FFAppState().role == 'producer') {
                                   await currentUserReference!
                                       .update(createUsersRecordData(
                                     subscriptionPlanName: 'Free Trial',
+                                    producerTermsAcceptedAt:
+                                        getCurrentTimestamp,
+                                    producerTermsVersion: '2026-09-20',
                                   ));
 
                                   var farmsRecordReference =
@@ -1092,6 +1245,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                     userRef: currentUserReference,
                                     approvalStatus: false,
                                     createdAt: getCurrentTimestamp,
+                                    registrationCompleted: false,
                                   ));
                                   _model.farms =
                                       FarmsRecord.getDocumentFromData(
@@ -1099,6 +1253,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                             userRef: currentUserReference,
                                             approvalStatus: false,
                                             createdAt: getCurrentTimestamp,
+                                            registrationCompleted: false,
                                           ),
                                           farmsRecordReference);
                                   _shouldSetState = true;
@@ -1107,6 +1262,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                               _model.isloading = false;
                               safeSetState(() {});
                               if (valueOrDefault(
+                                          currentUserDocument?.role, '') !=
+                                      null &&
+                                  valueOrDefault(
                                           currentUserDocument?.role, '') !=
                                       '') {
                                 if (valueOrDefault(
@@ -1137,13 +1295,34 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       singleRecord: true,
                                     ).then((s) => s.firstOrNull);
                                     _shouldSetState = true;
-                                    if (_model.farmcopy!.approvalStatus) {
-                                      context.goNamedAuth(
-                                          ProducerHomeWidget.routeName,
-                                          context.mounted);
+                                    if (_model.farmcopy != null) {
+                                      if (_model.farmcopy!.approvalStatus) {
+                                        context.goNamedAuth(
+                                            ProducerHomeWidget.routeName,
+                                            context.mounted);
+                                      } else {
+                                        if (_model.farmcopy!
+                                                .registrationCompleted ||
+                                            _model.farmcopy!.submited ||
+                                            (_model.farmcopy?.approvalType ==
+                                                'Pending') ||
+                                            (_model.farmcopy?.approvalType ==
+                                                'Active') ||
+                                            (_model.farmcopy?.approvalType ==
+                                                'Rejected')) {
+                                          context.goNamedAuth(
+                                              FarmerdetailsEntryWidget
+                                                  .routeName,
+                                              context.mounted);
+                                        } else {
+                                          context.goNamedAuth(
+                                              HomePageWidget.routeName,
+                                              context.mounted);
+                                        }
+                                      }
                                     } else {
                                       context.goNamedAuth(
-                                          FarmerdetailsEntryWidget.routeName,
+                                          HomePageWidget.routeName,
                                           context.mounted);
                                     }
                                   }
@@ -1192,28 +1371,32 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .primarytheme,
                                                 fontSize: 16.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight: FontWeight.w500,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
                                               ),
                                         ),
                                       ].divide(SizedBox(width: 12.0)),
                                     );
                                   } else {
-                                    return Align(
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Container(
-                                        width: 40.0,
+                                    return wrapWithModel(
+                                      model: _model.dataLoadModel1,
+                                      updateCallback: () => safeSetState(() {}),
+                                      child: DataLoadWidget(
                                         height: 40.0,
-                                        child:
-                                            custom_widgets.CircleProgessCustom(
-                                          width: 40.0,
-                                          height: 40.0,
-                                        ),
+                                        width: 40.0,
+                                        cmncolor: FlutterFlowTheme.of(context)
+                                            .boderdivder,
                                       ),
                                     );
                                   }
@@ -1233,19 +1416,17 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             highlightColor: Colors.transparent,
                             onTap: () async {
                               var _shouldSetState = false;
-                              _model.isloading = true;
-                              safeSetState(() {});
-                              GoRouter.of(context).prepareAuthEvent();
-                              final user =
-                                  await authManager.signInWithApple(context);
-                              if (user == null) {
-                                return;
-                              }
                               if (!_model.checkboxValue1!) {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      'Please accept the Terms of Service and Privacy Policy to continue.',
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        enText:
+                                            'Please accept the Terms of Service and Privacy Policy to continue.',
+                                        frText:
+                                            'Veuillez accepter les Conditions d\'utilisation et la Politique de confidentialité pour continuer.',
+                                      ),
                                       style: GoogleFonts.montserrat(
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
@@ -1260,17 +1441,19 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 if (_shouldSetState) safeSetState(() {});
                                 return;
                               }
-                              if (valueOrDefault(
-                                      currentUserDocument?.role, '') ==
-                                  'consumer') {
-                              } else if (valueOrDefault(
-                                      currentUserDocument?.role, '') ==
-                                  'producer') {
+                              if (FFAppState().role == 'consumer') {
+                              } else if (FFAppState().role == 'producer') {
                                 if (!_model.checkboxValue2!) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     SnackBar(
                                       content: Text(
-                                        'Please accept the Producer Terms & Conditions to continue.',
+                                        FFLocalizations.of(context)
+                                            .getVariableText(
+                                          enText:
+                                              'Please accept the Producer Terms & Conditions to continue.',
+                                          frText:
+                                              'Veuillez accepter les Conditions générales Producteur pour continuer.',
+                                        ),
                                         style: GoogleFonts.montserrat(
                                           color: FlutterFlowTheme.of(context)
                                               .alternate,
@@ -1289,7 +1472,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 ScaffoldMessenger.of(context).showSnackBar(
                                   SnackBar(
                                     content: Text(
-                                      'Please accept the Producer Terms & Conditions to create a producer account.',
+                                      FFLocalizations.of(context)
+                                          .getVariableText(
+                                        enText:
+                                            'Please accept the Producer Terms & Conditions to continue.',
+                                        frText:
+                                            'Veuillez accepter les Conditions générales Producteur pour continuer.',
+                                      ),
                                       style: GoogleFonts.montserrat(
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
@@ -1305,9 +1494,20 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 return;
                               }
 
+                              _model.isloading = true;
+                              safeSetState(() {});
+                              GoRouter.of(context).prepareAuthEvent();
+                              final user =
+                                  await authManager.signInWithApple(context);
+                              if (user == null) {
+                                return;
+                              }
                               _model.isloading = false;
                               safeSetState(() {});
                               if (valueOrDefault(
+                                          currentUserDocument?.role, '') ==
+                                      null ||
+                                  valueOrDefault(
                                           currentUserDocument?.role, '') ==
                                       '') {
                                 await currentUserReference!
@@ -1318,12 +1518,13 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                   privacyAcknowledgedAt: getCurrentTimestamp,
                                   privacyVersion: '2026-09-20',
                                 ));
-                                if (valueOrDefault(
-                                        currentUserDocument?.role, '') ==
-                                    'producer') {
+                                if (FFAppState().role == 'producer') {
                                   await currentUserReference!
                                       .update(createUsersRecordData(
                                     subscriptionPlanName: 'Free Trial',
+                                    producerTermsAcceptedAt:
+                                        getCurrentTimestamp,
+                                    producerTermsVersion: '2026-09-20',
                                   ));
 
                                   var farmsRecordReference =
@@ -1333,6 +1534,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                     userRef: currentUserReference,
                                     approvalStatus: false,
                                     createdAt: getCurrentTimestamp,
+                                    registrationCompleted: false,
                                   ));
                                   _model.farmsCopy =
                                       FarmsRecord.getDocumentFromData(
@@ -1340,6 +1542,7 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                             userRef: currentUserReference,
                                             approvalStatus: false,
                                             createdAt: getCurrentTimestamp,
+                                            registrationCompleted: false,
                                           ),
                                           farmsRecordReference);
                                   _shouldSetState = true;
@@ -1348,6 +1551,9 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                               _model.isloading = false;
                               safeSetState(() {});
                               if (valueOrDefault(
+                                          currentUserDocument?.role, '') !=
+                                      null &&
+                                  valueOrDefault(
                                           currentUserDocument?.role, '') !=
                                       '') {
                                 if (valueOrDefault(
@@ -1378,13 +1584,37 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                       singleRecord: true,
                                     ).then((s) => s.firstOrNull);
                                     _shouldSetState = true;
-                                    if (_model.farmcopy!.approvalStatus) {
-                                      context.goNamedAuth(
-                                          ProducerHomeWidget.routeName,
-                                          context.mounted);
+                                    if (_model.farmcopyCopy != null) {
+                                      if (_model.farmcopyCopy!.approvalStatus) {
+                                        context.goNamedAuth(
+                                            ProducerHomeWidget.routeName,
+                                            context.mounted);
+                                      } else {
+                                        if (_model.farmcopyCopy!
+                                                .registrationCompleted ||
+                                            _model.farmcopyCopy!.submited ||
+                                            (_model.farmcopyCopy
+                                                    ?.approvalType ==
+                                                'Pending') ||
+                                            (_model.farmcopyCopy
+                                                    ?.approvalType ==
+                                                'Active') ||
+                                            (_model.farmcopyCopy
+                                                    ?.approvalType ==
+                                                'Rejected')) {
+                                          context.goNamedAuth(
+                                              FarmerdetailsEntryWidget
+                                                  .routeName,
+                                              context.mounted);
+                                        } else {
+                                          context.goNamedAuth(
+                                              HomePageWidget.routeName,
+                                              context.mounted);
+                                        }
+                                      }
                                     } else {
                                       context.goNamedAuth(
-                                          FarmerdetailsEntryWidget.routeName,
+                                          HomePageWidget.routeName,
                                           context.mounted);
                                     }
                                   }
@@ -1433,28 +1663,32 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .primarytheme,
                                                 fontSize: 16.0,
                                                 letterSpacing: 0.0,
                                                 fontWeight: FontWeight.w500,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
                                               ),
                                         ),
                                       ].divide(SizedBox(width: 12.0)),
                                     );
                                   } else {
-                                    return Align(
-                                      alignment: AlignmentDirectional(0.0, 0.0),
-                                      child: Container(
-                                        width: 40.0,
+                                    return wrapWithModel(
+                                      model: _model.dataLoadModel2,
+                                      updateCallback: () => safeSetState(() {}),
+                                      child: DataLoadWidget(
                                         height: 40.0,
-                                        child:
-                                            custom_widgets.CircleProgessCustom(
-                                          width: 40.0,
-                                          height: 40.0,
-                                        ),
+                                        width: 40.0,
+                                        cmncolor: FlutterFlowTheme.of(context)
+                                            .boderdivder,
                                       ),
                                     );
                                   }
@@ -1477,11 +1711,15 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textsecondary,
                                       fontSize: 13.0,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                               TextSpan(
@@ -1491,12 +1729,16 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .primarytheme,
                                       fontSize: 13.0,
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.bold,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                                 mouseCursor: SystemMouseCursors.click,
                                 recognizer: TapGestureRecognizer()
@@ -1509,8 +1751,11 @@ class _RegisterWidgetState extends State<RegisterWidget> {
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
-                                  fontFamily: 'Satoshi',
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .bodyMediumFamily,
                                   letterSpacing: 0.0,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .bodyMediumIsCustom,
                                 ),
                           ),
                         ),

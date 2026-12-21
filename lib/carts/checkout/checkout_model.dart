@@ -1,10 +1,27 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
+import '/components/data_load_widget.dart';
+import '/components/product_detail_shimmer_widget.dart';
 import '/components/suspend_widget.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'checkout_widget.dart' show CheckoutWidget;
+import 'package:smooth_page_indicator/smooth_page_indicator.dart'
+    as smooth_page_indicator;
+import 'package:styled_divider/styled_divider.dart';
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class CheckoutModel extends FlutterFlowModel<CheckoutWidget> {
   ///  Local state fields for this page.
@@ -21,15 +38,11 @@ class CheckoutModel extends FlutterFlowModel<CheckoutWidget> {
 
   bool? isAgricodeliver = false;
 
-  /// True while the Pay action is creating the order/PaymentIntent and
-  /// presenting the payment sheet. Guard against duplicate submissions
-  /// (double taps) — P1-08.
   bool isPaymentInProgress = false;
 
   ///  State fields for stateful widgets in this page.
 
   List<PaymentsRecord>? containerPreviousSnapshot;
-  UsersRecord? columnPreviousSnapshot;
   // State field(s) for PageView widget.
   PageController? pageViewController;
 
@@ -58,23 +71,6 @@ class CheckoutModel extends FlutterFlowModel<CheckoutWidget> {
   String? farmaddress2;
   // Stores action output result for [Backend Call - API (getDeliveryQuote)] action in Button widget.
   ApiCallResponse? apiResultmei;
-  // Stores action output result for [Backend Call - Read Document] action in Button widget.
-  UsersRecord? farmUser;
-  // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
-  List<CartRecord>? cart;
-  // Stores action output result for [Custom Action - farmOrderItems] action in Button widget.
-  List<OrderDataStruct>? cartdata;
-  // Stores action output result for [Backend Call - Read Document] action in Button widget.
-  FarmsRecord? farmn;
-  // Stores action output result for [Backend Call - Create Document] action in Button widget.
-  OrderRecord? order;
-  // Stores action output result for [Custom Action - manageproductlist] action in Button widget.
-  List<dynamic>? dynamicvendor;
-  // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
-  ConfigRecord? config;
-  // Stores action output result for [Custom Action - flutterStripeDirect] action in Button widget.
-  // 'success' | 'failed' | 'ambiguous' (P1-08 follow-up).
-  String? paymentResult;
   // Model for suspend component.
   late SuspendModel suspendModel;
 

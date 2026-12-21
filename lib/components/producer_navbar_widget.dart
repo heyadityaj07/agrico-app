@@ -1,10 +1,14 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:async';
+import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'producer_navbar_model.dart';
 export 'producer_navbar_model.dart';
 
@@ -81,7 +85,7 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 0) {
+                  if (widget!.index != 0) {
                     context.pushNamed(
                       ProducerHomeWidget.routeName,
                       extra: <String, dynamic>{
@@ -101,7 +105,7 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                       FaIconData(const IconData(/* home */ 0xf015,
                           fontFamily: 'FontAwesomeRegular',
                           fontPackage: 'font_awesome_flutter')),
-                      color: widget.index == 0
+                      color: widget!.index == 0
                           ? FlutterFlowTheme.of(context).primarytheme
                           : FlutterFlowTheme.of(context).textsecondary,
                       size: 24.0,
@@ -112,12 +116,15 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                       ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Satoshi',
-                            color: widget.index == 0
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
+                            color: widget!.index == 0
                                 ? FlutterFlowTheme.of(context).primarytheme
                                 : FlutterFlowTheme.of(context).textsecondary,
-                            fontSize: widget.index == 0 ? 18.0 : 16.0,
+                            fontSize: widget!.index == 0 ? 18.0 : 16.0,
                             letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
                           ),
                     ),
                   ],
@@ -131,7 +138,7 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 1) {
+                  if (widget!.index != 1) {
                     context.pushNamed(
                       InsightsWidget.routeName,
                       extra: <String, dynamic>{
@@ -149,7 +156,7 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                   children: [
                     Icon(
                       FFIcons.kinsights,
-                      color: widget.index == 1
+                      color: widget!.index == 1
                           ? FlutterFlowTheme.of(context).primarytheme
                           : FlutterFlowTheme.of(context).textsecondary,
                       size: 24.0,
@@ -160,12 +167,15 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                       ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Satoshi',
-                            color: widget.index == 1
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
+                            color: widget!.index == 1
                                 ? FlutterFlowTheme.of(context).primarytheme
                                 : FlutterFlowTheme.of(context).textsecondary,
-                            fontSize: widget.index == 1 ? 18.0 : 16.0,
+                            fontSize: widget!.index == 1 ? 18.0 : 16.0,
                             letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
                           ),
                     ),
                   ],
@@ -179,7 +189,7 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 2) {
+                  if (widget!.index != 2) {
                     context.pushNamed(
                       ProducerchatWidget.routeName,
                       extra: <String, dynamic>{
@@ -197,7 +207,7 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                   children: [
                     Icon(
                       FFIcons.kchat,
-                      color: widget.index == 2
+                      color: widget!.index == 2
                           ? FlutterFlowTheme.of(context).primarytheme
                           : FlutterFlowTheme.of(context).textsecondary,
                       size: 24.0,
@@ -208,12 +218,15 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                       ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Satoshi',
-                            color: widget.index == 2
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
+                            color: widget!.index == 2
                                 ? FlutterFlowTheme.of(context).primarytheme
                                 : FlutterFlowTheme.of(context).textsecondary,
-                            fontSize: widget.index == 2 ? 18.0 : 16.0,
+                            fontSize: widget!.index == 2 ? 18.0 : 16.0,
                             letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
                           ),
                     ),
                   ],
@@ -227,7 +240,7 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 3) {
+                  if (widget!.index != 3) {
                     context.pushNamed(
                       ProducerProfileWidget.routeName,
                       extra: <String, dynamic>{
@@ -245,7 +258,7 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                   children: [
                     Icon(
                       Icons.person,
-                      color: widget.index == 3
+                      color: widget!.index == 3
                           ? FlutterFlowTheme.of(context).primarytheme
                           : FlutterFlowTheme.of(context).textsecondary,
                       size: 24.0,
@@ -256,12 +269,15 @@ class _ProducerNavbarWidgetState extends State<ProducerNavbarWidget> {
                       ),
                       textAlign: TextAlign.center,
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Satoshi',
-                            color: widget.index == 3
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
+                            color: widget!.index == 3
                                 ? FlutterFlowTheme.of(context).primarytheme
                                 : FlutterFlowTheme.of(context).textsecondary,
-                            fontSize: widget.index == 3 ? 18.0 : 16.0,
+                            fontSize: widget!.index == 3 ? 18.0 : 16.0,
                             letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
                           ),
                     ),
                   ],

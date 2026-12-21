@@ -3,8 +3,12 @@ import '/flutter_flow/flutter_flow_place_picker.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/place.dart';
+import 'dart:io';
+import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'demo_model.dart';
 export 'demo_model.dart';
@@ -57,10 +61,12 @@ class _DemoWidgetState extends State<DemoWidget> {
               'kz0y9kyv' /* Page Title */,
             ),
             style: FlutterFlowTheme.of(context).headlineMedium.override(
-                  fontFamily: 'Satoshi',
+                  fontFamily: FlutterFlowTheme.of(context).headlineMediumFamily,
                   color: Colors.white,
                   fontSize: 22.0,
                   letterSpacing: 0.0,
+                  useGoogleFonts:
+                      !FlutterFlowTheme.of(context).headlineMediumIsCustom,
                 ),
           ),
           actions: [],
@@ -93,9 +99,12 @@ class _DemoWidgetState extends State<DemoWidget> {
                   height: 40.0,
                   color: FlutterFlowTheme.of(context).primary,
                   textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).titleSmallFamily,
                         color: FlutterFlowTheme.of(context).info,
                         letterSpacing: 0.0,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).titleSmallIsCustom,
                       ),
                   elevation: 0.0,
                   borderSide: BorderSide(
@@ -112,7 +121,6 @@ class _DemoWidgetState extends State<DemoWidget> {
                   child: custom_widgets.CountryPhonePicker(
                     width: double.infinity,
                     height: 40.0,
-                    initialCountryCode: 'In',
                     initialPhoneNumber: currentPhoneNumber,
                     onPhoneChanged: (phoneNumber) async {},
                   ),
@@ -120,7 +128,8 @@ class _DemoWidgetState extends State<DemoWidget> {
               ),
               FFButtonWidget(
                 onPressed: () async {
-                  if (FFAppState().phonnumber != '') {
+                  if (FFAppState().phonnumber != null &&
+                      FFAppState().phonnumber != '') {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
@@ -158,9 +167,12 @@ class _DemoWidgetState extends State<DemoWidget> {
                       EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                   color: FlutterFlowTheme.of(context).primary,
                   textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).titleSmallFamily,
                         color: Colors.white,
                         letterSpacing: 0.0,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).titleSmallIsCustom,
                       ),
                   elevation: 0.0,
                   borderRadius: BorderRadius.circular(8.0),

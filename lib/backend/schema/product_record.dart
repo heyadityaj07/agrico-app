@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
+import '/backend/schema/util/schema_util.dart';
 
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -145,6 +146,16 @@ class ProductRecord extends FirestoreRecord {
   List<ProductWeightStruct> get productWeight => _productWeight ?? const [];
   bool hasProductWeight() => _productWeight != null;
 
+  // "is_deleted" field.
+  bool? _isDeleted;
+  bool get isDeleted => _isDeleted ?? false;
+  bool hasIsDeleted() => _isDeleted != null;
+
+  // "category_id" field.
+  String? _categoryId;
+  String get categoryId => _categoryId ?? '';
+  bool hasCategoryId() => _categoryId != null;
+
   void _initializeFields() {
     _productName = snapshotData['product_name'] as String?;
     _description = snapshotData['description'] as String?;
@@ -175,6 +186,8 @@ class ProductRecord extends FirestoreRecord {
       snapshotData['product_weight'],
       ProductWeightStruct.fromMap,
     );
+    _isDeleted = snapshotData['is_deleted'] as bool?;
+    _categoryId = snapshotData['category_id'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -234,6 +247,8 @@ Map<String, dynamic> createProductRecordData({
   int? discount,
   int? sold,
   bool? isVariableWeight,
+  bool? isDeleted,
+  String? categoryId,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -260,6 +275,8 @@ Map<String, dynamic> createProductRecordData({
       'discount': discount,
       'sold': sold,
       'is_variable_weight': isVariableWeight,
+      'is_deleted': isDeleted,
+      'category_id': categoryId,
     }.withoutNulls,
   );
 
@@ -297,7 +314,9 @@ class ProductRecordDocumentEquality implements Equality<ProductRecord> {
         e1?.discount == e2?.discount &&
         e1?.sold == e2?.sold &&
         e1?.isVariableWeight == e2?.isVariableWeight &&
-        listEquality.equals(e1?.productWeight, e2?.productWeight);
+        listEquality.equals(e1?.productWeight, e2?.productWeight) &&
+        e1?.isDeleted == e2?.isDeleted &&
+        e1?.categoryId == e2?.categoryId;
   }
 
   @override
@@ -327,7 +346,9 @@ class ProductRecordDocumentEquality implements Equality<ProductRecord> {
         e?.discount,
         e?.sold,
         e?.isVariableWeight,
-        const ListEquality().hash(e?.productWeight)
+        const ListEquality().hash(e?.productWeight),
+        e?.isDeleted,
+        e?.categoryId
       ]);
 
   @override

@@ -4,7 +4,7 @@ import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom widgets
+import '/custom_code/widgets/index.dart'; // Imports other custom widgets
 import '/custom_code/actions/index.dart'; // Imports custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart' hide RepeatMode;
@@ -40,6 +40,9 @@ class MapPage extends StatefulWidget {
     required this.farms,
     required this.action,
     this.radius,
+    this.selectedFarmTypes = const [],
+    this.selectedFarmSpecialties = const [],
+    this.selectedFarmPractices = const [],
   });
 
   final double? width;
@@ -50,12 +53,16 @@ class MapPage extends StatefulWidget {
   final List<FarmsRecord> farms;
   final Future Function() action;
   final double? radius;
+  final List<String> selectedFarmTypes;
+  final List<String> selectedFarmSpecialties;
+  final List<String> selectedFarmPractices;
 
   @override
   State<MapPage> createState() => _MapPageState();
 }
 
 class _MapPageState extends State<MapPage> {
+  List<ReferenceItemStructStruct> _farmTypes = [];
   // =========================
   // ✅ KEYS (put your keys here) - VERIFY THESE ARE CORRECT
   // =========================
@@ -129,6 +136,7 @@ class _MapPageState extends State<MapPage> {
   @override
   void initState() {
     super.initState();
+    _loadConfig();
 
     // ✅ DEBUG: Print initial coordinates
     if (kDebugMode) {
@@ -168,6 +176,13 @@ class _MapPageState extends State<MapPage> {
         }
       });
     });
+  }
+
+  Future<void> _loadConfig() async {
+    final records = await queryConfigRecordOnce(singleRecord: true);
+    if (mounted && records.isNotEmpty) {
+      setState(() => _farmTypes = records.first.farmTypes);
+    }
   }
 
   @override
@@ -218,6 +233,13 @@ class _MapPageState extends State<MapPage> {
       WidgetsBinding.instance.addPostFrameCallback((_) async {
         await _filterFarmsOnRoute();
       });
+    }
+
+    if (oldWidget.selectedFarmTypes != widget.selectedFarmTypes ||
+        oldWidget.selectedFarmSpecialties != widget.selectedFarmSpecialties ||
+        oldWidget.selectedFarmPractices != widget.selectedFarmPractices) {
+      WidgetsBinding.instance
+          .addPostFrameCallback((_) => _filterFarmsOnRoute());
     }
 
     final moved = oldWidget.currentlocation.latitude !=
@@ -923,7 +945,8 @@ class _MapPageState extends State<MapPage> {
       final pos = gmaps.LatLng(ffLoc.latitude, ffLoc.longitude);
       final dist = _distancePointToPolylineMeters(pos, line);
 
-      if (dist <= routeBufferMeters) {
+      final matchesFilters = _matchesFarmFilters(farm);
+      if (dist <= routeBufferMeters && matchesFilters) {
         temp.add(_FarmDistance(farm: farm, dist: dist));
       }
     }
@@ -956,6 +979,37 @@ class _MapPageState extends State<MapPage> {
     }
 
     if (mounted) setState(() {});
+  }
+
+  bool _matchesFarmFilters(FarmsRecord farm) {
+    bool matches(List<String>? selected, List<String>? farmValues) {
+      if (selected == null || selected.isEmpty) return true;
+      final values = farmValues ?? const <String>[];
+      return selected.any(values.contains);
+    }
+
+    return matches(widget.selectedFarmTypes, farm.farmTypeIds) &&
+        matches(widget.selectedFarmSpecialties, farm.farmSpecialtyIds) &&
+        matches(widget.selectedFarmPractices, farm.farmPracticeIds);
+  }
+
+  String _farmTypeLabel(FarmsRecord farm) {
+    final french =
+        FFLocalizations.of(context).languageCode.toLowerCase().startsWith('fr');
+    final labels = <String>[];
+    for (final id in farm.farmTypeIds) {
+      for (final item in _farmTypes) {
+        if (item.id == id) {
+          final label =
+              french ? (item.fr.isNotEmpty ? item.fr : item.en) : item.en;
+          if (label.isNotEmpty) labels.add(label);
+          break;
+        }
+      }
+    }
+    if (labels.isNotEmpty) return labels.join(', ');
+    if (farm.farmType.isNotEmpty) return farm.farmType;
+    return french ? 'Ferme' : 'Farm';
   }
 
   // =========================
@@ -1618,9 +1672,7 @@ class _MapPageState extends State<MapPage> {
                                                   ),
                                                   const SizedBox(height: 4),
                                                   Text(
-                                                    farm.farmType.isNotEmpty
-                                                        ? farm.farmType
-                                                        : "Farm",
+                                                    _farmTypeLabel(farm),
                                                     maxLines: 1,
                                                     overflow:
                                                         TextOverflow.ellipsis,
@@ -1652,23 +1704,36 @@ class _MapPageState extends State<MapPage> {
               Positioned.fill(
                 child: Container(
                   color: Colors.black12,
-                  child: const Center(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CircularProgressIndicator(
-                          valueColor:
-                              AlwaysStoppedAnimation<Color>(Color(0xFF00A884)),
-                        ),
-                        SizedBox(height: 16),
-                        Text(
-                          "Loading road route...",
-                          style: TextStyle(
-                            color: Colors.black87,
-                            fontWeight: FontWeight.w600,
+                  child: Center(
+                    child: Container(
+                      width: 210,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          DynamicShimmerWidget(
+                            width: 178,
+                            height: 18,
+                            isRow: false,
+                            itemCount: 1,
+                            itemHeight: 18,
+                            shimmerType: 'box',
+                            scrollable: false,
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 10),
+                          const Text(
+                            "Loading road route...",
+                            style: TextStyle(
+                              color: Colors.black87,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),

@@ -1,8 +1,26 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/firebase_storage/storage.dart';
+import '/backend/schema/structs/index.dart';
+import '/components/data_load_widget.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/upload_data.dart';
+import 'dart:ui';
+import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'edit_product_widget.dart' show EditProductWidget;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class EditProductModel extends FlutterFlowModel<EditProductWidget> {
   ///  Local state fields for this component.
@@ -46,6 +64,8 @@ class EditProductModel extends FlutterFlowModel<EditProductWidget> {
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
   String uploadedFileUrl_uploadData14f = '';
 
+  // Model for dataLoad.
+  late DataLoadModel dataLoadModel;
   // State field(s) for TextField widget.
   FocusNode? textFieldFocusNode1;
   TextEditingController? textController1;
@@ -122,6 +142,7 @@ class EditProductModel extends FlutterFlowModel<EditProductWidget> {
 
   @override
   void initState(BuildContext context) {
+    dataLoadModel = createModel(context, () => DataLoadModel());
     textController1Validator = _textController1Validator;
     textController2Validator = _textController2Validator;
     textController3Validator = _textController3Validator;
@@ -130,6 +151,7 @@ class EditProductModel extends FlutterFlowModel<EditProductWidget> {
 
   @override
   void dispose() {
+    dataLoadModel.dispose();
     textFieldFocusNode1?.dispose();
     textController1?.dispose();
 

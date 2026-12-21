@@ -1,10 +1,13 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:async';
+import 'dart:ui';
 import '/index.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'consumer_navbar_model.dart';
 export 'consumer_navbar_model.dart';
@@ -84,7 +87,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 0) {
+                  if (widget!.index != 0) {
                     context.pushNamed(
                       HomePageWidget.routeName,
                       extra: <String, dynamic>{
@@ -104,7 +107,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                       FaIconData(const IconData(/* home */ 0xf015,
                           fontFamily: 'FontAwesomeRegular',
                           fontPackage: 'font_awesome_flutter')),
-                      color: widget.index == 0
+                      color: widget!.index == 0
                           ? FlutterFlowTheme.of(context).primarytheme
                           : FlutterFlowTheme.of(context).textsecondary,
                       size: 24.0,
@@ -117,12 +120,15 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                           'ilek9clf' /* Home */,
                         ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Satoshi',
-                              color: widget.index == 0
+                              fontFamily:
+                                  FlutterFlowTheme.of(context).bodyMediumFamily,
+                              color: widget!.index == 0
                                   ? FlutterFlowTheme.of(context).primarytheme
                                   : FlutterFlowTheme.of(context).textsecondary,
-                              fontSize: widget.index == 0 ? 18.0 : 16.0,
+                              fontSize: widget!.index == 0 ? 18.0 : 16.0,
                               letterSpacing: 0.0,
+                              useGoogleFonts: !FlutterFlowTheme.of(context)
+                                  .bodyMediumIsCustom,
                             ),
                       ),
                     ),
@@ -137,7 +143,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 1) {
+                  if (widget!.index != 1) {
                     context.pushNamed(
                       MapsPageCopyWidget.routeName,
                       extra: <String, dynamic>{
@@ -157,7 +163,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                       FaIconData(const IconData(/* mapMarked */ 0xf59f,
                           fontFamily: 'FontAwesomeSolid',
                           fontPackage: 'font_awesome_flutter')),
-                      color: widget.index == 1
+                      color: widget!.index == 1
                           ? FlutterFlowTheme.of(context).primarytheme
                           : FlutterFlowTheme.of(context).textsecondary,
                       size: 24.0,
@@ -169,12 +175,15 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                           '8vh5of1n' /* Map */,
                         ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Satoshi',
-                              color: widget.index == 1
+                              fontFamily:
+                                  FlutterFlowTheme.of(context).bodyMediumFamily,
+                              color: widget!.index == 1
                                   ? FlutterFlowTheme.of(context).primarytheme
                                   : FlutterFlowTheme.of(context).textsecondary,
-                              fontSize: widget.index == 1 ? 18.0 : 16.0,
+                              fontSize: widget!.index == 1 ? 18.0 : 16.0,
                               letterSpacing: 0.0,
+                              useGoogleFonts: !FlutterFlowTheme.of(context)
+                                  .bodyMediumIsCustom,
                             ),
                       ),
                     ),
@@ -189,7 +198,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 2) {
+                  if (widget!.index != 2) {
                     context.pushNamed(
                       ChatWidget.routeName,
                       extra: <String, dynamic>{
@@ -207,7 +216,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                   children: [
                     Icon(
                       FFIcons.kchat,
-                      color: widget.index == 2
+                      color: widget!.index == 2
                           ? FlutterFlowTheme.of(context).primarytheme
                           : FlutterFlowTheme.of(context).textsecondary,
                       size: 24.0,
@@ -220,12 +229,15 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                           '8571g23a' /* Chat */,
                         ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Satoshi',
-                              color: widget.index == 2
+                              fontFamily:
+                                  FlutterFlowTheme.of(context).bodyMediumFamily,
+                              color: widget!.index == 2
                                   ? FlutterFlowTheme.of(context).primarytheme
                                   : FlutterFlowTheme.of(context).textsecondary,
-                              fontSize: widget.index == 2 ? 18.0 : 16.0,
+                              fontSize: widget!.index == 2 ? 18.0 : 16.0,
                               letterSpacing: 0.0,
+                              useGoogleFonts: !FlutterFlowTheme.of(context)
+                                  .bodyMediumIsCustom,
                             ),
                       ),
                     ),
@@ -240,7 +252,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 3) {
+                  if (widget!.index != 3) {
                     context.pushNamed(
                       CartWidget.routeName,
                       extra: <String, dynamic>{
@@ -268,7 +280,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                                   /* shoppingCart */ 0xf07a,
                                   fontFamily: 'FontAwesomeSolid',
                                   fontPackage: 'font_awesome_flutter')),
-                              color: widget.index == 3
+                              color: widget!.index == 3
                                   ? FlutterFlowTheme.of(context).primarytheme
                                   : FlutterFlowTheme.of(context).textsecondary,
                               size: 24.0,
@@ -295,11 +307,16 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color:
                                               FlutterFlowTheme.of(context).card,
                                           fontSize: 10.0,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 ),
@@ -313,12 +330,15 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                         '2prll3qn' /* Cart */,
                       ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Satoshi',
-                            color: widget.index == 3
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
+                            color: widget!.index == 3
                                 ? FlutterFlowTheme.of(context).primarytheme
                                 : FlutterFlowTheme.of(context).textsecondary,
-                            fontSize: widget.index == 3 ? 18.0 : 16.0,
+                            fontSize: widget!.index == 3 ? 18.0 : 16.0,
                             letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
                           ),
                     ),
                   ],
@@ -332,7 +352,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                 hoverColor: Colors.transparent,
                 highlightColor: Colors.transparent,
                 onTap: () async {
-                  if (widget.index != 4) {
+                  if (widget!.index != 4) {
                     context.pushNamed(
                       MyprofileWidget.routeName,
                       extra: <String, dynamic>{
@@ -350,7 +370,7 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                   children: [
                     Icon(
                       Icons.person,
-                      color: widget.index == 4
+                      color: widget!.index == 4
                           ? FlutterFlowTheme.of(context).primarytheme
                           : FlutterFlowTheme.of(context).textsecondary,
                       size: 24.0,
@@ -363,12 +383,15 @@ class _ConsumerNavbarWidgetState extends State<ConsumerNavbarWidget> {
                           'c51tyr90' /* Profile */,
                         ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Satoshi',
-                              color: widget.index == 4
+                              fontFamily:
+                                  FlutterFlowTheme.of(context).bodyMediumFamily,
+                              color: widget!.index == 4
                                   ? FlutterFlowTheme.of(context).primarytheme
                                   : FlutterFlowTheme.of(context).textsecondary,
-                              fontSize: widget.index == 4 ? 18.0 : 16.0,
+                              fontSize: widget!.index == 4 ? 18.0 : 16.0,
                               letterSpacing: 0.0,
+                              useGoogleFonts: !FlutterFlowTheme.of(context)
+                                  .bodyMediumIsCustom,
                             ),
                       ),
                     ),

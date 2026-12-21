@@ -1,9 +1,13 @@
 import '/components/nochatusertlist_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:async';
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'no_chat_producer_model.dart';
 export 'no_chat_producer_model.dart';
 
@@ -86,16 +90,18 @@ class _NoChatProducerWidgetState extends State<NoChatProducerWidget> {
             alignment: AlignmentDirectional(0.0, 0.0),
             child: Text(
               valueOrDefault<String>(
-                widget.message,
+                widget!.message,
                 'No products available right now',
               ),
               textAlign: TextAlign.center,
               style: FlutterFlowTheme.of(context).bodyMedium.override(
-                    fontFamily: 'Satoshi',
+                    fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                     color: FlutterFlowTheme.of(context).textprimary,
                     fontSize: 25.0,
                     letterSpacing: 0.0,
                     fontWeight: FontWeight.w500,
+                    useGoogleFonts:
+                        !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                   ),
             ),
           ),
@@ -105,21 +111,23 @@ class _NoChatProducerWidgetState extends State<NoChatProducerWidget> {
               padding: EdgeInsetsDirectional.fromSTEB(5.0, 0.0, 5.0, 0.0),
               child: Text(
                 valueOrDefault<String>(
-                  widget.submsg,
+                  widget!.submsg,
                   'Once you message a farm or place an order, your conversations will appear here.',
                 ),
                 textAlign: TextAlign.center,
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: 'Satoshi',
+                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                       color: FlutterFlowTheme.of(context).textsecondary,
                       fontSize: 16.0,
                       letterSpacing: 0.0,
                       fontWeight: FontWeight.normal,
+                      useGoogleFonts:
+                          !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                     ),
               ),
             ),
           ),
-          if (widget.index == 1)
+          if (widget!.index == 1)
             Padding(
               padding: EdgeInsets.all(12.0),
               child: InkWell(

@@ -1,7 +1,9 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
+import '/backend/schema/structs/index.dart';
 import '/components/caculation_card_widget.dart';
+import '/components/data_load_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -10,15 +12,19 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
+import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:collection/collection.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'add_product_model.dart';
 export 'add_product_model.dart';
 
@@ -122,12 +128,15 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
-                                  fontFamily: 'Satoshi',
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .bodyMediumFamily,
                                   color:
                                       FlutterFlowTheme.of(context).textprimary,
                                   fontSize: 18.0,
                                   letterSpacing: 0.0,
                                   fontWeight: FontWeight.w500,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .bodyMediumIsCustom,
                                 ),
                           ),
                           FlutterFlowIconButton(
@@ -160,10 +169,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
@@ -180,8 +193,12 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   labelStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .labelMediumFamily,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .labelMediumIsCustom,
                                       ),
                                   hintText: FFLocalizations.of(context).getText(
                                     'wrp76h6s' /* eg., Mangos */,
@@ -189,10 +206,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .labelMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textsecondary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .labelMediumIsCustom,
                                       ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
@@ -230,10 +251,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                                 cursorColor:
                                     FlutterFlowTheme.of(context).primaryText,
@@ -260,10 +285,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
@@ -280,8 +309,12 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   labelStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .labelMediumFamily,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .labelMediumIsCustom,
                                       ),
                                   hintText: FFLocalizations.of(context).getText(
                                     'u9u738j0' /* Describe your product */,
@@ -289,10 +322,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .labelMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textsecondary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .labelMediumIsCustom,
                                       ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
@@ -330,10 +367,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                                 maxLines: null,
                                 minLines: 2,
@@ -362,10 +403,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
@@ -382,8 +427,12 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   labelStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .labelMediumFamily,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .labelMediumIsCustom,
                                       ),
                                   hintText: FFLocalizations.of(context).getText(
                                     '7qix2zrc' /* Enter Stock Quantity */,
@@ -391,10 +440,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .labelMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textsecondary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .labelMediumIsCustom,
                                       ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
@@ -432,10 +485,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                                 keyboardType: TextInputType.number,
                                 cursorColor:
@@ -467,10 +524,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
@@ -487,8 +548,12 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   labelStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .labelMediumFamily,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .labelMediumIsCustom,
                                       ),
                                   hintText: FFLocalizations.of(context).getText(
                                     'qrvy2cmp' /* eg., Batch #2025-10-A */,
@@ -496,10 +561,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   hintStyle: FlutterFlowTheme.of(context)
                                       .labelMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .labelMediumFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .textsecondary,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .labelMediumIsCustom,
                                       ),
                                   enabledBorder: OutlineInputBorder(
                                     borderSide: BorderSide(
@@ -537,10 +606,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                                 maxLines: null,
                                 minLines: 1,
@@ -577,11 +650,16 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -600,23 +678,35 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                         obscureText: false,
                                         decoration: InputDecoration(
                                           isDense: true,
-                                          labelStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .override(
-                                                    fontFamily: 'Satoshi',
-                                                    letterSpacing: 0.0,
-                                                  ),
+                                          labelStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .labelMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
+                                              ),
                                           hintText: '3.33',
                                           hintStyle: FlutterFlowTheme.of(
                                                   context)
                                               .labelMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .textsecondary,
                                                 letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
                                               ),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
@@ -665,11 +755,16 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                         keyboardType: TextInputType.number,
                                         cursorColor:
@@ -704,11 +799,16 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -730,8 +830,13 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                       textStyle: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                       hintText:
                                           FFLocalizations.of(context).getText(
@@ -779,72 +884,113 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
-                            FlutterFlowDropDown<String>(
-                              controller: _model
-                                      .prodcutCategoryDropDownValueController ??=
-                                  FormFieldController<String>(
-                                _model.prodcutCategoryDropDownValue ??=
-                                    FFLocalizations.of(context).getText(
-                                  'e11xkvs6' /* Vegetables */,
-                                ),
-                              ),
-                              options: [
-                                FFLocalizations.of(context).getText(
-                                  'oym198gb' /* Fruits */,
-                                ),
-                                FFLocalizations.of(context).getText(
-                                  'n8k6t4ma' /* Vegetables */,
-                                ),
-                                FFLocalizations.of(context).getText(
-                                  '42b88e7x' /* Meat */,
-                                ),
-                                FFLocalizations.of(context).getText(
-                                  '9ia63uip' /* Milk */,
-                                ),
-                                FFLocalizations.of(context).getText(
-                                  'lyy7vmnm' /* Grains */,
-                                )
-                              ],
-                              onChanged: (val) => safeSetState(() =>
-                                  _model.prodcutCategoryDropDownValue = val),
-                              width: double.infinity,
-                              height: 40.0,
-                              textStyle: FlutterFlowTheme.of(context)
-                                  .bodyMedium
-                                  .override(
-                                    fontFamily: 'Satoshi',
-                                    letterSpacing: 0.0,
+                            if (_model.config != null)
+                              StreamBuilder<List<FarmsRecord>>(
+                                stream: queryFarmsRecord(
+                                  queryBuilder: (farmsRecord) =>
+                                      farmsRecord.where(
+                                    'user_ref',
+                                    isEqualTo: currentUserReference,
                                   ),
-                              hintText: FFLocalizations.of(context).getText(
-                                'ej4ek7iq' /* product category */,
+                                  singleRecord: true,
+                                ),
+                                builder: (context, snapshot) {
+                                  // Customize what your widget looks like when it's loading.
+                                  if (!snapshot.hasData) {
+                                    return Center(
+                                      child: SizedBox(
+                                        width: 50,
+                                        height: 50,
+                                        child: CircularProgressIndicator(
+                                          valueColor:
+                                              AlwaysStoppedAnimation<Color>(
+                                            Colors.transparent,
+                                          ),
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  List<FarmsRecord>
+                                      prodcutCategoryDropDownFarmsRecordList =
+                                      snapshot.data!;
+                                  // Return an empty Container when the item does not exist.
+                                  if (snapshot.data!.isEmpty) {
+                                    return Container();
+                                  }
+                                  final prodcutCategoryDropDownFarmsRecord =
+                                      prodcutCategoryDropDownFarmsRecordList
+                                              .isNotEmpty
+                                          ? prodcutCategoryDropDownFarmsRecordList
+                                              .first
+                                          : null;
+
+                                  return FlutterFlowDropDown<String>(
+                                    controller: _model
+                                            .prodcutCategoryDropDownValueController ??=
+                                        FormFieldController<String>(
+                                      _model.prodcutCategoryDropDownValue ??=
+                                          '',
+                                    ),
+                                    options: List<String>.from(_model
+                                        .config!.farmSpecialties
+                                        .map((e) => e.id)
+                                        .toList()),
+                                    optionLabels: _model.config!.farmSpecialties
+                                        .map((e) => e.en)
+                                        .toList(),
+                                    onChanged: (val) => safeSetState(() =>
+                                        _model.prodcutCategoryDropDownValue =
+                                            val),
+                                    width: double.infinity,
+                                    height: 40.0,
+                                    textStyle: FlutterFlowTheme.of(context)
+                                        .bodyMedium
+                                        .override(
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
+                                          letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
+                                        ),
+                                    hintText:
+                                        FFLocalizations.of(context).getText(
+                                      'ej4ek7iq' /* product category */,
+                                    ),
+                                    icon: Icon(
+                                      Icons.keyboard_arrow_down_rounded,
+                                      color: FlutterFlowTheme.of(context)
+                                          .secondaryText,
+                                      size: 24.0,
+                                    ),
+                                    fillColor: FlutterFlowTheme.of(context)
+                                        .secondaryBackground,
+                                    elevation: 2.0,
+                                    borderColor: FlutterFlowTheme.of(context)
+                                        .boderdivder,
+                                    borderWidth: 0.0,
+                                    borderRadius: 8.0,
+                                    margin: EdgeInsetsDirectional.fromSTEB(
+                                        12.0, 0.0, 12.0, 0.0),
+                                    hidesUnderline: true,
+                                    isOverButton: false,
+                                    isSearchable: false,
+                                    isMultiSelect: false,
+                                  );
+                                },
                               ),
-                              icon: Icon(
-                                Icons.keyboard_arrow_down_rounded,
-                                color:
-                                    FlutterFlowTheme.of(context).secondaryText,
-                                size: 24.0,
-                              ),
-                              fillColor: FlutterFlowTheme.of(context)
-                                  .secondaryBackground,
-                              elevation: 2.0,
-                              borderColor:
-                                  FlutterFlowTheme.of(context).boderdivder,
-                              borderWidth: 0.0,
-                              borderRadius: 8.0,
-                              margin: EdgeInsetsDirectional.fromSTEB(
-                                  12.0, 0.0, 12.0, 0.0),
-                              hidesUnderline: true,
-                              isOverButton: false,
-                              isSearchable: false,
-                              isMultiSelect: false,
-                            ),
                           ].divide(SizedBox(height: 8.0)),
                         ),
                       ),
@@ -871,8 +1017,8 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                     value: _model.switchListTileValue ??= false,
                                     onChanged: (newValue) async {
                                       safeSetState(() => _model
-                                          .switchListTileValue = newValue);
-                                      if (newValue) {
+                                          .switchListTileValue = newValue!);
+                                      if (newValue!) {
                                         _model.weightProduct =
                                             _model.switchListTileValue!;
                                         safeSetState(() {});
@@ -889,9 +1035,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.w600,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                     subtitle: Text(
@@ -901,11 +1052,16 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textsecondary,
                                             fontSize: 12.0,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                     ),
                                     tileColor: FlutterFlowTheme.of(context)
@@ -926,1088 +1082,1228 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                               ),
                             ),
                           ),
-                          Column(
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
-                              Row(
-                                mainAxisSize: MainAxisSize.max,
-                                children: [
-                                  Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 16.0, 0.0, 0.0),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.max,
-                                        crossAxisAlignment:
-                                            (FFCrossAxisAlignment.start)
-                                                .flutterValue,
-                                        textBaseline: TextBaseline.alphabetic,
-                                        children: [
-                                          Align(
-                                            alignment: AlignmentDirectional(
-                                                -1.0, -1.0),
-                                            child: Text(
-                                              FFLocalizations.of(context)
-                                                  .getText(
-                                                'zjub8rso' /* Min Weight (kg) */,
-                                              ),
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .textprimary,
-                                                        letterSpacing: 0.0,
-                                                      ),
-                                            ),
-                                          ),
-                                          Container(
-                                            width: double.infinity,
-                                            child: TextFormField(
-                                              controller:
-                                                  _model.minTextController,
-                                              focusNode: _model.minFocusNode,
-                                              onChanged: (_) =>
-                                                  EasyDebounce.debounce(
-                                                '_model.minTextController',
-                                                Duration(milliseconds: 0),
-                                                () => safeSetState(() {}),
-                                              ),
-                                              autofocus: false,
-                                              enabled: true,
-                                              obscureText: false,
-                                              decoration: InputDecoration(
-                                                isDense: true,
-                                                labelStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .labelMedium
-                                                        .override(
-                                                          fontFamily: 'Satoshi',
-                                                          letterSpacing: 0.0,
-                                                        ),
-                                                hintText:
-                                                    FFLocalizations.of(context)
-                                                        .getText(
-                                                  'psxxhgcl' /* eg. 2.0 */,
-                                                ),
-                                                hintStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .labelMedium
-                                                        .override(
-                                                          fontFamily: 'Satoshi',
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .textsecondary,
-                                                          letterSpacing: 0.0,
-                                                        ),
-                                                enabledBorder:
-                                                    OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .boderdivder,
-                                                    width: 1.0,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                focusedBorder:
-                                                    OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .boderdivder,
-                                                    width: 1.0,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                errorBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .error,
-                                                    width: 1.0,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                focusedErrorBorder:
-                                                    OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .error,
-                                                    width: 1.0,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                filled: true,
-                                                fillColor: Color(0xFFFCFCFC),
-                                              ),
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .textprimary,
-                                                        letterSpacing: 0.0,
-                                                      ),
-                                              keyboardType:
-                                                  (FFKeyboardType.decimal)
-                                                      .flutterValue,
-                                              cursorColor:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
-                                              enableInteractiveSelection: true,
-                                              validator: _model
-                                                  .minTextControllerValidator
-                                                  .asValidator(context),
-                                              inputFormatters: [
-                                                FilteringTextInputFormatter
-                                                    .allow(RegExp('[0-9]'))
-                                              ],
-                                            ),
-                                          ),
-                                        ].divide(SizedBox(height: 8.0)),
-                                      ),
-                                    ),
-                                  ),
-                                  Expanded(
-                                    child: Padding(
-                                      padding: EdgeInsetsDirectional.fromSTEB(
-                                          0.0, 16.0, 0.0, 0.0),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.max,
-                                        crossAxisAlignment:
-                                            (FFCrossAxisAlignment.start)
-                                                .flutterValue,
-                                        textBaseline: TextBaseline.alphabetic,
-                                        children: [
-                                          Align(
-                                            alignment: AlignmentDirectional(
-                                                -1.0, -1.0),
-                                            child: Text(
-                                              FFLocalizations.of(context)
-                                                  .getText(
-                                                'p9hihk4m' /* Max Weight (kg) */,
-                                              ),
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .textprimary,
-                                                        letterSpacing: 0.0,
-                                                      ),
-                                            ),
-                                          ),
-                                          Container(
-                                            width: double.infinity,
-                                            child: TextFormField(
-                                              controller:
-                                                  _model.maxTextController,
-                                              focusNode: _model.maxFocusNode,
-                                              onChanged: (_) =>
-                                                  EasyDebounce.debounce(
-                                                '_model.maxTextController',
-                                                Duration(milliseconds: 0),
-                                                () => safeSetState(() {}),
-                                              ),
-                                              autofocus: false,
-                                              enabled: true,
-                                              obscureText: false,
-                                              decoration: InputDecoration(
-                                                isDense: true,
-                                                labelStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .labelMedium
-                                                        .override(
-                                                          fontFamily: 'Satoshi',
-                                                          letterSpacing: 0.0,
-                                                        ),
-                                                hintText:
-                                                    FFLocalizations.of(context)
-                                                        .getText(
-                                                  '5vsdomqp' /* eg.3.0 */,
-                                                ),
-                                                hintStyle:
-                                                    FlutterFlowTheme.of(context)
-                                                        .labelMedium
-                                                        .override(
-                                                          fontFamily: 'Satoshi',
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .textsecondary,
-                                                          letterSpacing: 0.0,
-                                                        ),
-                                                enabledBorder:
-                                                    OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .boderdivder,
-                                                    width: 1.0,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                focusedBorder:
-                                                    OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .boderdivder,
-                                                    width: 1.0,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                errorBorder: OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .error,
-                                                    width: 1.0,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                focusedErrorBorder:
-                                                    OutlineInputBorder(
-                                                  borderSide: BorderSide(
-                                                    color: FlutterFlowTheme.of(
-                                                            context)
-                                                        .error,
-                                                    width: 1.0,
-                                                  ),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          8.0),
-                                                ),
-                                                filled: true,
-                                                fillColor: Color(0xFFFCFCFC),
-                                              ),
-                                              style:
-                                                  FlutterFlowTheme.of(context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        color:
-                                                            FlutterFlowTheme.of(
-                                                                    context)
-                                                                .textprimary,
-                                                        letterSpacing: 0.0,
-                                                      ),
-                                              keyboardType:
-                                                  (FFKeyboardType.decimal)
-                                                      .flutterValue,
-                                              cursorColor:
-                                                  FlutterFlowTheme.of(context)
-                                                      .primaryText,
-                                              enableInteractiveSelection: true,
-                                              validator: _model
-                                                  .maxTextControllerValidator
-                                                  .asValidator(context),
-                                              inputFormatters: [
-                                                FilteringTextInputFormatter
-                                                    .allow(RegExp('[0-9]'))
-                                              ],
-                                            ),
-                                          ),
-                                        ].divide(SizedBox(height: 8.0)),
-                                      ),
-                                    ),
-                                  ),
-                                ].divide(SizedBox(width: 8.0)),
-                              ),
-                              if (((_model.minTextController.text !=
-                                              '') &&
-                                      ((double.parse(
-                                              _model.minTextController.text)) >
-                                          0.0)) &&
-                                  ((_model.maxTextController.text !=
-                                              '') &&
-                                      ((double.parse(
-                                              _model.maxTextController.text)) >
-                                          0.0)) &&
-                                  ((double.parse(
-                                          _model.maxTextController.text)) <=
-                                      (double.parse(
-                                          _model.minTextController.text))))
-                                Align(
-                                  alignment: AlignmentDirectional(-1.0, 0.0),
-                                  child: Padding(
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 8.0, 0.0, 0.0),
-                                    child: Text(
-                                      FFLocalizations.of(context).getText(
-                                        'xhht7u4h' /* Max weight must be greater tha... */,
-                                      ),
-                                      textAlign: TextAlign.start,
-                                      style: FlutterFlowTheme.of(context)
-                                          .bodyMedium
-                                          .override(
-                                            fontFamily: 'Satoshi',
-                                            color: FlutterFlowTheme.of(context)
-                                                .error,
-                                            letterSpacing: 0.0,
-                                            fontWeight: FontWeight.w600,
-                                          ),
-                                    ),
-                                  ),
-                                ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 16.0, 0.0, 0.0),
-                                child: Column(
+                          if (_model.weightProduct)
+                            Column(
+                              mainAxisSize: MainAxisSize.max,
+                              children: [
+                                Row(
                                   mainAxisSize: MainAxisSize.max,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Align(
-                                      alignment:
-                                          AlignmentDirectional(-1.0, -1.0),
+                                    Expanded(
+                                      child: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 16.0, 0.0, 0.0),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.max,
+                                          crossAxisAlignment:
+                                              (FFCrossAxisAlignment.start)
+                                                  .flutterValue,
+                                          textBaseline: TextBaseline.alphabetic,
+                                          children: [
+                                            Align(
+                                              alignment: AlignmentDirectional(
+                                                  -1.0, -1.0),
+                                              child: Text(
+                                                FFLocalizations.of(context)
+                                                    .getText(
+                                                  'zjub8rso' /* Min Weight (kg) */,
+                                                ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumFamily,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .textprimary,
+                                                      letterSpacing: 0.0,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumIsCustom,
+                                                    ),
+                                              ),
+                                            ),
+                                            Container(
+                                              width: double.infinity,
+                                              child: TextFormField(
+                                                controller:
+                                                    _model.minTextController,
+                                                focusNode: _model.minFocusNode,
+                                                onChanged: (_) =>
+                                                    EasyDebounce.debounce(
+                                                  '_model.minTextController',
+                                                  Duration(milliseconds: 0),
+                                                  () => safeSetState(() {}),
+                                                ),
+                                                autofocus: false,
+                                                enabled: true,
+                                                obscureText: false,
+                                                decoration: InputDecoration(
+                                                  isDense: true,
+                                                  labelStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumFamily,
+                                                            letterSpacing: 0.0,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumIsCustom,
+                                                          ),
+                                                  hintText: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    'psxxhgcl' /* eg. 2.0 */,
+                                                  ),
+                                                  hintStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumFamily,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .textsecondary,
+                                                            letterSpacing: 0.0,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumIsCustom,
+                                                          ),
+                                                  enabledBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .boderdivder,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  focusedBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .boderdivder,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  errorBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .error,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  focusedErrorBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .error,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  filled: true,
+                                                  fillColor: Color(0xFFFCFCFC),
+                                                ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumFamily,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .textprimary,
+                                                      letterSpacing: 0.0,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumIsCustom,
+                                                    ),
+                                                keyboardType:
+                                                    (FFKeyboardType.decimal)
+                                                        .flutterValue,
+                                                cursorColor:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                enableInteractiveSelection:
+                                                    true,
+                                                validator: _model
+                                                    .minTextControllerValidator
+                                                    .asValidator(context),
+                                                inputFormatters: [
+                                                  FilteringTextInputFormatter
+                                                      .allow(RegExp('[0-9]'))
+                                                ],
+                                              ),
+                                            ),
+                                          ].divide(SizedBox(height: 8.0)),
+                                        ),
+                                      ),
+                                    ),
+                                    Expanded(
+                                      child: Padding(
+                                        padding: EdgeInsetsDirectional.fromSTEB(
+                                            0.0, 16.0, 0.0, 0.0),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.max,
+                                          crossAxisAlignment:
+                                              (FFCrossAxisAlignment.start)
+                                                  .flutterValue,
+                                          textBaseline: TextBaseline.alphabetic,
+                                          children: [
+                                            Align(
+                                              alignment: AlignmentDirectional(
+                                                  -1.0, -1.0),
+                                              child: Text(
+                                                FFLocalizations.of(context)
+                                                    .getText(
+                                                  'p9hihk4m' /* Max Weight (kg) */,
+                                                ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumFamily,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .textprimary,
+                                                      letterSpacing: 0.0,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumIsCustom,
+                                                    ),
+                                              ),
+                                            ),
+                                            Container(
+                                              width: double.infinity,
+                                              child: TextFormField(
+                                                controller:
+                                                    _model.maxTextController,
+                                                focusNode: _model.maxFocusNode,
+                                                onChanged: (_) =>
+                                                    EasyDebounce.debounce(
+                                                  '_model.maxTextController',
+                                                  Duration(milliseconds: 0),
+                                                  () => safeSetState(() {}),
+                                                ),
+                                                autofocus: false,
+                                                enabled: true,
+                                                obscureText: false,
+                                                decoration: InputDecoration(
+                                                  isDense: true,
+                                                  labelStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumFamily,
+                                                            letterSpacing: 0.0,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumIsCustom,
+                                                          ),
+                                                  hintText: FFLocalizations.of(
+                                                          context)
+                                                      .getText(
+                                                    '5vsdomqp' /* eg.3.0 */,
+                                                  ),
+                                                  hintStyle:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .labelMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumFamily,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .textsecondary,
+                                                            letterSpacing: 0.0,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumIsCustom,
+                                                          ),
+                                                  enabledBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .boderdivder,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  focusedBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .boderdivder,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  errorBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .error,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  focusedErrorBorder:
+                                                      OutlineInputBorder(
+                                                    borderSide: BorderSide(
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .error,
+                                                      width: 1.0,
+                                                    ),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            8.0),
+                                                  ),
+                                                  filled: true,
+                                                  fillColor: Color(0xFFFCFCFC),
+                                                ),
+                                                style: FlutterFlowTheme.of(
+                                                        context)
+                                                    .bodyMedium
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumFamily,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .textprimary,
+                                                      letterSpacing: 0.0,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .bodyMediumIsCustom,
+                                                    ),
+                                                keyboardType:
+                                                    (FFKeyboardType.decimal)
+                                                        .flutterValue,
+                                                cursorColor:
+                                                    FlutterFlowTheme.of(context)
+                                                        .primaryText,
+                                                enableInteractiveSelection:
+                                                    true,
+                                                validator: _model
+                                                    .maxTextControllerValidator
+                                                    .asValidator(context),
+                                                inputFormatters: [
+                                                  FilteringTextInputFormatter
+                                                      .allow(RegExp('[0-9]'))
+                                                ],
+                                              ),
+                                            ),
+                                          ].divide(SizedBox(height: 8.0)),
+                                        ),
+                                      ),
+                                    ),
+                                  ].divide(SizedBox(width: 8.0)),
+                                ),
+                                if (((_model.minTextController.text != null && _model.minTextController.text != '') && ((double.parse(_model.minTextController.text)) > 0.0)) &&
+                                    ((_model.maxTextController.text != null &&
+                                            _model.maxTextController.text !=
+                                                '') &&
+                                        ((double.parse(_model
+                                                .maxTextController.text)) >
+                                            0.0)) &&
+                                    ((double.parse(
+                                            _model.maxTextController.text)) <=
+                                        (double.parse(
+                                            _model.minTextController.text))))
+                                  Align(
+                                    alignment: AlignmentDirectional(-1.0, 0.0),
+                                    child: Padding(
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          0.0, 8.0, 0.0, 0.0),
                                       child: Text(
                                         FFLocalizations.of(context).getText(
-                                          'k1xjnrbl' /* Price  per kg */,
+                                          'xhht7u4h' /* Max weight must be greater tha... */,
                                         ),
+                                        textAlign: TextAlign.start,
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
-                                                      .textprimary,
+                                                      .orange,
                                               letterSpacing: 0.0,
+                                              fontWeight: FontWeight.w600,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
-                                    Container(
-                                      width: double.infinity,
-                                      child: TextFormField(
-                                        controller: _model.priceTextController2,
-                                        focusNode: _model.priceFocusNode2,
-                                        onChanged: (_) => EasyDebounce.debounce(
-                                          '_model.priceTextController2',
-                                          Duration(milliseconds: 0),
-                                          () => safeSetState(() {}),
-                                        ),
-                                        autofocus: false,
-                                        enabled: true,
-                                        obscureText: false,
-                                        decoration: InputDecoration(
-                                          isDense: true,
-                                          labelStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .override(
-                                                    fontFamily: 'Satoshi',
-                                                    letterSpacing: 0.0,
-                                                  ),
-                                          hintText: '3.33',
-                                          hintStyle: FlutterFlowTheme.of(
-                                                  context)
-                                              .labelMedium
-                                              .override(
-                                                fontFamily: 'Satoshi',
-                                                color:
-                                                    FlutterFlowTheme.of(context)
-                                                        .textsecondary,
-                                                letterSpacing: 0.0,
-                                              ),
-                                          enabledBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .boderdivder,
-                                              width: 1.0,
-                                            ),
-                                            borderRadius:
-                                                BorderRadius.circular(8.0),
-                                          ),
-                                          focusedBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .boderdivder,
-                                              width: 1.0,
-                                            ),
-                                            borderRadius:
-                                                BorderRadius.circular(8.0),
-                                          ),
-                                          errorBorder: OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .error,
-                                              width: 1.0,
-                                            ),
-                                            borderRadius:
-                                                BorderRadius.circular(8.0),
-                                          ),
-                                          focusedErrorBorder:
-                                              OutlineInputBorder(
-                                            borderSide: BorderSide(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .error,
-                                              width: 1.0,
-                                            ),
-                                            borderRadius:
-                                                BorderRadius.circular(8.0),
-                                          ),
-                                          filled: true,
-                                          fillColor: Color(0xFFFCFCFC),
-                                        ),
-                                        style: FlutterFlowTheme.of(context)
-                                            .bodyMedium
-                                            .override(
-                                              fontFamily: 'Satoshi',
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .textprimary,
-                                              letterSpacing: 0.0,
-                                            ),
-                                        keyboardType: TextInputType.number,
-                                        cursorColor:
-                                            FlutterFlowTheme.of(context)
-                                                .primaryText,
-                                        enableInteractiveSelection: true,
-                                        validator: _model
-                                            .priceTextController2Validator
-                                            .asValidator(context),
-                                        inputFormatters: [
-                                          FilteringTextInputFormatter.allow(
-                                              RegExp('^\\d+(\\.\\d*)?\$'))
-                                        ],
-                                      ),
-                                    ),
-                                  ].divide(SizedBox(height: 8.0)),
-                                ),
-                              ),
-                              if (_model.switchListTileValue ?? true)
+                                  ),
                                 Padding(
                                   padding: EdgeInsetsDirectional.fromSTEB(
                                       0.0, 16.0, 0.0, 0.0),
-                                  child: Container(
-                                    width: double.infinity,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(10.0),
-                                      border: Border.all(
-                                        color: FlutterFlowTheme.of(context)
-                                            .boderdivder,
-                                        width: 1.5,
-                                      ),
-                                    ),
-                                    child: Padding(
-                                      padding: EdgeInsets.all(14.0),
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.max,
-                                        children: [
-                                          Row(
-                                            mainAxisSize: MainAxisSize.max,
-                                            children: [
-                                              Icon(
-                                                Icons.calculate_outlined,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.max,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Align(
+                                        alignment:
+                                            AlignmentDirectional(-1.0, -1.0),
+                                        child: Text(
+                                          FFLocalizations.of(context).getText(
+                                            'k1xjnrbl' /* Price  per kg */,
+                                          ),
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
-                                                        .primarytheme,
-                                                size: 18.0,
+                                                        .textprimary,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
                                               ),
-                                              Expanded(
-                                                child: Text(
-                                                  FFLocalizations.of(context)
-                                                      .getText(
-                                                    'ge5t7npx' /* Live Pricing Breakdown */,
-                                                  ),
-                                                  style: FlutterFlowTheme.of(
+                                        ),
+                                      ),
+                                      Container(
+                                        width: double.infinity,
+                                        child: TextFormField(
+                                          controller:
+                                              _model.priceTextController2,
+                                          focusNode: _model.priceFocusNode2,
+                                          onChanged: (_) =>
+                                              EasyDebounce.debounce(
+                                            '_model.priceTextController2',
+                                            Duration(milliseconds: 0),
+                                            () => safeSetState(() {}),
+                                          ),
+                                          autofocus: false,
+                                          enabled: true,
+                                          obscureText: false,
+                                          decoration: InputDecoration(
+                                            isDense: true,
+                                            labelStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMedium
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMediumFamily,
+                                                      letterSpacing: 0.0,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMediumIsCustom,
+                                                    ),
+                                            hintText: '3.33',
+                                            hintStyle:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMedium
+                                                    .override(
+                                                      fontFamily:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMediumFamily,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .textsecondary,
+                                                      letterSpacing: 0.0,
+                                                      useGoogleFonts:
+                                                          !FlutterFlowTheme.of(
+                                                                  context)
+                                                              .labelMediumIsCustom,
+                                                    ),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .boderdivder,
+                                                width: 1.0,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                            focusedBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .boderdivder,
+                                                width: 1.0,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                            errorBorder: OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .error,
+                                                width: 1.0,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                            focusedErrorBorder:
+                                                OutlineInputBorder(
+                                              borderSide: BorderSide(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .error,
+                                                width: 1.0,
+                                              ),
+                                              borderRadius:
+                                                  BorderRadius.circular(8.0),
+                                            ),
+                                            filled: true,
+                                            fillColor: Color(0xFFFCFCFC),
+                                          ),
+                                          style: FlutterFlowTheme.of(context)
+                                              .bodyMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .textprimary,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
+                                              ),
+                                          keyboardType: TextInputType.number,
+                                          cursorColor:
+                                              FlutterFlowTheme.of(context)
+                                                  .primaryText,
+                                          enableInteractiveSelection: true,
+                                          validator: _model
+                                              .priceTextController2Validator
+                                              .asValidator(context),
+                                          inputFormatters: [
+                                            FilteringTextInputFormatter.allow(
+                                                RegExp('^\\d+(\\.\\d*)?\$'))
+                                          ],
+                                        ),
+                                      ),
+                                    ].divide(SizedBox(height: 8.0)),
+                                  ),
+                                ),
+                                if (_model.switchListTileValue ?? true)
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 16.0, 0.0, 0.0),
+                                    child: Container(
+                                      width: double.infinity,
+                                      decoration: BoxDecoration(
+                                        borderRadius:
+                                            BorderRadius.circular(10.0),
+                                        border: Border.all(
+                                          color: FlutterFlowTheme.of(context)
+                                              .boderdivder,
+                                          width: 1.5,
+                                        ),
+                                      ),
+                                      child: Padding(
+                                        padding: EdgeInsets.all(14.0),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.max,
+                                          children: [
+                                            Row(
+                                              mainAxisSize: MainAxisSize.max,
+                                              children: [
+                                                Icon(
+                                                  Icons.calculate_outlined,
+                                                  color: FlutterFlowTheme.of(
                                                           context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        letterSpacing: 0.0,
-                                                        fontWeight:
-                                                            FontWeight.w600,
-                                                      ),
+                                                      .primarytheme,
+                                                  size: 18.0,
                                                 ),
-                                              ),
-                                              Container(
-                                                decoration: BoxDecoration(
-                                                  color: Color(0x1F2E7D32),
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                          6.0),
-                                                ),
-                                                alignment: AlignmentDirectional(
-                                                    0.0, 0.0),
-                                                child: Padding(
-                                                  padding: EdgeInsetsDirectional
-                                                      .fromSTEB(
-                                                          8.0, 3.0, 8.0, 3.0),
+                                                Expanded(
                                                   child: Text(
-                                                    '${formatNumber(
-                                                      _model.config
-                                                          ?.weightProductDeposit,
-                                                      formatType:
-                                                          FormatType.custom,
-                                                      format: '#.##',
-                                                      locale: '',
-                                                    )}% Deposit Rule',
+                                                    FFLocalizations.of(context)
+                                                        .getText(
+                                                      'ge5t7npx' /* Live Pricing Breakdown */,
+                                                    ),
                                                     style: FlutterFlowTheme.of(
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily: 'Satoshi',
-                                                          color: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .primarytheme,
-                                                          fontSize: 11.0,
+                                                          fontFamily:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMediumFamily,
                                                           letterSpacing: 0.0,
                                                           fontWeight:
                                                               FontWeight.w600,
+                                                          useGoogleFonts:
+                                                              !FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMediumIsCustom,
                                                         ),
                                                   ),
                                                 ),
-                                              ),
-                                            ].divide(SizedBox(width: 6.0)),
-                                          ),
-                                          Divider(
-                                            thickness: 2.0,
-                                            color: FlutterFlowTheme.of(context)
-                                                .boderdivder,
-                                          ),
-                                          Column(
-                                            mainAxisSize: MainAxisSize.max,
-                                            children: [
-                                              wrapWithModel(
-                                                model:
-                                                    _model.caculationCardModel1,
-                                                updateCallback: () =>
-                                                    safeSetState(() {}),
-                                                child: CaculationCardWidget(
-                                                  label: FFLocalizations.of(
-                                                          context)
-                                                      .getText(
-                                                    'e0ydd297' /* Est. Weight Range: */,
+                                                Container(
+                                                  decoration: BoxDecoration(
+                                                    color: Color(0x1F2E7D32),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            6.0),
                                                   ),
-                                                  value: ((_model.minTextController.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model
-                                                                      .minTextController
-                                                                      .text)) >
-                                                                  0.0)) &&
-                                                          ((_model.maxTextController
-                                                                          .text !=
-                                                                      '') &&
-                                                              ((double.parse(_model
-                                                                      .maxTextController
-                                                                      .text)) >
-                                                                  0.0))
-                                                      ? '${formatNumber(
-                                                          double.parse(_model
-                                                              .minTextController
-                                                              .text),
-                                                          formatType:
-                                                              FormatType.custom,
-                                                          format: '#.##',
-                                                          locale: '',
-                                                        )} - ${formatNumber(
-                                                          double.parse(_model
-                                                              .maxTextController
-                                                              .text),
-                                                          formatType:
-                                                              FormatType.custom,
-                                                          format: '#.##',
-                                                          locale: '',
-                                                        )} kg (Avg: ${formatNumber(
-                                                          ((double.parse(_model
-                                                                      .minTextController
-                                                                      .text)) +
-                                                                  (double.parse(_model
-                                                                      .maxTextController
-                                                                      .text))) /
-                                                              2,
-                                                          formatType:
-                                                              FormatType.custom,
-                                                          format: '#.##',
-                                                          locale: '',
-                                                        )} kg)'
-                                                      : '--',
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .textprimary,
-                                                ),
-                                              ),
-                                              wrapWithModel(
-                                                model:
-                                                    _model.caculationCardModel2,
-                                                updateCallback: () =>
-                                                    safeSetState(() {}),
-                                                child: CaculationCardWidget(
-                                                  label: FFLocalizations.of(
-                                                          context)
-                                                      .getText(
-                                                    '0e6xbxpj' /* Estimated Average Price: */,
-                                                  ),
-                                                  value: ((_model.minTextController.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.minTextController.text)) >
-                                                                  0.0)) &&
-                                                          ((_model.maxTextController.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.maxTextController.text)) >
-                                                                  0.0)) &&
-                                                          ((_model.priceTextController2.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.priceTextController2.text)) >
-                                                                  0.0))
-                                                      ? formatNumber(
-                                                          (((double.parse(_model
-                                                                          .minTextController
-                                                                          .text)) +
-                                                                      (double.parse(_model
-                                                                          .maxTextController
-                                                                          .text))) /
-                                                                  2) *
-                                                              (double.parse(_model
-                                                                  .priceTextController2
-                                                                  .text)),
-                                                          formatType:
-                                                              FormatType.custom,
-                                                          format: '#.##',
-                                                          locale: '',
-                                                        )
-                                                      : '--',
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .textprimary,
-                                                ),
-                                              ),
-                                              wrapWithModel(
-                                                model:
-                                                    _model.caculationCardModel3,
-                                                updateCallback: () =>
-                                                    safeSetState(() {}),
-                                                child: CaculationCardWidget(
-                                                  label:
-                                                      'Deposit due at checkout (${formatNumber(
-                                                    _model.config
-                                                        ?.weightProductDeposit,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#.##',
-                                                    locale: '',
-                                                  )}%):',
-                                                  value: ((_model.minTextController.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.minTextController.text)) >
-                                                                  0.0)) &&
-                                                          ((_model.maxTextController.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.maxTextController.text)) >
-                                                                  0.0)) &&
-                                                          ((_model.priceTextController2.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.priceTextController2.text)) > 0.0))
-                                                      ? formatNumber(
-                                                          ((((double.parse(_model
-                                                                              .minTextController
-                                                                              .text)) +
-                                                                          (double.parse(_model
-                                                                              .maxTextController
-                                                                              .text))) /
-                                                                      2) *
-                                                                  (double.parse(_model
-                                                                      .priceTextController2
-                                                                      .text))) *
-                                                              (_model.config!
-                                                                      .weightProductDeposit /
-                                                                  100),
-                                                          formatType:
-                                                              FormatType.custom,
-                                                          format: '#.##',
-                                                          locale: '',
-                                                        )
-                                                      : '--',
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .primary,
-                                                ),
-                                              ),
-                                              wrapWithModel(
-                                                model:
-                                                    _model.caculationCardModel4,
-                                                updateCallback: () =>
-                                                    safeSetState(() {}),
-                                                child: CaculationCardWidget(
-                                                  label:
-                                                      'Remaining balance on delivery (${formatNumber(
-                                                    100 -
-                                                        _model.config!
-                                                            .weightProductDeposit,
-                                                    formatType:
-                                                        FormatType.custom,
-                                                    format: '#.##',
-                                                    locale: '',
-                                                  )}%):',
-                                                  value: ((_model.minTextController.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.minTextController.text)) >
-                                                                  0.0)) &&
-                                                          ((_model.maxTextController.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.maxTextController.text)) >
-                                                                  0.0)) &&
-                                                          ((_model.priceTextController2.text !=
-                                                                      '') &&
-                                                              ((double.parse(_model.priceTextController2.text)) > 0.0))
-                                                      ? formatNumber(
-                                                          ((((double.parse(_model
-                                                                              .minTextController
-                                                                              .text)) +
-                                                                          (double.parse(_model
-                                                                              .maxTextController
-                                                                              .text))) /
-                                                                      2) *
-                                                                  (double.parse(_model
-                                                                      .priceTextController2
-                                                                      .text))) *
-                                                              ((100 -
-                                                                      _model
-                                                                          .config!
-                                                                          .weightProductDeposit) /
-                                                                  100),
-                                                          formatType:
-                                                              FormatType.custom,
-                                                          format: '#.##',
-                                                          locale: '',
-                                                        )
-                                                      : '--',
-                                                  color: FlutterFlowTheme.of(
-                                                          context)
-                                                      .textprimary,
-                                                ),
-                                              ),
-                                            ].divide(SizedBox(height: 6.0)),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.fromSTEB(
-                                    0.0, 16.0, 0.0, 0.0),
-                                child: FFButtonWidget(
-                                  onPressed: () async {
-                                    if (_model.minTextController.text == '') {
-                                      await actions.toast(
-                                        context,
-                                        FFLocalizations.of(context).getVariableText(
-                                          enText: 'Enter minimum weight',
-                                          frText: 'Saisissez le poids minimum',
-                                        ),
-                                      );
-                                      return;
-                                    } else if (_model.maxTextController.text == '') {
-                                      await actions.toast(
-                                        context,
-                                        FFLocalizations.of(context).getVariableText(
-                                          enText: 'Enter maximum weight',
-                                          frText: 'Saisissez le poids maximum',
-                                        ),
-                                      );
-                                      return;
-                                    } else if (_model.priceTextController2.text ==
-                                            '') {
-                                      await actions.toast(
-                                        context,
-                                        FFLocalizations.of(context).getVariableText(
-                                          enText: 'Enter price per kg',
-                                          frText: 'Saisissez le prix par kg',
-                                        ),
-                                      );
-                                      return;
-                                    }
-
-                                    // P3-01: reject invalid brackets before they are
-                                    // persisted. Checkout validates the same invariants
-                                    // server-side; allowing them here would only surface
-                                    // the failure after the customer reaches payment.
-                                    final minWeight = double.tryParse(
-                                        _model.minTextController.text.trim());
-                                    final maxWeight = double.tryParse(
-                                        _model.maxTextController.text.trim());
-                                    final pricePerKg = double.tryParse(
-                                        _model.priceTextController2.text.trim());
-
-                                    if (minWeight == null ||
-                                        !minWeight.isFinite ||
-                                        minWeight <= 0) {
-                                      await actions.toast(
-                                        context,
-                                        FFLocalizations.of(context).getVariableText(
-                                          enText: 'Enter a valid minimum weight',
-                                          frText: 'Saisissez un poids minimum valide',
-                                        ),
-                                      );
-                                      return;
-                                    }
-                                    if (maxWeight == null ||
-                                        !maxWeight.isFinite ||
-                                        maxWeight < minWeight) {
-                                      await actions.toast(
-                                        context,
-                                        FFLocalizations.of(context).getVariableText(
-                                          enText:
-                                              'Maximum weight must be greater than or equal to minimum weight',
-                                          frText:
-                                              'Le poids maximum doit être supérieur ou égal au poids minimum',
-                                        ),
-                                      );
-                                      return;
-                                    }
-                                    if (pricePerKg == null ||
-                                        !pricePerKg.isFinite ||
-                                        pricePerKg <= 0) {
-                                      await actions.toast(
-                                        context,
-                                        FFLocalizations.of(context).getVariableText(
-                                          enText: 'Enter a valid price per kg',
-                                          frText: 'Saisissez un prix par kg valide',
-                                        ),
-                                      );
-                                      return;
-                                    }
-                                    final duplicateBracket =
-                                        _model.selectedWeightBrackets.any(
-                                      (bracket) =>
-                                          bracket.minWeight == minWeight &&
-                                          bracket.maxWeight == maxWeight,
-                                    );
-                                    if (duplicateBracket) {
-                                      await actions.toast(
-                                        context,
-                                        FFLocalizations.of(context).getVariableText(
-                                          enText: 'This weight bracket already exists',
-                                          frText:
-                                              'Cette catégorie de poids existe déjà',
-                                        ),
-                                      );
-                                      return;
-                                    }
-
-                                    _model.addToSelectedWeightBrackets(
-                                        ProductWeightStruct(
-                                      minWeight: minWeight,
-                                      maxWeight: maxWeight,
-                                      pricePerKg: pricePerKg,
-                                    ));
-                                    safeSetState(() {});
-                                    safeSetState(() {
-                                      _model.maxTextController?.clear();
-                                      _model.priceTextController2?.clear();
-                                      _model.minTextController?.clear();
-                                    });
-                                  },
-                                  text: FFLocalizations.of(context).getText(
-                                    'fpp2fuoz' /* Add weight bracket */,
-                                  ),
-                                  options: FFButtonOptions(
-                                    width: double.infinity,
-                                    height: 40.0,
-                                    padding: EdgeInsetsDirectional.fromSTEB(
-                                        16.0, 0.0, 16.0, 0.0),
-                                    iconPadding: EdgeInsetsDirectional.fromSTEB(
-                                        0.0, 0.0, 0.0, 0.0),
-                                    color: FlutterFlowTheme.of(context)
-                                        .primarytheme,
-                                    textStyle: FlutterFlowTheme.of(context)
-                                        .titleSmall
-                                        .override(
-                                          fontFamily: 'Satoshi',
-                                          color: FlutterFlowTheme.of(context)
-                                              .alternate,
-                                          letterSpacing: 0.0,
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                    elevation: 0.0,
-                                    borderRadius: BorderRadius.circular(12.0),
-                                  ),
-                                ),
-                              ),
-                              if (_model.selectedWeightBrackets.isNotEmpty)
-                                Padding(
-                                  padding: EdgeInsetsDirectional.fromSTEB(
-                                      0.0, 10.0, 0.0, 0.0),
-                                  child: Builder(
-                                    builder: (context) {
-                                      final bracket = _model
-                                          .selectedWeightBrackets
-                                          .toList();
-
-                                      return ListView.builder(
-                                        padding: EdgeInsets.zero,
-                                        primary: false,
-                                        shrinkWrap: true,
-                                        scrollDirection: Axis.vertical,
-                                        itemCount: bracket.length,
-                                        itemBuilder: (context, bracketIndex) {
-                                          final bracketItem =
-                                              bracket[bracketIndex];
-                                          return Container(
-                                            width: double.infinity,
-                                            decoration: BoxDecoration(
-                                              color:
-                                                  FlutterFlowTheme.of(context)
-                                                      .secondaryBackground,
-                                              borderRadius:
-                                                  BorderRadius.circular(8.0),
-                                            ),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.max,
-                                              mainAxisAlignment:
-                                                  (FFMainAxisAlignment.start)
-                                                      .flutterValue,
-                                              crossAxisAlignment:
-                                                  (FFCrossAxisAlignment.center)
-                                                      .flutterValue,
-                                              textBaseline:
-                                                  TextBaseline.alphabetic,
-                                              children: [
-                                                Expanded(
+                                                  alignment:
+                                                      AlignmentDirectional(
+                                                          0.0, 0.0),
                                                   child: Padding(
                                                     padding:
-                                                        EdgeInsets.all(10.0),
-                                                    child: Column(
-                                                      mainAxisSize:
-                                                          MainAxisSize.max,
-                                                      mainAxisAlignment:
-                                                          (FFMainAxisAlignment
-                                                                  .start)
-                                                              .flutterValue,
-                                                      crossAxisAlignment:
-                                                          (FFCrossAxisAlignment
-                                                                  .start)
-                                                              .flutterValue,
-                                                      textBaseline: TextBaseline
-                                                          .alphabetic,
-                                                      children: [
-                                                        Text(
-                                                          '${formatNumber(
-                                                            bracketItem
-                                                                .minWeight,
+                                                        EdgeInsetsDirectional
+                                                            .fromSTEB(8.0, 3.0,
+                                                                8.0, 3.0),
+                                                    child: Text(
+                                                      '${formatNumber(
+                                                        _model.config
+                                                            ?.weightProductDeposit,
+                                                        formatType:
+                                                            FormatType.custom,
+                                                        format: '#.##',
+                                                        locale: '',
+                                                      )}% Deposit Rule',
+                                                      style: FlutterFlowTheme
+                                                              .of(context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
+                                                            color: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .primarytheme,
+                                                            fontSize: 11.0,
+                                                            letterSpacing: 0.0,
+                                                            fontWeight:
+                                                                FontWeight.w600,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumIsCustom,
+                                                          ),
+                                                    ),
+                                                  ),
+                                                ),
+                                              ].divide(SizedBox(width: 6.0)),
+                                            ),
+                                            Divider(
+                                              thickness: 2.0,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .boderdivder,
+                                            ),
+                                            Column(
+                                              mainAxisSize: MainAxisSize.max,
+                                              children: [
+                                                wrapWithModel(
+                                                  model: _model
+                                                      .caculationCardModel1,
+                                                  updateCallback: () =>
+                                                      safeSetState(() {}),
+                                                  child: CaculationCardWidget(
+                                                    label: FFLocalizations.of(
+                                                            context)
+                                                        .getText(
+                                                      'e0ydd297' /* Est. Weight Range: */,
+                                                    ),
+                                                    value: ((_model.minTextController.text !=
+                                                                        null &&
+                                                                    _model.minTextController.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model
+                                                                        .minTextController
+                                                                        .text)) >
+                                                                    0.0)) &&
+                                                            ((_model.maxTextController
+                                                                            .text !=
+                                                                        null &&
+                                                                    _model.maxTextController
+                                                                            .text !=
+                                                                        '') &&
+                                                                ((double.parse(_model
+                                                                        .maxTextController
+                                                                        .text)) >
+                                                                    0.0))
+                                                        ? '${formatNumber(
+                                                            double.parse(_model
+                                                                .minTextController
+                                                                .text),
                                                             formatType:
                                                                 FormatType
                                                                     .custom,
                                                             format: '#.##',
                                                             locale: '',
                                                           )} - ${formatNumber(
-                                                            bracketItem
-                                                                .maxWeight,
+                                                            double.parse(_model
+                                                                .maxTextController
+                                                                .text),
                                                             formatType:
                                                                 FormatType
                                                                     .custom,
                                                             format: '#.##',
                                                             locale: '',
-                                                          )} kg',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .bodyMedium
-                                                              .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .textprimary,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                              ),
-                                                        ),
-                                                        Text(
-                                                          'Price per kg: ${formatNumber(
-                                                            bracketItem
-                                                                .pricePerKg,
-                                                            formatType:
-                                                                FormatType
-                                                                    .custom,
-                                                            format: '#.##',
-                                                            locale: '',
-                                                          )} | Avg. weight: ${formatNumber(
-                                                            (bracketItem.minWeight +
-                                                                    bracketItem
-                                                                        .maxWeight) /
+                                                          )} kg (Avg: ${formatNumber(
+                                                            ((double.parse(_model
+                                                                        .minTextController
+                                                                        .text)) +
+                                                                    (double.parse(_model
+                                                                        .maxTextController
+                                                                        .text))) /
                                                                 2,
                                                             formatType:
                                                                 FormatType
                                                                     .custom,
                                                             format: '#.##',
                                                             locale: '',
-                                                          )} kg',
-                                                          style: FlutterFlowTheme
-                                                                  .of(context)
-                                                              .labelMedium
-                                                              .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
-                                                                color: FlutterFlowTheme.of(
-                                                                        context)
-                                                                    .textsecondary,
-                                                                letterSpacing:
-                                                                    0.0,
-                                                              ),
-                                                        ),
-                                                      ].divide(SizedBox(
-                                                          height: 4.0)),
-                                                    ),
-                                                  ),
-                                                ),
-                                                FlutterFlowIconButton(
-                                                  buttonSize: 44.0,
-                                                  icon: Icon(
-                                                    Icons.delete_outline,
+                                                          )} kg)'
+                                                        : '--',
                                                     color: FlutterFlowTheme.of(
                                                             context)
-                                                        .error,
-                                                    size: 20.0,
+                                                        .textprimary,
                                                   ),
-                                                  onPressed: () async {
-                                                    _model
-                                                        .removeFromSelectedWeightBrackets(
-                                                            bracketItem);
-                                                    safeSetState(() {});
-                                                  },
                                                 ),
-                                              ].divide(SizedBox(width: 8.0)),
+                                                wrapWithModel(
+                                                  model: _model
+                                                      .caculationCardModel2,
+                                                  updateCallback: () =>
+                                                      safeSetState(() {}),
+                                                  child: CaculationCardWidget(
+                                                    label: FFLocalizations.of(
+                                                            context)
+                                                        .getText(
+                                                      '0e6xbxpj' /* Estimated Average Price: */,
+                                                    ),
+                                                    value: ((_model
+                                                                            .minTextController
+                                                                            .text !=
+                                                                        null &&
+                                                                    _model.minTextController.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.minTextController.text)) >
+                                                                    0.0)) &&
+                                                            ((_model.maxTextController.text !=
+                                                                        null &&
+                                                                    _model.maxTextController.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.maxTextController.text)) >
+                                                                    0.0)) &&
+                                                            ((_model.priceTextController2.text !=
+                                                                        null &&
+                                                                    _model.priceTextController2.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.priceTextController2.text)) >
+                                                                    0.0))
+                                                        ? formatNumber(
+                                                            (((double.parse(_model
+                                                                            .minTextController
+                                                                            .text)) +
+                                                                        (double.parse(_model
+                                                                            .maxTextController
+                                                                            .text))) /
+                                                                    2) *
+                                                                (double.parse(_model
+                                                                    .priceTextController2
+                                                                    .text)),
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format: '#.##',
+                                                            locale: '',
+                                                          )
+                                                        : '--',
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .textprimary,
+                                                  ),
+                                                ),
+                                                wrapWithModel(
+                                                  model: _model
+                                                      .caculationCardModel3,
+                                                  updateCallback: () =>
+                                                      safeSetState(() {}),
+                                                  child: CaculationCardWidget(
+                                                    label:
+                                                        'Deposit due at checkout (${formatNumber(
+                                                      _model.config
+                                                          ?.weightProductDeposit,
+                                                      formatType:
+                                                          FormatType.custom,
+                                                      format: '#.##',
+                                                      locale: '',
+                                                    )}%):',
+                                                    value: ((_model
+                                                                            .minTextController
+                                                                            .text !=
+                                                                        null &&
+                                                                    _model.minTextController.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.minTextController.text)) >
+                                                                    0.0)) &&
+                                                            ((_model.maxTextController.text !=
+                                                                        null &&
+                                                                    _model.maxTextController.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.maxTextController.text)) >
+                                                                    0.0)) &&
+                                                            ((_model.priceTextController2.text !=
+                                                                        null &&
+                                                                    _model.priceTextController2.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.priceTextController2.text)) > 0.0))
+                                                        ? formatNumber(
+                                                            ((((double.parse(_model.minTextController.text)) +
+                                                                            (double.parse(_model
+                                                                                .maxTextController.text))) /
+                                                                        2) *
+                                                                    (double.parse(_model
+                                                                        .priceTextController2
+                                                                        .text))) *
+                                                                (_model.config!
+                                                                        .weightProductDeposit /
+                                                                    100),
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format: '#.##',
+                                                            locale: '',
+                                                          )
+                                                        : '--',
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .primary,
+                                                  ),
+                                                ),
+                                                wrapWithModel(
+                                                  model: _model
+                                                      .caculationCardModel4,
+                                                  updateCallback: () =>
+                                                      safeSetState(() {}),
+                                                  child: CaculationCardWidget(
+                                                    label:
+                                                        'Remaining balance on delivery (${formatNumber(
+                                                      100 -
+                                                          _model.config!
+                                                              .weightProductDeposit,
+                                                      formatType:
+                                                          FormatType.custom,
+                                                      format: '#.##',
+                                                      locale: '',
+                                                    )}%):',
+                                                    value: ((_model
+                                                                            .minTextController
+                                                                            .text !=
+                                                                        null &&
+                                                                    _model.minTextController.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.minTextController.text)) >
+                                                                    0.0)) &&
+                                                            ((_model.maxTextController.text !=
+                                                                        null &&
+                                                                    _model.maxTextController.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.maxTextController.text)) >
+                                                                    0.0)) &&
+                                                            ((_model.priceTextController2.text !=
+                                                                        null &&
+                                                                    _model.priceTextController2.text !=
+                                                                        '') &&
+                                                                ((double.parse(_model.priceTextController2.text)) > 0.0))
+                                                        ? formatNumber(
+                                                            ((((double.parse(_model.minTextController.text)) +
+                                                                            (double.parse(_model
+                                                                                .maxTextController.text))) /
+                                                                        2) *
+                                                                    (double.parse(_model
+                                                                        .priceTextController2
+                                                                        .text))) *
+                                                                ((100 -
+                                                                        _model
+                                                                            .config!
+                                                                            .weightProductDeposit) /
+                                                                    100),
+                                                            formatType:
+                                                                FormatType
+                                                                    .custom,
+                                                            format: '#.##',
+                                                            locale: '',
+                                                          )
+                                                        : '--',
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .textprimary,
+                                                  ),
+                                                ),
+                                              ].divide(SizedBox(height: 6.0)),
                                             ),
-                                          );
-                                        },
-                                      );
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                Padding(
+                                  padding: EdgeInsetsDirectional.fromSTEB(
+                                      0.0, 16.0, 0.0, 0.0),
+                                  child: FFButtonWidget(
+                                    onPressed: () async {
+                                      if (_model.minTextController.text == null ||
+                                          _model.minTextController.text == '') {
+                                        await actions.toast(
+                                          context,
+                                          'Enter minimum weight',
+                                          Colors.red,
+                                        );
+                                        return;
+                                      } else if (_model.maxTextController.text ==
+                                              null ||
+                                          _model.maxTextController.text == '') {
+                                        await actions.toast(
+                                          context,
+                                          'Enter maximum weight',
+                                          Colors.red,
+                                        );
+                                        return;
+                                      } else if (_model.priceTextController2.text ==
+                                              null ||
+                                          _model.priceTextController2.text ==
+                                              '') {
+                                        await actions.toast(
+                                          context,
+                                          'Enter price per kg',
+                                          Colors.red,
+                                        );
+                                        return;
+                                      } else if ((_model.selectedWeightBrackets
+                                              .isNotEmpty) &&
+                                          (_model.selectedWeightBrackets
+                                              .where((e) =>
+                                                  (_model.minTextController.text ==
+                                                      e.minWeight.toString()) &&
+                                                  (_model.maxTextController.text ==
+                                                      e.maxWeight.toString()))
+                                              .toList()
+                                              .isNotEmpty)) {
+                                        await actions.toast(
+                                          context,
+                                          'This weight bracket already exists',
+                                          Colors.red,
+                                        );
+                                        return;
+                                      } else if ((double.parse(_model.priceTextController2.text)) <=
+                                          0.0) {
+                                        await actions.toast(
+                                          context,
+                                          'Enter a valid price per kg',
+                                          Colors.red,
+                                        );
+                                        return;
+                                      } else if ((double.parse(
+                                              _model.maxTextController.text)) <=
+                                          (double.parse(_model.minTextController.text))) {
+                                        await actions.toast(
+                                          context,
+                                          'Max weight must be greater than Min weight',
+                                          Colors.red,
+                                        );
+                                        return;
+                                      }
+
+                                      _model.addToSelectedWeightBrackets(
+                                          ProductWeightStruct(
+                                        minWeight: double.tryParse(
+                                            _model.minTextController.text),
+                                        maxWeight: double.tryParse(
+                                            _model.maxTextController.text),
+                                        pricePerKg: double.tryParse(
+                                            _model.priceTextController2.text),
+                                      ));
+                                      safeSetState(() {});
+                                      safeSetState(() {
+                                        _model.maxTextController?.clear();
+                                        _model.priceTextController2?.clear();
+                                        _model.minTextController?.clear();
+                                      });
                                     },
+                                    text: FFLocalizations.of(context).getText(
+                                      'fpp2fuoz' /* Add weight bracket */,
+                                    ),
+                                    options: FFButtonOptions(
+                                      width: double.infinity,
+                                      height: 40.0,
+                                      padding: EdgeInsetsDirectional.fromSTEB(
+                                          16.0, 0.0, 16.0, 0.0),
+                                      iconPadding:
+                                          EdgeInsetsDirectional.fromSTEB(
+                                              0.0, 0.0, 0.0, 0.0),
+                                      color: FlutterFlowTheme.of(context)
+                                          .primarytheme,
+                                      textStyle: FlutterFlowTheme.of(context)
+                                          .titleSmall
+                                          .override(
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmallFamily,
+                                            color: FlutterFlowTheme.of(context)
+                                                .alternate,
+                                            letterSpacing: 0.0,
+                                            fontWeight: FontWeight.bold,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .titleSmallIsCustom,
+                                          ),
+                                      elevation: 0.0,
+                                      borderRadius: BorderRadius.circular(12.0),
+                                    ),
                                   ),
                                 ),
-                            ],
-                          ),
+                                if (_model.selectedWeightBrackets.isNotEmpty)
+                                  Padding(
+                                    padding: EdgeInsetsDirectional.fromSTEB(
+                                        0.0, 10.0, 0.0, 0.0),
+                                    child: Builder(
+                                      builder: (context) {
+                                        final bracket = _model
+                                            .selectedWeightBrackets
+                                            .toList();
+
+                                        return ListView.builder(
+                                          padding: EdgeInsets.zero,
+                                          primary: false,
+                                          shrinkWrap: true,
+                                          scrollDirection: Axis.vertical,
+                                          itemCount: bracket.length,
+                                          itemBuilder: (context, bracketIndex) {
+                                            final bracketItem =
+                                                bracket[bracketIndex];
+                                            return Container(
+                                              width: double.infinity,
+                                              decoration: BoxDecoration(
+                                                color:
+                                                    FlutterFlowTheme.of(context)
+                                                        .secondaryBackground,
+                                                borderRadius:
+                                                    BorderRadius.circular(8.0),
+                                              ),
+                                              child: Row(
+                                                mainAxisSize: MainAxisSize.max,
+                                                mainAxisAlignment:
+                                                    (FFMainAxisAlignment.start)
+                                                        .flutterValue,
+                                                crossAxisAlignment:
+                                                    (FFCrossAxisAlignment
+                                                            .center)
+                                                        .flutterValue,
+                                                textBaseline:
+                                                    TextBaseline.alphabetic,
+                                                children: [
+                                                  Expanded(
+                                                    child: Padding(
+                                                      padding:
+                                                          EdgeInsets.all(10.0),
+                                                      child: Column(
+                                                        mainAxisSize:
+                                                            MainAxisSize.max,
+                                                        mainAxisAlignment:
+                                                            (FFMainAxisAlignment
+                                                                    .start)
+                                                                .flutterValue,
+                                                        crossAxisAlignment:
+                                                            (FFCrossAxisAlignment
+                                                                    .start)
+                                                                .flutterValue,
+                                                        textBaseline:
+                                                            TextBaseline
+                                                                .alphabetic,
+                                                        children: [
+                                                          Text(
+                                                            '${formatNumber(
+                                                              bracketItem
+                                                                  .minWeight,
+                                                              formatType:
+                                                                  FormatType
+                                                                      .custom,
+                                                              format: '#.##',
+                                                              locale: '',
+                                                            )} - ${formatNumber(
+                                                              bracketItem
+                                                                  .maxWeight,
+                                                              formatType:
+                                                                  FormatType
+                                                                      .custom,
+                                                              format: '#.##',
+                                                              locale: '',
+                                                            )} kg',
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMedium
+                                                                .override(
+                                                                  fontFamily: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMediumFamily,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .textprimary,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w600,
+                                                                  useGoogleFonts:
+                                                                      !FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMediumIsCustom,
+                                                                ),
+                                                          ),
+                                                          Text(
+                                                            'Price per kg: ${formatNumber(
+                                                              bracketItem
+                                                                  .pricePerKg,
+                                                              formatType:
+                                                                  FormatType
+                                                                      .custom,
+                                                              format: '#.##',
+                                                              locale: '',
+                                                            )} | Avg. weight: ${formatNumber(
+                                                              (bracketItem.minWeight +
+                                                                      bracketItem
+                                                                          .maxWeight) /
+                                                                  2,
+                                                              formatType:
+                                                                  FormatType
+                                                                      .custom,
+                                                              format: '#.##',
+                                                              locale: '',
+                                                            )} kg',
+                                                            style: FlutterFlowTheme
+                                                                    .of(context)
+                                                                .labelMedium
+                                                                .override(
+                                                                  fontFamily: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .labelMediumFamily,
+                                                                  color: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .textsecondary,
+                                                                  letterSpacing:
+                                                                      0.0,
+                                                                  useGoogleFonts:
+                                                                      !FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .labelMediumIsCustom,
+                                                                ),
+                                                          ),
+                                                        ].divide(SizedBox(
+                                                            height: 4.0)),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  FlutterFlowIconButton(
+                                                    buttonSize: 44.0,
+                                                    icon: Icon(
+                                                      Icons.delete_outline,
+                                                      color:
+                                                          FlutterFlowTheme.of(
+                                                                  context)
+                                                              .orange,
+                                                      size: 20.0,
+                                                    ),
+                                                    onPressed: () async {
+                                                      _model
+                                                          .removeFromSelectedWeightBrackets(
+                                                              bracketItem);
+                                                      safeSetState(() {});
+                                                    },
+                                                  ),
+                                                ].divide(SizedBox(width: 8.0)),
+                                              ),
+                                            );
+                                          },
+                                        );
+                                      },
+                                    ),
+                                  ),
+                              ],
+                            ),
                         ],
                       ),
                       Padding(
@@ -2026,10 +2322,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
@@ -2054,8 +2354,12 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                               textStyle: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
-                                    fontFamily: 'Satoshi',
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
                                     letterSpacing: 0.0,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
                                   ),
                               hintText: FFLocalizations.of(context).getText(
                                 'wtgf78y1' /* storage Type */,
@@ -2099,10 +2403,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
@@ -2171,13 +2479,21 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                                 padding: EdgeInsets.all(10.0),
                                                 child: Text(
                                                   prodcutsessonItem,
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        letterSpacing: 0.0,
-                                                      ),
+                                                  style:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
+                                                            letterSpacing: 0.0,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumIsCustom,
+                                                          ),
                                                 ),
                                               ),
                                             ),
@@ -2213,15 +2529,19 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                               alignment: AlignmentDirectional(-1.0, -1.0),
                               child: Text(
                                 FFLocalizations.of(context).getText(
-                                  'ldl4rn87' /* Production Method */,
+                                  'ldl4rn87' /* Product characteristics */,
                                 ),
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
@@ -2298,8 +2618,15 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily: 'Satoshi',
+                                                          fontFamily:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMediumFamily,
                                                           letterSpacing: 0.0,
+                                                          useGoogleFonts:
+                                                              !FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMediumIsCustom,
                                                         ),
                                                   ),
                                                 ),
@@ -2312,8 +2639,13 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                   custom_widgets.LocalizedMultiSelectWidget(
                                     width: double.infinity,
                                     height: 70.0,
-                                    options: functions.productbadges(
-                                        _model.prodcutCategoryDropDownValue!),
+                                    options: functions.productbadges(_model
+                                                    .prodcutCategoryDropDownValue !=
+                                                null &&
+                                            _model.prodcutCategoryDropDownValue !=
+                                                ''
+                                        ? _model.prodcutCategoryDropDownValue!
+                                        : ''),
                                     selectedOptions: _model.selectedbedge,
                                     onChanged: (value) async {
                                       _model.selectedbedge =
@@ -2342,10 +2674,14 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       letterSpacing: 0.0,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                             ),
@@ -2437,6 +2773,8 @@ class _AddProductWidgetState extends State<AddProductWidget> {
                                             MainAxisAlignment.center,
                                         children: [
                                           if (_model.uploadedFileUrl_uploadDataHarvest ==
+                                                  null ||
+                                              _model.uploadedFileUrl_uploadDataHarvest ==
                                                   '')
                                             Align(
                                               alignment: AlignmentDirectional(
@@ -2465,17 +2803,26 @@ JPG, PNG (max ... */
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily: 'Satoshi',
+                                                          fontFamily:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMediumFamily,
                                                           color: FlutterFlowTheme
                                                                   .of(context)
                                                               .textsecondary,
                                                           letterSpacing: 0.0,
+                                                          useGoogleFonts:
+                                                              !FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMediumIsCustom,
                                                         ),
                                                   ),
                                                 ],
                                               ),
                                             ),
                                           if (_model.uploadedFileUrl_uploadDataHarvest !=
+                                                  null &&
+                                              _model.uploadedFileUrl_uploadDataHarvest !=
                                                   '')
                                             Stack(
                                               alignment: AlignmentDirectional(
@@ -2499,7 +2846,7 @@ JPG, PNG (max ... */
                                                   fillColor:
                                                       FlutterFlowTheme.of(
                                                               context)
-                                                          .tometoRed,
+                                                          .orange,
                                                   icon: Icon(
                                                     Icons.close,
                                                     color: FlutterFlowTheme.of(
@@ -2534,12 +2881,14 @@ JPG, PNG (max ... */
                                     ),
                                   );
                                 } else {
-                                  return Container(
-                                    width: 40.0,
-                                    height: 40.0,
-                                    child: custom_widgets.CircleProgessCustom(
-                                      width: 40.0,
+                                  return wrapWithModel(
+                                    model: _model.dataLoadModel,
+                                    updateCallback: () => safeSetState(() {}),
+                                    child: DataLoadWidget(
                                       height: 40.0,
+                                      width: 40.0,
+                                      cmncolor: FlutterFlowTheme.of(context)
+                                          .boderdivder,
                                     ),
                                   );
                                 }
@@ -2573,11 +2922,15 @@ JPG, PNG (max ... */
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .titleSmallFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.bold,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .titleSmallIsCustom,
                                       ),
                                   elevation: 0.0,
                                   borderRadius: BorderRadius.circular(12.0),
@@ -2590,20 +2943,6 @@ JPG, PNG (max ... */
                                   if (_model.formKey.currentState == null ||
                                       !_model.formKey.currentState!
                                           .validate()) {
-                                    return;
-                                  }
-                                  // P3-01: a variable-weight product without a bracket
-                                  // cannot be priced at checkout (the backend rejects it).
-                                  if (_model.switchListTileValue == true &&
-                                      _model.selectedWeightBrackets.isEmpty) {
-                                    await actions.toast(
-                                      context,
-                                      FFLocalizations.of(context).getVariableText(
-                                        enText: 'Add at least one weight bracket',
-                                        frText:
-                                            'Ajoutez au moins une catégorie de poids',
-                                      ),
-                                    );
                                     return;
                                   }
                                   if (_model.prodcutCategoryDropDownValue ==
@@ -2648,18 +2987,20 @@ JPG, PNG (max ... */
                                       isSuspend: false,
                                       isVariableWeight:
                                           _model.switchListTileValue,
+                                      isDeleted: false,
+                                      categoryId:
+                                          _model.prodcutCategoryDropDownValue,
                                     ),
                                     ...mapToFirestore(
                                       {
-                                        'sesson': _model
-                                                .selectedsesson.isNotEmpty
-                                            ? _model.selectedsesson
-                                            : (['Monsoon', 'Winter', 'Summer']),
+                                        'sesson':
+                                            _model.selectedsesson.isNotEmpty
+                                                ? _model.selectedsesson
+                                                : (<String>[]),
                                         'badges':
                                             _model.selectedbedge.isNotEmpty
                                                 ? _model.selectedbedge
-                                                : functions
-                                                    .productbadges('product'),
+                                                : (<String>[]),
                                         'product_weight':
                                             getProductWeightListFirestoreData(
                                           _model.selectedWeightBrackets,
@@ -2667,6 +3008,21 @@ JPG, PNG (max ... */
                                       },
                                     ),
                                   });
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text(
+                                        'Product submitted for review',
+                                        style: TextStyle(
+                                          color: FlutterFlowTheme.of(context)
+                                              .alternate,
+                                        ),
+                                      ),
+                                      duration: Duration(milliseconds: 4000),
+                                      backgroundColor:
+                                          FlutterFlowTheme.of(context)
+                                              .primarytheme,
+                                    ),
+                                  );
                                   safeSetState(() {
                                     _model.textController1?.clear();
                                     _model.textController2?.clear();
@@ -2706,11 +3062,15 @@ JPG, PNG (max ... */
                                   textStyle: FlutterFlowTheme.of(context)
                                       .titleSmall
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .titleSmallFamily,
                                         color: FlutterFlowTheme.of(context)
                                             .alternate,
                                         letterSpacing: 0.0,
                                         fontWeight: FontWeight.bold,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .titleSmallIsCustom,
                                       ),
                                   elevation: 0.0,
                                   borderRadius: BorderRadius.circular(12.0),

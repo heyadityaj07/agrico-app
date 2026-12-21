@@ -2,9 +2,13 @@ import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'add_weight_order_model.dart';
 export 'add_weight_order_model.dart';
 
@@ -81,8 +85,11 @@ class _AddWeightOrderWidgetState extends State<AddWeightOrderWidget> {
                         'lasqzwp3' /* Product weight */,
                       ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Satoshi',
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
                             letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
                           ),
                     ),
                     InkWell(
@@ -115,16 +122,22 @@ class _AddWeightOrderWidgetState extends State<AddWeightOrderWidget> {
                         isDense: true,
                         labelStyle:
                             FlutterFlowTheme.of(context).labelMedium.override(
-                                  fontFamily: 'Satoshi',
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .labelMediumFamily,
                                   letterSpacing: 0.0,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .labelMediumIsCustom,
                                 ),
                         hintText: FFLocalizations.of(context).getText(
                           '38vhln6u' /* Enter Product Weight */,
                         ),
                         hintStyle:
                             FlutterFlowTheme.of(context).labelMedium.override(
-                                  fontFamily: 'Satoshi',
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .labelMediumFamily,
                                   letterSpacing: 0.0,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .labelMediumIsCustom,
                                 ),
                         enabledBorder: OutlineInputBorder(
                           borderSide: BorderSide(
@@ -159,8 +172,11 @@ class _AddWeightOrderWidgetState extends State<AddWeightOrderWidget> {
                             FlutterFlowTheme.of(context).secondaryBackground,
                       ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Satoshi',
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
                             letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
                           ),
                       maxLines: null,
                       keyboardType: (FFKeyboardType.decimal).flutterValue,
@@ -179,9 +195,12 @@ class _AddWeightOrderWidgetState extends State<AddWeightOrderWidget> {
                         'Le client recevra une demande de paiement après la confirmation du poids de tous les produits vendus au poids.',
                   ),
                   style: FlutterFlowTheme.of(context).bodySmall.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).bodySmallFamily,
                         color: FlutterFlowTheme.of(context).secondaryText,
                         letterSpacing: 0.0,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).bodySmallIsCustom,
                       ),
                 ),
                 Align(
@@ -197,8 +216,8 @@ class _AddWeightOrderWidgetState extends State<AddWeightOrderWidget> {
                         }
                         if (functions.isWeightOutsideRange(
                             _model.actualWeightInputTextController.text,
-                            widget.minWeight!,
-                            widget.maxWeight!)) {
+                            widget!.minWeight!,
+                            widget!.maxWeight!)) {
                           var confirmDialogResponse = await showDialog<bool>(
                                 context: context,
                                 builder: (alertDialogContext) {
@@ -212,9 +231,9 @@ class _AddWeightOrderWidgetState extends State<AddWeightOrderWidget> {
                                     content: Text(FFLocalizations.of(context)
                                         .getVariableText(
                                       enText:
-                                          'The entered weight is below the minimum or above the maximum for the selected product bracket. The weight will be billed at the actual weight. If the weight is unusually high, we recommend using Chat with Customer to communicate the revised quantity and price. Are you sure you want to send this weight request to the customer?',
+                                          'The entered weight is below the minimum or above the maximum for the selected product bracket. Are you sure you want to send this weight request to the customer?',
                                       frText:
-                                          'Le poids saisi est inférieur au minimum ou supérieur au maximum de la plage sélectionnée pour ce produit. Ce poids sera facturé au poids réel. Si le poids est exceptionnellement élevé, nous vous recommandons d’utiliser le chat avec le client pour communiquer la quantité et le prix révisés. Voulez-vous vraiment envoyer cette demande de poids au client ?',
+                                          'Le poids saisi est inférieur au minimum ou supérieur au maximum de la plage sélectionnée pour ce produit. Voulez-vous vraiment envoyer cette demande de poids au client ?',
                                     )),
                                     actions: [
                                       TextButton(
@@ -241,29 +260,24 @@ class _AddWeightOrderWidgetState extends State<AddWeightOrderWidget> {
                               ) ??
                               false;
                           if (confirmDialogResponse) {
-                            final saved =
-                                await actions.updateOrderActualWeight(
+                            await actions.updateOrderActualWeight(
                               context,
-                              widget.orderRef!.path,
-                              widget.productRef!.path,
+                              widget!.orderRef!.path,
+                              widget!.productRef!.path,
                               _model.actualWeightInputTextController.text,
-                              itemIndex: widget.itemIndex,
+                              widget!.itemIndex!,
                             );
-                            if (saved) {
-                              Navigator.pop(context);
-                            }
-                          }
-                        } else {
-                          final saved = await actions.updateOrderActualWeight(
-                            context,
-                            widget.orderRef!.path,
-                            widget.productRef!.path,
-                            _model.actualWeightInputTextController.text,
-                            itemIndex: widget.itemIndex,
-                          );
-                          if (saved) {
                             Navigator.pop(context);
                           }
+                        } else {
+                          await actions.updateOrderActualWeight(
+                            context,
+                            widget!.orderRef!.path,
+                            widget!.productRef!.path,
+                            _model.actualWeightInputTextController.text,
+                            widget!.itemIndex!,
+                          );
+                          Navigator.pop(context);
                         }
                       },
                       text: FFLocalizations.of(context).getText(
@@ -276,13 +290,17 @@ class _AddWeightOrderWidgetState extends State<AddWeightOrderWidget> {
                         iconPadding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                         color: FlutterFlowTheme.of(context).primarytheme,
-                        textStyle:
-                            FlutterFlowTheme.of(context).titleSmall.override(
-                                  fontFamily: 'Satoshi',
-                                  color: FlutterFlowTheme.of(context).alternate,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                        textStyle: FlutterFlowTheme.of(context)
+                            .titleSmall
+                            .override(
+                              fontFamily:
+                                  FlutterFlowTheme.of(context).titleSmallFamily,
+                              color: FlutterFlowTheme.of(context).alternate,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.bold,
+                              useGoogleFonts: !FlutterFlowTheme.of(context)
+                                  .titleSmallIsCustom,
+                            ),
                         elevation: 0.0,
                         borderRadius: BorderRadius.circular(8.0),
                       ),

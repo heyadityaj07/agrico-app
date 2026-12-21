@@ -4,20 +4,18 @@ import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom actions
+import '/custom_code/actions/index.dart'; // Imports other custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
 
+import 'index.dart'; // Imports other custom actions
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:http/http.dart' as http;
-
-import '/backend/currency/currency_utils.dart';
 
 // Verified against the tracked Firebase configuration (`agricoo-b9c46`) and
 // the existing payment action convention. Cloud Functions use the default
@@ -123,10 +121,13 @@ Future<void> _showPaymentRequestSuccess(
   final languageCode = FFLocalizations.of(context).languageCode;
   final isFrench = languageCode == 'fr';
 
+  final successColor = FlutterFlowTheme.of(context).primarytheme;
+
   if (decodedBody is! Map) {
     await toast(
       context,
       isFrench ? 'Demande de paiement envoyée.' : 'Payment request sent.',
+      successColor,
     );
     return;
   }
@@ -135,6 +136,7 @@ Future<void> _showPaymentRequestSuccess(
     await toast(
       context,
       isFrench ? 'Le solde est déjà payé.' : 'Balance already paid.',
+      successColor,
     );
     return;
   }
@@ -145,6 +147,7 @@ Future<void> _showPaymentRequestSuccess(
       isFrench
           ? 'La demande de paiement a déjà été envoyée.'
           : 'Payment request already sent.',
+      successColor,
     );
     return;
   }
@@ -152,12 +155,12 @@ Future<void> _showPaymentRequestSuccess(
   final outcome = decodedBody['settlement_outcome']?.toString();
   final balanceAmount = _asDouble(decodedBody['final_balance_amount']);
   final refundDueAmount = _asDouble(decodedBody['refund_due_amount']);
-  final formattedBalance = balanceAmount == null
-      ? null
-      : formatLanguageCurrency(balanceAmount, languageCode);
-  final formattedRefund = refundDueAmount == null
-      ? null
-      : formatLanguageCurrency(refundDueAmount, languageCode);
+  final paymentCurrency =
+      FFLocalizations.of(context).languageCode == 'fr' ? '€' : '\$';
+  final formattedBalance =
+      balanceAmount == null ? null : '$paymentCurrency$balanceAmount';
+  final formattedRefund =
+      refundDueAmount == null ? null : '$paymentCurrency$refundDueAmount';
 
   if (outcome == 'underpaid') {
     await toast(
@@ -169,6 +172,7 @@ Future<void> _showPaymentRequestSuccess(
           : (isFrench
               ? 'Demande de paiement du solde envoyée. $formattedBalance à régler.'
               : 'Outstanding balance payment request sent. $formattedBalance due.'),
+      successColor,
     );
     return;
   }
@@ -183,6 +187,7 @@ Future<void> _showPaymentRequestSuccess(
           : (isFrench
               ? 'Remboursement dû : $formattedRefund. Aucun paiement supplémentaire n’est requis.'
               : 'Refund due: $formattedRefund. No additional payment is required.'),
+      successColor,
     );
     return;
   }
@@ -193,6 +198,7 @@ Future<void> _showPaymentRequestSuccess(
       isFrench
           ? 'Aucun paiement supplémentaire n’est requis.'
           : 'No additional payment required.',
+      successColor,
     );
     return;
   }
@@ -200,6 +206,7 @@ Future<void> _showPaymentRequestSuccess(
   await toast(
     context,
     isFrench ? 'Demande de paiement envoyée.' : 'Payment request sent.',
+    successColor,
   );
 }
 
@@ -274,5 +281,5 @@ Future<void> _showPaymentRequestError(
               : 'The payment request could not be sent. Please retry.');
   }
 
-  await toast(context, message);
+  await toast(context, message, Colors.red);
 }

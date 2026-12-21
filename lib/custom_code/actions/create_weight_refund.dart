@@ -4,11 +4,13 @@ import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom actions
+import '/custom_code/actions/index.dart'; // Imports other custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+import 'index.dart'; // Imports other custom actions
 
 import 'dart:async';
 import 'dart:convert';
@@ -134,21 +136,25 @@ Future<void> _showRefundMessage(
 }) async {
   final isFrench = FFLocalizations.of(context).languageCode == 'fr';
   String message;
+  Color? toastColor;
   switch (outcome) {
     case 'requested':
       message = isFrench
           ? 'Le remboursement a été lancé et sera traité sur le moyen de paiement d’origine.'
           : 'The refund was submitted and will be returned to the original payment method.';
+      toastColor = FlutterFlowTheme.of(context).primarytheme;
       break;
     case 'alreadyRefunded':
       message = isFrench
           ? 'Cette commande a déjà été remboursée.'
           : 'This order has already been refunded.';
+      toastColor = FlutterFlowTheme.of(context).primarytheme;
       break;
     case 'processing':
       message = isFrench
           ? 'Un remboursement est déjà en cours. Aucun second remboursement ne sera créé.'
           : 'A refund is already in progress. No second refund will be created.';
+      toastColor = FlutterFlowTheme.of(context).primarytheme;
       break;
     case 'failed':
       final fallback = serverError?.trim() ?? '';
@@ -169,16 +175,5 @@ Future<void> _showRefundMessage(
           : 'The refund outcome could not be confirmed. Reopen the order to verify its status before trying again.';
   }
 
-  ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(
-        message,
-        style: TextStyle(
-          color: FlutterFlowTheme.of(context).primaryText,
-        ),
-      ),
-      duration: const Duration(milliseconds: 4000),
-      backgroundColor: FlutterFlowTheme.of(context).secondary,
-    ),
-  );
+  await toast(context, message, toastColor);
 }

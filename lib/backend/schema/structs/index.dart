@@ -1,6 +1,7 @@
 export '/backend/schema/util/schema_util.dart';
 
 export 'farm_availability_struct.dart';
+export 'reference_item_struct_struct.dart';
 export 'cart_total_struct.dart';
 export 'delivery_adress_struct.dart';
 export 'farm_delivery_areas_struct.dart';

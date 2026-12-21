@@ -1,10 +1,17 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 import '/components/data_load_widget.dart';
 import '/components/delete_review_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'review_model.dart';
 export 'review_model.dart';
 
@@ -45,7 +52,7 @@ class _ReviewWidgetState extends State<ReviewWidget> {
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<OrderRecord>(
-      stream: OrderRecord.getDocument(widget.orderRef!),
+      stream: OrderRecord.getDocument(widget!.orderRef!),
       builder: (context, snapshot) {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
@@ -102,12 +109,17 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           fontSize: 14.0,
                                           letterSpacing: 0.0,
                                           fontWeight: FontWeight.normal,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                     overflow: TextOverflow.ellipsis,
                                   ),
@@ -144,7 +156,8 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                             style: FlutterFlowTheme.of(context)
                                 .bodyMedium
                                 .override(
-                                  fontFamily: 'Satoshi',
+                                  fontFamily: FlutterFlowTheme.of(context)
+                                      .bodyMediumFamily,
                                   color: () {
                                     if (containerOrderRecord
                                             .review.reviewStatus ==
@@ -161,6 +174,8 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                                     }
                                   }(),
                                   letterSpacing: 0.0,
+                                  useGoogleFonts: !FlutterFlowTheme.of(context)
+                                      .bodyMediumIsCustom,
                                 ),
                           ),
                         ),
@@ -197,18 +212,12 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                                       builder: (context, snapshot) {
                                         // Customize what your widget looks like when it's loading.
                                         if (!snapshot.hasData) {
-                                          return Center(
-                                            child: SizedBox(
-                                              width: 40.0,
-                                              height: 40.0,
-                                              child: CircularProgressIndicator(
-                                                valueColor:
-                                                    AlwaysStoppedAnimation<
-                                                        Color>(
-                                                  Colors.transparent,
-                                                ),
-                                              ),
-                                            ),
+                                          return DataLoadWidget(
+                                            height: 24.0,
+                                            width: 180.0,
+                                            cmncolor:
+                                                FlutterFlowTheme.of(context)
+                                                    .card,
                                           );
                                         }
 
@@ -222,13 +231,20 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
-                                                  fontFamily: 'Satoshi',
+                                                  fontFamily:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumFamily,
                                                   color: FlutterFlowTheme.of(
                                                           context)
                                                       .textprimary,
                                                   fontSize: 16.0,
                                                   letterSpacing: 0.0,
                                                   fontWeight: FontWeight.normal,
+                                                  useGoogleFonts:
+                                                      !FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumIsCustom,
                                                 ),
                                           ),
                                         );
@@ -244,17 +260,10 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                               builder: (context, snapshot) {
                                 // Customize what your widget looks like when it's loading.
                                 if (!snapshot.hasData) {
-                                  return Center(
-                                    child: SizedBox(
-                                      width: 40.0,
-                                      height: 40.0,
-                                      child: CircularProgressIndicator(
-                                        valueColor:
-                                            AlwaysStoppedAnimation<Color>(
-                                          Colors.transparent,
-                                        ),
-                                      ),
-                                    ),
+                                  return DataLoadWidget(
+                                    height: 24.0,
+                                    width: 140.0,
+                                    cmncolor: FlutterFlowTheme.of(context).card,
                                   );
                                 }
 
@@ -267,10 +276,15 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textsecondary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 );
@@ -297,15 +311,19 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                     ),
                   ],
                 ),
-                if (containerOrderRecord.review.comment != '')
+                if (containerOrderRecord.review.comment != null &&
+                    containerOrderRecord.review.comment != '')
                   Text(
                     containerOrderRecord.review.comment,
                     style: FlutterFlowTheme.of(context).bodyMedium.override(
-                          fontFamily: 'Satoshi',
+                          fontFamily:
+                              FlutterFlowTheme.of(context).bodyMediumFamily,
                           color: FlutterFlowTheme.of(context).textprimary,
                           fontSize: 14.0,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.w500,
+                          useGoogleFonts:
+                              !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                         ),
                   ),
                 StreamBuilder<FarmsRecord>(
@@ -359,10 +377,13 @@ class _ReviewWidgetState extends State<ReviewWidget> {
                           locale: FFLocalizations.of(context).languageCode,
                         ),
                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                              fontFamily: 'Satoshi',
+                              fontFamily:
+                                  FlutterFlowTheme.of(context).bodyMediumFamily,
                               color: FlutterFlowTheme.of(context).textsecondary,
                               fontSize: 14.0,
                               letterSpacing: 0.0,
+                              useGoogleFonts: !FlutterFlowTheme.of(context)
+                                  .bodyMediumIsCustom,
                             ),
                       ),
                       Builder(

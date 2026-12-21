@@ -1,17 +1,19 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/backend/currency/currency_utils.dart';
 import '/components/data_load_widget.dart';
 import '/components/producer_navbar_widget.dart';
 import '/components/suspend_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:percent_indicator/percent_indicator.dart';
+import 'package:provider/provider.dart';
 import 'insights_model.dart';
 export 'insights_model.dart';
 
@@ -108,11 +110,14 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                   'fvp7gflh' /* Insights */,
                 ),
                 style: FlutterFlowTheme.of(context).headlineMedium.override(
-                      fontFamily: 'Satoshi',
+                      fontFamily:
+                          FlutterFlowTheme.of(context).headlineMediumFamily,
                       color: FlutterFlowTheme.of(context).textprimary,
                       fontSize: 16.0,
                       letterSpacing: 0.0,
                       fontWeight: FontWeight.w500,
+                      useGoogleFonts:
+                          !FlutterFlowTheme.of(context).headlineMediumIsCustom,
                     ),
               ),
             ),
@@ -138,15 +143,13 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                   builder: (context, snapshot) {
                     // Customize what your widget looks like when it's loading.
                     if (!snapshot.hasData) {
-                      return Center(
-                        child: SizedBox(
-                          width: 50.0,
-                          height: 50.0,
-                          child: CircularProgressIndicator(
-                            valueColor: AlwaysStoppedAnimation<Color>(
-                              FlutterFlowTheme.of(context).primarytheme,
-                            ),
-                          ),
+                      return Padding(
+                        padding: EdgeInsets.all(16.0),
+                        child: DataLoadWidget(
+                          height: 100.0,
+                          width: MediaQuery.sizeOf(context).width,
+                          cmncolor: FlutterFlowTheme.of(context).boderdivder,
+                          length: 5,
                         ),
                       );
                     }
@@ -159,18 +162,28 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                       children: [
                         StreamBuilder<List<OrderRecord>>(
                           stream: queryOrderRecord(
-                            queryBuilder: (orderRecord) => orderRecord.where(
-                              'farm_ref',
-                              isEqualTo: stackFarmsRecord?.reference,
-                            ),
+                            queryBuilder: (orderRecord) => orderRecord
+                                .where(
+                                  'farm_ref',
+                                  isEqualTo: stackFarmsRecord?.reference,
+                                )
+                                .where(
+                                  'producer_visible',
+                                  isEqualTo: true,
+                                ),
                           ),
                           builder: (context, snapshot) {
                             // Customize what your widget looks like when it's loading.
                             if (!snapshot.hasData) {
-                              return DataLoadWidget(
-                                height: MediaQuery.sizeOf(context).height,
-                                width: MediaQuery.sizeOf(context).width,
-                                cmncolor: FlutterFlowTheme.of(context).card,
+                              return Padding(
+                                padding: EdgeInsetsDirectional.fromSTEB(
+                                    16.0, 0.0, 16.0, 0.0),
+                                child: DataLoadWidget(
+                                  height: 200.0,
+                                  width: MediaQuery.sizeOf(context).width,
+                                  cmncolor: FlutterFlowTheme.of(context).card,
+                                  length: 6,
+                                ),
                               );
                             }
                             List<OrderRecord> containerOrderRecordList =
@@ -205,17 +218,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                           height: 156.0,
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
+                                                            color: Color(
+                                                                0xFFFFFCF6),
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        12.0),
+                                                                        16.0),
                                                             border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .boderdivder,
+                                                              color: Color(
+                                                                  0xFFE5DFD0),
+                                                              width: 1.0,
                                                             ),
                                                           ),
                                                           child: Column(
@@ -246,16 +258,59 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                           MainAxisAlignment
                                                                               .spaceBetween,
                                                                       children: [
-                                                                        Text(
-                                            formatLanguageCurrency(functions.totalRevnue(containerOrderRecordList.where((e) => e.orderStatus != 'Rejected').map((e) => e.totalAmmount).toList()), FFLocalizations.of(context).languageCode),
-                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                              fontFamily: 'Satoshi',
-                                              color: FlutterFlowTheme.of(context).primaryText,
-                                              fontSize: 24.0,
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
+                                                                        Row(
+                                                                          mainAxisSize:
+                                                                              MainAxisSize.max,
+                                                                          children: [
+                                                                            if (FFLocalizations.of(context).languageCode !=
+                                                                                'fr')
+                                                                              Text(
+                                                                                FFLocalizations.of(context).getText(
+                                                                                  'kyma505l' /* $ */,
+                                                                                ),
+                                                                                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                      color: FlutterFlowTheme.of(context).primarytheme,
+                                                                                      fontSize: 24.0,
+                                                                                      letterSpacing: 0.0,
+                                                                                      fontWeight: FontWeight.bold,
+                                                                                      useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                                                                                    ),
+                                                                              ),
+                                                                            Text(
+                                                                              valueOrDefault<String>(
+                                                                                valueOrDefault<double>(
+                                                                                  functions.totalRevnue(containerOrderRecordList.where((e) => e.orderStatus != 'Rejected').toList().map((e) => e.totalAmmount).toList()),
+                                                                                  0.0,
+                                                                                ).toStringAsFixed(2),
+                                                                                '0',
+                                                                              ),
+                                                                              style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                    fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                    color: FlutterFlowTheme.of(context).primarytheme,
+                                                                                    fontSize: 24.0,
+                                                                                    letterSpacing: 0.0,
+                                                                                    fontWeight: FontWeight.bold,
+                                                                                    useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                                                                                  ),
+                                                                            ),
+                                                                            if (FFLocalizations.of(context).languageCode !=
+                                                                                'en')
+                                                                              Text(
+                                                                                FFLocalizations.of(context).getText(
+                                                                                  '84m0jt8i' /* € */,
+                                                                                ),
+                                                                                style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                      color: FlutterFlowTheme.of(context).primarytheme,
+                                                                                      fontSize: 24.0,
+                                                                                      letterSpacing: 0.0,
+                                                                                      fontWeight: FontWeight.bold,
+                                                                                      useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                                                                                    ),
+                                                                              ),
+                                                                          ],
+                                                                        ),
                                                                       ],
                                                                     ),
                                                                   ),
@@ -280,36 +335,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                         style: FlutterFlowTheme.of(context)
                                                                             .bodyMedium
                                                                             .override(
-                                                                              fontFamily: 'Satoshi',
+                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                               color: FlutterFlowTheme.of(context).textsecondary,
                                                                               letterSpacing: 0.0,
                                                                               fontWeight: FontWeight.w500,
+                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                             ),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 ],
-                                                              ),
-                                                              ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .only(
-                                                                  bottomLeft: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                ),
-                                                                child:
-                                                                    Image.asset(
-                                                                  'assets/images/doc1.png',
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .fill,
-                                                                ),
                                                               ),
                                                             ],
                                                           ),
@@ -321,17 +356,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                           height: 156.0,
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
+                                                            color: Color(
+                                                                0xFFFFFCF6),
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        12.0),
+                                                                        16.0),
                                                             border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .boderdivder,
+                                                              color: Color(
+                                                                  0xFFE5DFD0),
+                                                              width: 1.0,
                                                             ),
                                                           ),
                                                           child: Column(
@@ -371,10 +405,12 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                           style: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .override(
-                                                                                fontFamily: 'Satoshi',
+                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                color: FlutterFlowTheme.of(context).primarytheme,
                                                                                 fontSize: 24.0,
                                                                                 letterSpacing: 0.0,
                                                                                 fontWeight: FontWeight.bold,
+                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                               ),
                                                                         ),
                                                                       ],
@@ -401,36 +437,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                         style: FlutterFlowTheme.of(context)
                                                                             .bodyMedium
                                                                             .override(
-                                                                              fontFamily: 'Satoshi',
+                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                               color: FlutterFlowTheme.of(context).textsecondary,
                                                                               letterSpacing: 0.0,
                                                                               fontWeight: FontWeight.w500,
+                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                             ),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 ],
-                                                              ),
-                                                              ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .only(
-                                                                  bottomLeft: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                ),
-                                                                child:
-                                                                    Image.asset(
-                                                                  'assets/images/bluedoc.png',
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .fill,
-                                                                ),
                                                               ),
                                                             ],
                                                           ),
@@ -449,17 +465,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                           height: 156.0,
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
+                                                            color: Color(
+                                                                0xFFFFFCF6),
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        12.0),
+                                                                        16.0),
                                                             border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .boderdivder,
+                                                              color: Color(
+                                                                  0xFFE5DFD0),
+                                                              width: 1.0,
                                                             ),
                                                           ),
                                                           child: Column(
@@ -499,10 +514,12 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                           style: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .override(
-                                                                                fontFamily: 'Satoshi',
+                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                color: FlutterFlowTheme.of(context).primarytheme,
                                                                                 fontSize: 24.0,
                                                                                 letterSpacing: 0.0,
                                                                                 fontWeight: FontWeight.bold,
+                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                               ),
                                                                         ),
                                                                       ],
@@ -529,36 +546,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                         style: FlutterFlowTheme.of(context)
                                                                             .bodyMedium
                                                                             .override(
-                                                                              fontFamily: 'Satoshi',
+                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                               color: FlutterFlowTheme.of(context).textsecondary,
                                                                               letterSpacing: 0.0,
                                                                               fontWeight: FontWeight.w500,
+                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                             ),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 ],
-                                                              ),
-                                                              ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .only(
-                                                                  bottomLeft: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                ),
-                                                                child:
-                                                                    Image.asset(
-                                                                  'assets/images/pinkdoc.png',
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .fill,
-                                                                ),
                                                               ),
                                                             ],
                                                           ),
@@ -570,17 +567,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                           height: 156.0,
                                                           decoration:
                                                               BoxDecoration(
-                                                            color: FlutterFlowTheme
-                                                                    .of(context)
-                                                                .secondaryBackground,
+                                                            color: Color(
+                                                                0xFFFFFCF6),
                                                             borderRadius:
                                                                 BorderRadius
                                                                     .circular(
-                                                                        12.0),
+                                                                        16.0),
                                                             border: Border.all(
-                                                              color: FlutterFlowTheme
-                                                                      .of(context)
-                                                                  .boderdivder,
+                                                              color: Color(
+                                                                  0xFFE5DFD0),
+                                                              width: 1.0,
                                                             ),
                                                           ),
                                                           child: Column(
@@ -620,10 +616,12 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                           style: FlutterFlowTheme.of(context)
                                                                               .bodyMedium
                                                                               .override(
-                                                                                fontFamily: 'Satoshi',
+                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                color: FlutterFlowTheme.of(context).primarytheme,
                                                                                 fontSize: 24.0,
                                                                                 letterSpacing: 0.0,
                                                                                 fontWeight: FontWeight.bold,
+                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                               ),
                                                                         ),
                                                                       ],
@@ -650,36 +648,16 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                         style: FlutterFlowTheme.of(context)
                                                                             .bodyMedium
                                                                             .override(
-                                                                              fontFamily: 'Satoshi',
+                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                               color: FlutterFlowTheme.of(context).textsecondary,
                                                                               letterSpacing: 0.0,
                                                                               fontWeight: FontWeight.w500,
+                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                             ),
                                                                       ),
                                                                     ),
                                                                   ),
                                                                 ],
-                                                              ),
-                                                              ClipRRect(
-                                                                borderRadius:
-                                                                    BorderRadius
-                                                                        .only(
-                                                                  bottomLeft: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                  bottomRight: Radius
-                                                                      .circular(
-                                                                          12.0),
-                                                                ),
-                                                                child:
-                                                                    Image.asset(
-                                                                  'assets/images/yellowdoc.png',
-                                                                  width: double
-                                                                      .infinity,
-                                                                  height: 80.0,
-                                                                  fit: BoxFit
-                                                                      .fill,
-                                                                ),
                                                               ),
                                                             ],
                                                           ),
@@ -755,11 +733,17 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                             StreamBuilder<List<ProductRecord>>(
                                               stream: queryProductRecord(
                                                 queryBuilder: (productRecord) =>
-                                                    productRecord.where(
-                                                  'farm_ref',
-                                                  isEqualTo: stackFarmsRecord
-                                                      ?.reference,
-                                                ),
+                                                    productRecord
+                                                        .where(
+                                                          'farm_ref',
+                                                          isEqualTo:
+                                                              stackFarmsRecord
+                                                                  ?.reference,
+                                                        )
+                                                        .where(
+                                                          'is_deleted',
+                                                          isEqualTo: false,
+                                                        ),
                                               ),
                                               builder: (context, snapshot) {
                                                 // Customize what your widget looks like when it's loading.
@@ -879,8 +863,9 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                   .of(context)
                                                               .bodyMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
+                                                                fontFamily: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
                                                                 color: FlutterFlowTheme.of(
                                                                         context)
                                                                     .textprimary,
@@ -890,6 +875,10 @@ class _InsightsWidgetState extends State<InsightsWidget> {
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w500,
+                                                                useGoogleFonts:
+                                                                    !FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMediumIsCustom,
                                                               ),
                                                         ),
                                                         Padding(
@@ -937,13 +926,15 @@ Customers */
                                                                           .bodyMedium
                                                                           .override(
                                                                             fontFamily:
-                                                                                'Satoshi',
+                                                                                FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                             color:
                                                                                 FlutterFlowTheme.of(context).textsecondary,
                                                                             fontSize:
                                                                                 12.0,
                                                                             letterSpacing:
                                                                                 0.0,
+                                                                            useGoogleFonts:
+                                                                                !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                           ),
                                                                     ),
                                                                     Padding(
@@ -958,11 +949,12 @@ Customers */
                                                                         style: FlutterFlowTheme.of(context)
                                                                             .bodyMedium
                                                                             .override(
-                                                                              fontFamily: 'Satoshi',
+                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                               color: FlutterFlowTheme.of(context).primarytheme,
                                                                               fontSize: 18.0,
                                                                               letterSpacing: 0.0,
                                                                               fontWeight: FontWeight.w500,
+                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                             ),
                                                                       ),
                                                                     ),
@@ -1009,25 +1001,74 @@ Value */
                                                                           .bodyMedium
                                                                           .override(
                                                                             fontFamily:
-                                                                                'Satoshi',
+                                                                                FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                             color:
                                                                                 FlutterFlowTheme.of(context).textsecondary,
                                                                             fontSize:
                                                                                 12.0,
                                                                             letterSpacing:
                                                                                 0.0,
+                                                                            useGoogleFonts:
+                                                                                !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                           ),
                                                                     ),
-                                                                    Text(
-                                            formatLanguageCurrency(functions.totalRevnue(containerOrderRecordList.where((e) => e.orderStatus != 'Rejected').map((e) => e.totalAmmount).toList()), FFLocalizations.of(context).languageCode),
-                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                              fontFamily: 'Satoshi',
-                                              color: FlutterFlowTheme.of(context).primarytheme,
-                                              fontSize: 18.0,
-                                              letterSpacing: 0.0,
-                                              fontWeight: FontWeight.w500,
-                                            ),
-                                          ),
+                                                                    Row(
+                                                                      mainAxisSize:
+                                                                          MainAxisSize
+                                                                              .max,
+                                                                      children: [
+                                                                        if (FFLocalizations.of(context).languageCode !=
+                                                                            'fr')
+                                                                          Text(
+                                                                            FFLocalizations.of(context).getText(
+                                                                              'mdn0h40p' /* $ */,
+                                                                            ),
+                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                  color: FlutterFlowTheme.of(context).primarytheme,
+                                                                                  fontSize: 18.0,
+                                                                                  letterSpacing: 0.0,
+                                                                                  fontWeight: FontWeight.w500,
+                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                                                                                ),
+                                                                          ),
+                                                                        Text(
+                                                                          valueOrDefault<
+                                                                              String>(
+                                                                            valueOrDefault<double>(
+                                                                              functions.totalRevnue(containerOrderRecordList.where((e) => e.orderStatus != 'Rejected').toList().map((e) => e.totalAmmount).toList()),
+                                                                              0.0,
+                                                                            ).toStringAsFixed(2),
+                                                                            '0',
+                                                                          ),
+                                                                          style: FlutterFlowTheme.of(context)
+                                                                              .bodyMedium
+                                                                              .override(
+                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                color: FlutterFlowTheme.of(context).primarytheme,
+                                                                                fontSize: 18.0,
+                                                                                letterSpacing: 0.0,
+                                                                                fontWeight: FontWeight.w500,
+                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                                                                              ),
+                                                                        ),
+                                                                        if (FFLocalizations.of(context).languageCode !=
+                                                                            'en')
+                                                                          Text(
+                                                                            FFLocalizations.of(context).getText(
+                                                                              '9javlu1n' /* € */,
+                                                                            ),
+                                                                            style: FlutterFlowTheme.of(context).bodyMedium.override(
+                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
+                                                                                  color: FlutterFlowTheme.of(context).primarytheme,
+                                                                                  fontSize: 18.0,
+                                                                                  letterSpacing: 0.0,
+                                                                                  fontWeight: FontWeight.w500,
+                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
+                                                                                ),
+                                                                          ),
+                                                                      ],
+                                                                    ),
                                                                   ],
                                                                 ),
                                                               ),
@@ -1083,8 +1124,9 @@ Value */
                                                                   .of(context)
                                                               .bodyMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
+                                                                fontFamily: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
                                                                 color: FlutterFlowTheme.of(
                                                                         context)
                                                                     .textprimary,
@@ -1094,6 +1136,10 @@ Value */
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w500,
+                                                                useGoogleFonts:
+                                                                    !FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMediumIsCustom,
                                                               ),
                                                         ),
                                                         Padding(
@@ -1123,7 +1169,8 @@ Value */
                                                                     .bodyMedium
                                                                     .override(
                                                                       fontFamily:
-                                                                          'Satoshi',
+                                                                          FlutterFlowTheme.of(context)
+                                                                              .bodyMediumFamily,
                                                                       color: FlutterFlowTheme.of(
                                                                               context)
                                                                           .textsecondary,
@@ -1131,6 +1178,9 @@ Value */
                                                                           12.0,
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      useGoogleFonts:
+                                                                          !FlutterFlowTheme.of(context)
+                                                                              .bodyMediumIsCustom,
                                                                     ),
                                                               ),
                                                               Text(
@@ -1149,7 +1199,8 @@ Value */
                                                                     .bodyMedium
                                                                     .override(
                                                                       fontFamily:
-                                                                          'Satoshi',
+                                                                          FlutterFlowTheme.of(context)
+                                                                              .bodyMediumFamily,
                                                                       color: FlutterFlowTheme.of(
                                                                               context)
                                                                           .textprimary,
@@ -1160,6 +1211,9 @@ Value */
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w500,
+                                                                      useGoogleFonts:
+                                                                          !FlutterFlowTheme.of(context)
+                                                                              .bodyMediumIsCustom,
                                                                     ),
                                                               ),
                                                             ],
@@ -1227,7 +1281,8 @@ Value */
                                                                     .bodyMedium
                                                                     .override(
                                                                       fontFamily:
-                                                                          'Satoshi',
+                                                                          FlutterFlowTheme.of(context)
+                                                                              .bodyMediumFamily,
                                                                       color: FlutterFlowTheme.of(
                                                                               context)
                                                                           .textsecondary,
@@ -1235,6 +1290,9 @@ Value */
                                                                           12.0,
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      useGoogleFonts:
+                                                                          !FlutterFlowTheme.of(context)
+                                                                              .bodyMediumIsCustom,
                                                                     ),
                                                               ),
                                                               Text(
@@ -1248,7 +1306,8 @@ Value */
                                                                     .bodyMedium
                                                                     .override(
                                                                       fontFamily:
-                                                                          'Satoshi',
+                                                                          FlutterFlowTheme.of(context)
+                                                                              .bodyMediumFamily,
                                                                       color: FlutterFlowTheme.of(
                                                                               context)
                                                                           .textprimary,
@@ -1259,6 +1318,9 @@ Value */
                                                                       fontWeight:
                                                                           FontWeight
                                                                               .w500,
+                                                                      useGoogleFonts:
+                                                                          !FlutterFlowTheme.of(context)
+                                                                              .bodyMediumIsCustom,
                                                                     ),
                                                               ),
                                                             ],

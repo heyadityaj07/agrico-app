@@ -1,6 +1,9 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'demo11_model.dart';
 export 'demo11_model.dart';
 
@@ -48,8 +51,9 @@ class _Demo11WidgetState extends State<Demo11Widget> {
           'x5h6gyfi' /* Hello World hnkjgnkfjgnjkhnfjl... */,
         ),
         style: FlutterFlowTheme.of(context).bodyMedium.override(
-              fontFamily: 'Satoshi',
+              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
               letterSpacing: 0.0,
+              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
             ),
       ),
     );

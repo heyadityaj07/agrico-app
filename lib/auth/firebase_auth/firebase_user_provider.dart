@@ -22,8 +22,6 @@ class AgricouFirebaseUser extends BaseAuthUser {
       );
 
   @override
-  Future? delete() => user?.delete();
-
   @override
   Future? updateEmail(String email) async {
     final targetUser = user;

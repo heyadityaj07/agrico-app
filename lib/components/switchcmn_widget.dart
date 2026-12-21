@@ -1,6 +1,10 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'switchcmn_model.dart';
 export 'switchcmn_model.dart';
 
@@ -54,7 +58,7 @@ class _SwitchcmnWidgetState extends State<SwitchcmnWidget> {
         width: 60.0,
         height: 35.0,
         decoration: BoxDecoration(
-          color: widget.avalabile
+          color: widget!.avalabile
               ? FlutterFlowTheme.of(context).primarytheme
               : FlutterFlowTheme.of(context).boderdivder,
           borderRadius: BorderRadius.circular(50.0),
@@ -62,7 +66,7 @@ class _SwitchcmnWidgetState extends State<SwitchcmnWidget> {
         child: Row(
           mainAxisSize: MainAxisSize.max,
           children: [
-            if (!widget.avalabile)
+            if (!widget!.avalabile)
               Expanded(
                 child: Align(
                   alignment: AlignmentDirectional(-1.0, 0.0),
@@ -79,7 +83,7 @@ class _SwitchcmnWidgetState extends State<SwitchcmnWidget> {
                   ),
                 ),
               ),
-            if (widget.avalabile)
+            if (widget!.avalabile)
               Expanded(
                 child: Align(
                   alignment: AlignmentDirectional(1.0, 0.0),

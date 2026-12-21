@@ -1,6 +1,7 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 import '/components/suspend_widget.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
@@ -9,6 +10,8 @@ import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/flutter_flow/custom_functions.dart' as functions;
 import '/index.dart';
+import 'dart:math' as math;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:smooth_page_indicator/smooth_page_indicator.dart'
     as smooth_page_indicator;
 import 'package:styled_divider/styled_divider.dart';
@@ -16,6 +19,7 @@ import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'checkout_copy_model.dart';
 export 'checkout_copy_model.dart';
@@ -115,10 +119,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
               'm0ql2ox2' /* Checkout */,
             ),
             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                  fontFamily: 'Satoshi',
+                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                   fontSize: 16.0,
                   letterSpacing: 0.0,
                   fontWeight: FontWeight.w500,
+                  useGoogleFonts:
+                      !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                 ),
           ),
           actions: [],
@@ -330,43 +336,6 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
 
                                           final pageViewFarmsRecord =
                                               snapshot.data!;
-                                          final hasFarmDeliverySetup =
-                                              pageViewFarmsRecord
-                                                  .hasSelfManagedSetup();
-                                          final deliveryMinimumMet =
-                                              hasFarmDeliverySetup &&
-                                                  functions
-                                                      .meetsFarmMinimumOrder(
-                                            functions.totalsales(
-                                                containerCartRecordList
-                                                    .toList()),
-                                            pageViewFarmsRecord
-                                                .selfManagedSetup
-                                                .minimumAmmount,
-                                          );
-
-                                          if (!deliveryMinimumMet &&
-                                              _model.deliveryMethod != null &&
-                                              _model.deliveryMethod !=
-                                                  'farmpickup') {
-                                            SchedulerBinding.instance
-                                                .addPostFrameCallback((_) {
-                                              if (!mounted) return;
-                                              if (pageViewFarmsRecord
-                                                  .selfManagedSetup
-                                                  .clickCollect) {
-                                                _model.farmpickup = 'yes';
-                                                _model.deliveryMethod =
-                                                    'farmpickup';
-                                              } else {
-                                                _model.farmpickup = null;
-                                                _model.deliveryMethod = null;
-                                              }
-                                              _model.fee = 0.0;
-                                              _model.isAgricodeliver = false;
-                                              safeSetState(() {});
-                                            });
-                                          }
 
                                           return Container(
                                             width: double.infinity,
@@ -454,63 +423,13 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                   'pvk7zkq8' /* Delivery Method */,
                                                                                 ),
                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                      fontFamily: 'Satoshi',
+                                                                                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                       letterSpacing: 0.0,
+                                                                                      useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                     ),
                                                                               ),
                                                                             ),
                                                                           ),
-                                                                          if (!deliveryMinimumMet)
-                                                                            Padding(
-                                                                              padding: EdgeInsetsDirectional.fromSTEB(0.0, 10.0, 0.0, 0.0),
-                                                                              child: Container(
-                                                                                width: double.infinity,
-                                                                                decoration: BoxDecoration(
-                                                                                  color: FlutterFlowTheme.of(context).secondaryBackground,
-                                                                                  borderRadius: BorderRadius.circular(12.0),
-                                                                                  border: Border.all(
-                                                                                    color: FlutterFlowTheme.of(context).boderdivder,
-                                                                                  ),
-                                                                                ),
-                                                                                child: Padding(
-                                                                                  padding: EdgeInsets.all(12.0),
-                                                                                  child: Row(
-                                                                                    mainAxisSize: MainAxisSize.max,
-                                                                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                                                                    children: [
-                                                                                      Icon(
-                                                                                        Icons.info_outline,
-                                                                                        color: FlutterFlowTheme.of(context).primarytheme,
-                                                                                        size: 20.0,
-                                                                                      ),
-                                                                                      Expanded(
-                                                                                        child: Text(
-                                                                                          FFLocalizations.of(context).getVariableText(
-                                                                                            enText: !hasFarmDeliverySetup
-                                                                                                ? 'Delivery is currently unavailable for this farm. Please contact the farmer directly.'
-                                                                                                : pageViewFarmsRecord.selfManagedSetup.clickCollect
-                                                                                                    ? 'Your order is below the farm delivery minimum. Please choose Farm Pickup to continue.'
-                                                                                                    : 'Your order is below the farm delivery minimum. Add more items to enable delivery.',
-                                                                                            frText: !hasFarmDeliverySetup
-                                                                                                ? 'La livraison est actuellement indisponible pour cette ferme. Veuillez contacter directement l\'agriculteur.'
-                                                                                                : pageViewFarmsRecord.selfManagedSetup.clickCollect
-                                                                                                    ? 'Votre commande est inférieure au minimum de livraison de la ferme. Veuillez choisir le retrait à la ferme pour continuer.'
-                                                                                                    : 'Votre commande est inférieure au minimum de livraison de la ferme. Ajoutez des articles pour activer la livraison.',
-                                                                                          ),
-                                                                                          style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
-                                                                                                color: FlutterFlowTheme.of(context).textprimary,
-                                                                                                fontSize: 14.0,
-                                                                                                letterSpacing: 0.0,
-                                                                                                fontWeight: FontWeight.normal,
-                                                                                              ),
-                                                                                        ),
-                                                                                      ),
-                                                                                    ].divide(SizedBox(width: 10.0)),
-                                                                                  ),
-                                                                                ),
-                                                                              ),
-                                                                            ),
                                                                           if (pageViewFarmsRecord.doyouofferyourowndeliveryservice
                                                                               ? pageViewFarmsRecord.selfManagedSetup.clickCollect
                                                                               : false)
@@ -587,11 +506,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                       'viziwc7w' /* Farm Pickup */,
                                                                                                     ),
                                                                                                     style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                          fontFamily: 'Satoshi',
+                                                                                                          fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                           color: FlutterFlowTheme.of(context).textprimary,
                                                                                                           fontSize: 16.0,
                                                                                                           letterSpacing: 0.0,
                                                                                                           fontWeight: FontWeight.w500,
+                                                                                                          useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                         ),
                                                                                                   ),
                                                                                                   Text(
@@ -599,11 +519,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                       '4frfnms5' /* Pick up directly */,
                                                                                                     ),
                                                                                                     style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                          fontFamily: 'Satoshi',
+                                                                                                          fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                           color: FlutterFlowTheme.of(context).textsecondary,
                                                                                                           fontSize: 14.0,
                                                                                                           letterSpacing: 0.0,
                                                                                                           fontWeight: FontWeight.normal,
+                                                                                                          useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                         ),
                                                                                                   ),
                                                                                                 ].divide(SizedBox(height: 5.0)),
@@ -616,9 +537,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             'hrjsuo8m' /* Free */,
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).primarytheme,
                                                                                                 letterSpacing: 0.0,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                         ),
                                                                                       ],
@@ -632,8 +554,33 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                 BoxDecoration(),
                                                                             child:
                                                                                 Visibility(
-                                                                              visible: pageViewFarmsRecord.selfManagedSetup.ownDelivery &&
-                                                                                  deliveryMinimumMet,
+                                                                              visible: () {
+                                                                                if (pageViewFarmsRecord.selfManagedSetup.ownDelivery &&
+                                                                                    (pageViewFarmsRecord.selfManagedSetup.minimumAmmount != null
+                                                                                        ? (((valueOrDefault<double>(
+                                                                                                  functions.totalsales(containerCartRecordList.toList()),
+                                                                                                  0.0,
+                                                                                                ) +
+                                                                                                math.min(
+                                                                                                    (valueOrDefault<double>(
+                                                                                                          functions.totalsales(containerCartRecordList.toList()),
+                                                                                                          0.0,
+                                                                                                        ) *
+                                                                                                        valueOrDefault<double>(
+                                                                                                          stackConfigRecord?.platformFee,
+                                                                                                          0.0,
+                                                                                                        ) /
+                                                                                                        100),
+                                                                                                    3.00))) >=
+                                                                                            pageViewFarmsRecord.selfManagedSetup.minimumAmmount)
+                                                                                        : true)) {
+                                                                                  return true;
+                                                                                } else if (pageViewFarmsRecord.agricooDelivery) {
+                                                                                  return true;
+                                                                                } else {
+                                                                                  return false;
+                                                                                }
+                                                                              }(),
                                                                               child: InkWell(
                                                                                 splashColor: Colors.transparent,
                                                                                 focusColor: Colors.transparent,
@@ -702,11 +649,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                       '6r0240qz' /* Farm Delivery */,
                                                                                                     ),
                                                                                                     style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                          fontFamily: 'Satoshi',
+                                                                                                          fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                           color: FlutterFlowTheme.of(context).textprimary,
                                                                                                           fontSize: 16.0,
                                                                                                           letterSpacing: 0.0,
                                                                                                           fontWeight: FontWeight.w500,
+                                                                                                          useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                         ),
                                                                                                   ),
                                                                                                   Text(
@@ -714,11 +662,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                       '5e6ttsal' /* Delivered by the Farm directly */,
                                                                                                     ),
                                                                                                     style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                          fontFamily: 'Satoshi',
+                                                                                                          fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                           color: FlutterFlowTheme.of(context).textsecondary,
                                                                                                           fontSize: 14.0,
                                                                                                           letterSpacing: 0.0,
                                                                                                           fontWeight: FontWeight.normal,
+                                                                                                          useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                         ),
                                                                                                   ),
                                                                                                 ].divide(SizedBox(height: 5.0)),
@@ -733,9 +682,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                               'rere5ey2' /* Charges */,
                                                                                             ),
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).primarytheme,
                                                                                                   letterSpacing: 0.0,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                 ),
                                                                                           ),
                                                                                         ),
@@ -756,8 +706,33 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                 Container(
                                                                               decoration: BoxDecoration(),
                                                                               child: Visibility(
-                                                                                visible: pageViewFarmsRecord.agricooDelivery &&
-                                                                                    deliveryMinimumMet,
+                                                                                visible: () {
+                                                                                  if (pageViewFarmsRecord.selfManagedSetup.ownDelivery &&
+                                                                                      (pageViewFarmsRecord.selfManagedSetup.minimumAmmount != null
+                                                                                          ? (((valueOrDefault<double>(
+                                                                                                    functions.totalsales(containerCartRecordList.toList()),
+                                                                                                    0.0,
+                                                                                                  ) +
+                                                                                                  math.min(
+                                                                                                      (valueOrDefault<double>(
+                                                                                                            functions.totalsales(containerCartRecordList.toList()),
+                                                                                                            0.0,
+                                                                                                          ) *
+                                                                                                          valueOrDefault<double>(
+                                                                                                            stackConfigRecord?.platformFee,
+                                                                                                            0.0,
+                                                                                                          ) /
+                                                                                                          100),
+                                                                                                      3.00))) >=
+                                                                                              pageViewFarmsRecord.selfManagedSetup.minimumAmmount)
+                                                                                          : true)) {
+                                                                                    return true;
+                                                                                  } else if (pageViewFarmsRecord.agricooDelivery) {
+                                                                                    return true;
+                                                                                  } else {
+                                                                                    return false;
+                                                                                  }
+                                                                                }(),
                                                                                 child: InkWell(
                                                                                   splashColor: Colors.transparent,
                                                                                   focusColor: Colors.transparent,
@@ -826,11 +801,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                         '9rbrx4z0' /* Agricoo delivery */,
                                                                                                       ),
                                                                                                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                            fontFamily: 'Satoshi',
+                                                                                                            fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                             color: FlutterFlowTheme.of(context).textprimary,
                                                                                                             fontSize: 16.0,
                                                                                                             letterSpacing: 0.0,
                                                                                                             fontWeight: FontWeight.w500,
+                                                                                                            useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                           ),
                                                                                                     ),
                                                                                                     Text(
@@ -838,11 +814,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                         'q8w6k508' /* Delivered by the Uber directly */,
                                                                                                       ),
                                                                                                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                            fontFamily: 'Satoshi',
+                                                                                                            fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                             color: FlutterFlowTheme.of(context).textsecondary,
                                                                                                             fontSize: 14.0,
                                                                                                             letterSpacing: 0.0,
                                                                                                             fontWeight: FontWeight.normal,
+                                                                                                            useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                           ),
                                                                                                     ),
                                                                                                   ].divide(SizedBox(height: 5.0)),
@@ -857,9 +834,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                 '29uwzn1j' /* Charges */,
                                                                                               ),
                                                                                               style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                    fontFamily: 'Satoshi',
+                                                                                                    fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                     color: FlutterFlowTheme.of(context).primarytheme,
                                                                                                     letterSpacing: 0.0,
+                                                                                                    useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                   ),
                                                                                             ),
                                                                                           ),
@@ -878,12 +856,35 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                 ),
                                                                 if ((_model.farmpickup ==
                                                                         'no') &&
-                                                                    deliveryMinimumMet &&
-                                                                    (pageViewFarmsRecord
-                                                                            .selfManagedSetup
-                                                                            .ownDelivery ||
-                                                                        pageViewFarmsRecord
-                                                                            .agricooDelivery))
+                                                                    () {
+                                                                      if (pageViewFarmsRecord
+                                                                              .selfManagedSetup
+                                                                              .ownDelivery &&
+                                                                          (pageViewFarmsRecord.selfManagedSetup.minimumAmmount != null
+                                                                              ? (((valueOrDefault<double>(
+                                                                                        functions.totalsales(containerCartRecordList.toList()),
+                                                                                        0.0,
+                                                                                      ) +
+                                                                                      math.min(
+                                                                                          (valueOrDefault<double>(
+                                                                                                functions.totalsales(containerCartRecordList.toList()),
+                                                                                                0.0,
+                                                                                              ) *
+                                                                                              valueOrDefault<double>(
+                                                                                                stackConfigRecord?.platformFee,
+                                                                                                0.0,
+                                                                                              ) /
+                                                                                              100),
+                                                                                          3.99))) >=
+                                                                                  pageViewFarmsRecord.selfManagedSetup.minimumAmmount)
+                                                                              : true)) {
+                                                                        return true;
+                                                                      } else if (pageViewFarmsRecord.agricooDelivery) {
+                                                                        return true;
+                                                                      } else {
+                                                                        return false;
+                                                                      }
+                                                                    }())
                                                                   Container(
                                                                     width: double
                                                                         .infinity,
@@ -921,10 +922,11 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                     'ewnbjzz3' /* Delivery Address */,
                                                                                   ),
                                                                                   style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                        fontFamily: 'Satoshi',
+                                                                                        fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                         color: FlutterFlowTheme.of(context).textsecondary,
                                                                                         letterSpacing: 0.0,
                                                                                         fontWeight: FontWeight.w500,
+                                                                                        useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                       ),
                                                                                 ),
                                                                                 Padding(
@@ -939,9 +941,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             'zib5jqxy' /* Full Name */,
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).textprimary,
                                                                                                 letterSpacing: 0.0,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                         ),
                                                                                       ),
@@ -959,16 +962,18 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                           decoration: InputDecoration(
                                                                                             isDense: true,
                                                                                             labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).labelMediumFamily,
                                                                                                   letterSpacing: 0.0,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).labelMediumIsCustom,
                                                                                                 ),
                                                                                             hintText: FFLocalizations.of(context).getText(
                                                                                               '409xrzih' /* Enter your Name */,
                                                                                             ),
                                                                                             hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).labelMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textsecondary,
                                                                                                   letterSpacing: 0.0,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).labelMediumIsCustom,
                                                                                                 ),
                                                                                             enabledBorder: OutlineInputBorder(
                                                                                               borderSide: BorderSide(
@@ -1002,9 +1007,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             fillColor: Color(0x03000003),
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).textprimary,
                                                                                                 letterSpacing: 0.0,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                           cursorColor: FlutterFlowTheme.of(context).primaryText,
                                                                                           enableInteractiveSelection: true,
@@ -1026,9 +1032,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             'kteipcz5' /* Street Address */,
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).textprimary,
                                                                                                 letterSpacing: 0.0,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                         ),
                                                                                       ),
@@ -1046,16 +1053,18 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                           decoration: InputDecoration(
                                                                                             isDense: true,
                                                                                             labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).labelMediumFamily,
                                                                                                   letterSpacing: 0.0,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).labelMediumIsCustom,
                                                                                                 ),
                                                                                             hintText: FFLocalizations.of(context).getText(
                                                                                               'nmthxfiw' /* Enter Street Address */,
                                                                                             ),
                                                                                             hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).labelMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textsecondary,
                                                                                                   letterSpacing: 0.0,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).labelMediumIsCustom,
                                                                                                 ),
                                                                                             enabledBorder: OutlineInputBorder(
                                                                                               borderSide: BorderSide(
@@ -1089,9 +1098,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             fillColor: Color(0x03000003),
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).textprimary,
                                                                                                 letterSpacing: 0.0,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                           cursorColor: FlutterFlowTheme.of(context).primaryText,
                                                                                           enableInteractiveSelection: true,
@@ -1113,9 +1123,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             '0b29xww9' /* Phone Number */,
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).textprimary,
                                                                                                 letterSpacing: 0.0,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                         ),
                                                                                       ),
@@ -1133,16 +1144,18 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                           decoration: InputDecoration(
                                                                                             isDense: true,
                                                                                             labelStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).labelMediumFamily,
                                                                                                   letterSpacing: 0.0,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).labelMediumIsCustom,
                                                                                                 ),
                                                                                             hintText: FFLocalizations.of(context).getText(
                                                                                               't1md1wqu' /* Enter Phone Number */,
                                                                                             ),
                                                                                             hintStyle: FlutterFlowTheme.of(context).labelMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).labelMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textsecondary,
                                                                                                   letterSpacing: 0.0,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).labelMediumIsCustom,
                                                                                                 ),
                                                                                             enabledBorder: OutlineInputBorder(
                                                                                               borderSide: BorderSide(
@@ -1176,9 +1189,10 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             fillColor: Color(0x03000003),
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).textprimary,
                                                                                                 letterSpacing: 0.0,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                           keyboardType: TextInputType.number,
                                                                                           cursorColor: FlutterFlowTheme.of(context).primaryText,
@@ -1206,10 +1220,11 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                           's470a0bq' /* change address */,
                                                                                         ),
                                                                                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                              fontFamily: 'Satoshi',
+                                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                               color: FlutterFlowTheme.of(context).primarytheme,
                                                                                               letterSpacing: 0.0,
                                                                                               decoration: TextDecoration.underline,
+                                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                             ),
                                                                                       ),
                                                                                     ),
@@ -1238,11 +1253,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                     'ckonw3sq' /* Add address */,
                                                                                   ),
                                                                                   style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                        fontFamily: 'Satoshi',
+                                                                                        fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                         color: FlutterFlowTheme.of(context).primarytheme,
                                                                                         fontSize: 18.0,
                                                                                         letterSpacing: 0.0,
                                                                                         decoration: TextDecoration.underline,
+                                                                                        useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                       ),
                                                                                 ),
                                                                               ),
@@ -1273,14 +1289,24 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                 'no') &&
                                                                             () {
                                                                               if (pageViewFarmsRecord.selfManagedSetup.ownDelivery &&
-                                                                                  functions.meetsFarmMinimumOrder(
-                                                                                    functions.totalsales(
-                                                                                        containerCartRecordList
-                                                                                            .toList()),
-                                                                                    pageViewFarmsRecord
-                                                                                        .selfManagedSetup
-                                                                                        .minimumAmmount,
-                                                                                  )) {
+                                                                                  (pageViewFarmsRecord.selfManagedSetup.minimumAmmount != null
+                                                                                      ? (((valueOrDefault<double>(
+                                                                                                functions.totalsales(containerCartRecordList.toList()),
+                                                                                                0.0,
+                                                                                              ) +
+                                                                                              math.min(
+                                                                                                  (valueOrDefault<double>(
+                                                                                                        functions.totalsales(containerCartRecordList.toList()),
+                                                                                                        0.0,
+                                                                                                      ) *
+                                                                                                      valueOrDefault<double>(
+                                                                                                        stackConfigRecord?.platformFee,
+                                                                                                        0.0,
+                                                                                                      ) /
+                                                                                                      100),
+                                                                                                  3.99))) >=
+                                                                                          pageViewFarmsRecord.selfManagedSetup.minimumAmmount)
+                                                                                      : true)) {
                                                                                 return true;
                                                                               } else if (pageViewFarmsRecord.agricooDelivery) {
                                                                                 return true;
@@ -1306,25 +1332,40 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                 (_model.selectedeliverymethod != 'uber')) {
                                                                               if (pageViewFarmsRecord.selfManagedSetup.ownDelivery) {
                                                                                 if (_model.postal1!) {
-                                                                                  if (functions.meetsFarmMinimumOrder(
-                                                                                    functions.totalsales(
-                                                                                        containerCartRecordList
-                                                                                            .toList()),
-                                                                                    pageViewFarmsRecord
-                                                                                        .selfManagedSetup
-                                                                                        .minimumAmmount,
-                                                                                  )) {
-                                                                                    _model.fee = functions.selfManagedDeliveryFee(
-                                                                                      functions.totalsales(
-                                                                                          containerCartRecordList
-                                                                                              .toList()),
-                                                                                      pageViewFarmsRecord
-                                                                                          .selfManagedSetup
-                                                                                          .freedelievryAmmount,
-                                                                                      pageViewFarmsRecord
-                                                                                          .selfManagedSetup
-                                                                                          .flatDeliveryFee,
-                                                                                    );
+                                                                                  if (pageViewFarmsRecord.selfManagedSetup.minimumAmmount != null
+                                                                                      ? (((valueOrDefault<double>(
+                                                                                                functions.totalsales(containerCartRecordList.toList()),
+                                                                                                0.0,
+                                                                                              ) +
+                                                                                              math.min(
+                                                                                                  (valueOrDefault<double>(
+                                                                                                        functions.totalsales(containerCartRecordList.toList()),
+                                                                                                        0.0,
+                                                                                                      ) *
+                                                                                                      valueOrDefault<double>(
+                                                                                                        stackConfigRecord?.platformFee,
+                                                                                                        0.0,
+                                                                                                      ) /
+                                                                                                      100),
+                                                                                                  3.99))) >=
+                                                                                          pageViewFarmsRecord.selfManagedSetup.minimumAmmount)
+                                                                                      : true) {
+                                                                                    _model.fee = (double var1, double var2) {
+                                                                                      return var1 >= var2;
+                                                                                    }(
+                                                                                            valueOrDefault<double>(
+                                                                                              functions.totalsales(containerCartRecordList.toList()),
+                                                                                              0.0,
+                                                                                            ),
+                                                                                            valueOrDefault<double>(
+                                                                                              pageViewFarmsRecord.selfManagedSetup.freedelievryAmmount,
+                                                                                              0.0,
+                                                                                            ))
+                                                                                        ? 0.0
+                                                                                        : valueOrDefault<double>(
+                                                                                            pageViewFarmsRecord.selfManagedSetup.flatDeliveryFee,
+                                                                                            0.0,
+                                                                                          );
                                                                                     _model.isAgricodeliver = false;
                                                                                     safeSetState(() {});
                                                                                   } else {
@@ -1830,13 +1871,15 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                           .titleSmall
                                                                           .override(
                                                                             fontFamily:
-                                                                                'Satoshi',
+                                                                                FlutterFlowTheme.of(context).titleSmallFamily,
                                                                             color:
                                                                                 FlutterFlowTheme.of(context).alternate,
                                                                             letterSpacing:
                                                                                 0.0,
                                                                             fontWeight:
                                                                                 FontWeight.bold,
+                                                                            useGoogleFonts:
+                                                                                !FlutterFlowTheme.of(context).titleSmallIsCustom,
                                                                           ),
                                                                       elevation:
                                                                           0.0,
@@ -1936,10 +1979,11 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                         '19cxvvwp' /* Bill Details */,
                                                                                       ),
                                                                                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                            fontFamily: 'Satoshi',
+                                                                                            fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                             color: FlutterFlowTheme.of(context).textsecondary,
                                                                                             letterSpacing: 0.0,
                                                                                             fontWeight: FontWeight.w500,
+                                                                                            useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                           ),
                                                                                     ),
                                                                                   ),
@@ -1952,11 +1996,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                           'h3zwc6yl' /* To Pay */,
                                                                                         ),
                                                                                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                              fontFamily: 'Satoshi',
+                                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                               color: FlutterFlowTheme.of(context).primaryText,
                                                                                               fontSize: 16.0,
                                                                                               letterSpacing: 0.0,
                                                                                               fontWeight: FontWeight.w500,
+                                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                             ),
                                                                                       ),
                                                                                       Row(
@@ -1965,11 +2010,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                           Text(
                                                                                             functions.totalsales(containerCartRecordList.toList()).toStringAsFixed(2),
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textprimary,
                                                                                                   fontSize: 16.0,
                                                                                                   letterSpacing: 0.0,
                                                                                                   fontWeight: FontWeight.w500,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                 ),
                                                                                           ),
                                                                                         ].divide(SizedBox(width: 12.0)),
@@ -1987,11 +2033,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             'yoo4kn2k' /* To Platform Fees */,
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).primaryText,
                                                                                                 fontSize: 16.0,
                                                                                                 letterSpacing: 0.0,
                                                                                                 fontWeight: FontWeight.w500,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                         ),
                                                                                         Row(
@@ -2003,27 +2050,37 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                   'ds6axn9v' /* $ */,
                                                                                                 ),
                                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                      fontFamily: 'Satoshi',
+                                                                                                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                       color: FlutterFlowTheme.of(context).textprimary,
                                                                                                       fontSize: 16.0,
                                                                                                       letterSpacing: 0.0,
                                                                                                       fontWeight: FontWeight.w500,
+                                                                                                      useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                     ),
                                                                                               ),
                                                                                             Text(
                                                                                               valueOrDefault<String>(
-                                                                                                functions.platformfees(
-                                                                                                    functions.cartTotal(containerCartRecordList.toList()),
-                                                                                                    columnConfigRecord?.platformFeeOrNull,
-                                                                                                    columnConfigRecord?.platformFeeCapOrNull),
+                                                                                                functions
+                                                                                                    .platformfees(
+                                                                                                        functions.totalsales(containerCartRecordList.toList()),
+                                                                                                        valueOrDefault<double>(
+                                                                                                          columnConfigRecord?.platformFee,
+                                                                                                          0.0,
+                                                                                                        ),
+                                                                                                        valueOrDefault<double>(
+                                                                                                          columnConfigRecord?.platformFeeCap,
+                                                                                                          0.0,
+                                                                                                        ))
+                                                                                                    ?.toString(),
                                                                                                 '0',
                                                                                               ),
                                                                                               style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                    fontFamily: 'Satoshi',
+                                                                                                    fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                     color: FlutterFlowTheme.of(context).textprimary,
                                                                                                     fontSize: 16.0,
                                                                                                     letterSpacing: 0.0,
                                                                                                     fontWeight: FontWeight.w500,
+                                                                                                    useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                   ),
                                                                                             ),
                                                                                             if (FFLocalizations.of(context).languageCode == 'fr')
@@ -2032,11 +2089,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                   'i75nxd2l' /* € */,
                                                                                                 ),
                                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                      fontFamily: 'Satoshi',
+                                                                                                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                       color: FlutterFlowTheme.of(context).textprimary,
                                                                                                       fontSize: 16.0,
                                                                                                       letterSpacing: 0.0,
                                                                                                       fontWeight: FontWeight.w500,
+                                                                                                      useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                     ),
                                                                                               ),
                                                                                           ],
@@ -2055,11 +2113,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                             'jk7boj0x' /* Delivery Fees */,
                                                                                           ),
                                                                                           style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                fontFamily: 'Satoshi',
+                                                                                                fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                 color: FlutterFlowTheme.of(context).primaryText,
                                                                                                 fontSize: 16.0,
                                                                                                 letterSpacing: 0.0,
                                                                                                 fontWeight: FontWeight.w500,
+                                                                                                useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                               ),
                                                                                         ),
                                                                                         Row(
@@ -2071,27 +2130,28 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                   'pzbo7knj' /* $ */,
                                                                                                 ),
                                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                      fontFamily: 'Satoshi',
+                                                                                                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                       color: FlutterFlowTheme.of(context).textprimary,
                                                                                                       fontSize: 16.0,
                                                                                                       letterSpacing: 0.0,
                                                                                                       fontWeight: FontWeight.w500,
+                                                                                                      useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                     ),
                                                                                               ),
                                                                                             Text(
                                                                                               _model.farmpickup == 'no'
                                                                                                   ? valueOrDefault<String>(
-                                                                                                      _model.fee
-                                                                                                          ?.toStringAsFixed(2),
+                                                                                                      _model.fee?.toString(),
                                                                                                       '0',
                                                                                                     )
                                                                                                   : '0',
                                                                                               style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                    fontFamily: 'Satoshi',
+                                                                                                    fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                     color: FlutterFlowTheme.of(context).textprimary,
                                                                                                     fontSize: 16.0,
                                                                                                     letterSpacing: 0.0,
                                                                                                     fontWeight: FontWeight.w500,
+                                                                                                    useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                   ),
                                                                                             ),
                                                                                             if (FFLocalizations.of(context).languageCode == 'fr')
@@ -2100,11 +2160,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                   'l589o7ji' /* € */,
                                                                                                 ),
                                                                                                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                      fontFamily: 'Satoshi',
+                                                                                                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                       color: FlutterFlowTheme.of(context).textprimary,
                                                                                                       fontSize: 16.0,
                                                                                                       letterSpacing: 0.0,
                                                                                                       fontWeight: FontWeight.w500,
+                                                                                                      useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                     ),
                                                                                               ),
                                                                                           ],
@@ -2138,11 +2199,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                               'ppi6ezyn' /* Delivery Partner Fee */,
                                                                                             ),
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textsecondary,
                                                                                                   fontSize: 16.0,
                                                                                                   letterSpacing: 0.0,
                                                                                                   fontWeight: FontWeight.normal,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                 ),
                                                                                           ),
                                                                                           Text(
@@ -2150,11 +2212,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                               '5xh2jrku' /* $2.00 */,
                                                                                             ),
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textprimary,
                                                                                                   fontSize: 16.0,
                                                                                                   letterSpacing: 0.0,
                                                                                                   fontWeight: FontWeight.w500,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                 ),
                                                                                           ),
                                                                                         ],
@@ -2172,11 +2235,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                               'jm69g61c' /* GST and Charges */,
                                                                                             ),
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textsecondary,
                                                                                                   fontSize: 16.0,
                                                                                                   letterSpacing: 0.0,
                                                                                                   fontWeight: FontWeight.normal,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                 ),
                                                                                           ),
                                                                                           Text(
@@ -2184,11 +2248,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                               'kfe50txd' /* $1.10 */,
                                                                                             ),
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textprimary,
                                                                                                   fontSize: 16.0,
                                                                                                   letterSpacing: 0.0,
                                                                                                   fontWeight: FontWeight.w500,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                 ),
                                                                                           ),
                                                                                         ],
@@ -2210,11 +2275,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                           's9k9ai3t' /* Total Pay */,
                                                                                         ),
                                                                                         style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                              fontFamily: 'Satoshi',
+                                                                                              fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                               color: FlutterFlowTheme.of(context).primaryText,
                                                                                               fontSize: 16.0,
                                                                                               letterSpacing: 0.0,
                                                                                               fontWeight: FontWeight.w500,
+                                                                                              useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                             ),
                                                                                       ),
                                                                                       Row(
@@ -2226,11 +2292,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                 'kc2l9xmg' /* $ */,
                                                                                               ),
                                                                                               style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                    fontFamily: 'Satoshi',
+                                                                                                    fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                     color: FlutterFlowTheme.of(context).textprimary,
                                                                                                     fontSize: 16.0,
                                                                                                     letterSpacing: 0.0,
                                                                                                     fontWeight: FontWeight.w500,
+                                                                                                    useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                   ),
                                                                                             ),
                                                                                           Text(
@@ -2240,19 +2307,23 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                         0.0,
                                                                                                       ) +
                                                                                                       (_model.farmpickup == 'no' ? _model.fee! : 0.0) +
-                                                                                                      (functions.platformFeeAmount(
-                                                                                                          functions.cartTotal(containerCartRecordList.toList()),
-                                                                                                          columnConfigRecord?.platformFeeOrNull,
-                                                                                                          columnConfigRecord?.platformFeeCapOrNull)))
+                                                                                                      (math.min(
+                                                                                                          (valueOrDefault<double>(
+                                                                                                                functions.totalsales(containerCartRecordList.toList()),
+                                                                                                                0.0,
+                                                                                                              ) *
+                                                                                                              columnConfigRecord!.platformFee),
+                                                                                                          3.99)))
                                                                                                   .toStringAsFixed(2),
                                                                                               '0',
                                                                                             ),
                                                                                             style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                  fontFamily: 'Satoshi',
+                                                                                                  fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                   color: FlutterFlowTheme.of(context).textprimary,
                                                                                                   fontSize: 16.0,
                                                                                                   letterSpacing: 0.0,
                                                                                                   fontWeight: FontWeight.w500,
+                                                                                                  useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                 ),
                                                                                           ),
                                                                                           if (FFLocalizations.of(context).languageCode == 'fr')
@@ -2261,11 +2332,12 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                                                 'l51fwpx1' /* € */,
                                                                                               ),
                                                                                               style: FlutterFlowTheme.of(context).bodyMedium.override(
-                                                                                                    fontFamily: 'Satoshi',
+                                                                                                    fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                                                     color: FlutterFlowTheme.of(context).textprimary,
                                                                                                     fontSize: 16.0,
                                                                                                     letterSpacing: 0.0,
                                                                                                     fontWeight: FontWeight.w500,
+                                                                                                    useGoogleFonts: !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                                                   ),
                                                                                             ),
                                                                                         ],
@@ -2310,13 +2382,22 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                     );
                                                                     for (int loop1Index =
                                                                             0;
-                                                                        loop1Index <=
-                                                                            _model.cartdata!.length -
-                                                                                1;
+                                                                        loop1Index >=
+                                                                                0 &&
+                                                                            loop1Index <=
+                                                                                (_model.cartdata!.length - 1);
                                                                         loop1Index++) {
-                                                                      final currentLoop1Item =
+                                                                      final loop$1Items =
                                                                           _model
-                                                                              .cartdata![loop1Index];
+                                                                              .cartdata;
+                                                                      if (loop$1Items ==
+                                                                              null ||
+                                                                          loop1Index >=
+                                                                              loop$1Items.length)
+                                                                        break;
+                                                                      final currentLoop1Item =
+                                                                          loop$1Items[
+                                                                              loop1Index];
                                                                     }
                                                                     _model.dynamicvendor =
                                                                         await actions
@@ -2325,10 +2406,7 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                           .cart
                                                                           ?.toList(),
                                                                       _model.farmpickup ==
-                                                                                  'no' &&
-                                                                              _model
-                                                                                      .isAgricodeliver !=
-                                                                                  true
+                                                                              'no'
                                                                           ? _model
                                                                               .fee
                                                                               ?.toString()
@@ -2375,11 +2453,13 @@ class _CheckoutCopyWidgetState extends State<CheckoutCopyWidget> {
                                                                         .titleSmall
                                                                         .override(
                                                                           fontFamily:
-                                                                              'Satoshi',
+                                                                              FlutterFlowTheme.of(context).titleSmallFamily,
                                                                           color:
                                                                               Colors.white,
                                                                           letterSpacing:
                                                                               0.0,
+                                                                          useGoogleFonts:
+                                                                              !FlutterFlowTheme.of(context).titleSmallIsCustom,
                                                                         ),
                                                                     elevation:
                                                                         0.0,

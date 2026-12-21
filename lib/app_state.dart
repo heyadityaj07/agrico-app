@@ -2,6 +2,8 @@ import 'package:flutter/material.dart'
     show ChangeNotifier, Color, Colors, VoidCallback;
 import 'flutter_flow/request_manager.dart';
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
+import '/backend/api_requests/api_manager.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'flutter_flow/flutter_flow_util.dart';
 
@@ -30,10 +32,6 @@ class FFAppState extends ChangeNotifier {
     _safeInit(() {
       _orderdocument =
           prefs.getString('ff_orderdocument')?.ref ?? _orderdocument;
-    });
-    _safeInit(() {
-      _pendingpaymentdocument =
-          prefs.getString('ff_pendingpaymentdocument')?.ref ?? _pendingpaymentdocument;
     });
     _safeInit(() {
       _cartdocument = prefs.getString('ff_cartdocument')?.ref ?? _cartdocument;
@@ -542,18 +540,6 @@ class FFAppState extends ChangeNotifier {
         : prefs.remove('ff_cartdocument');
   }
 
-  /// P1-08 follow-up: order reference of an ambiguous payment attempt.
-  /// While set, the checkout Pay flow reuses this SAME order (never creating
-  /// a new one) so the backend can recover the original PaymentIntent.
-  DocumentReference? _pendingpaymentdocument;
-  DocumentReference? get pendingpaymentdocument => _pendingpaymentdocument;
-  set pendingpaymentdocument(DocumentReference? value) {
-    _pendingpaymentdocument = value;
-    value != null
-        ? prefs.setString('ff_pendingpaymentdocument', value.path)
-        : prefs.remove('ff_pendingpaymentdocument');
-  }
-
   int _cartlist = 0;
   int get cartlist => _cartlist;
   set cartlist(int value) {
@@ -595,6 +581,96 @@ class FFAppState extends ChangeNotifier {
 
   void insertAtIndexInSelectedWeightBreakdown(int index, String value) {
     selectedWeightBreakdown.insert(index, value);
+  }
+
+  /// App state selectedFarmTypes
+  List<String> _selectedFarmTypes = [];
+  List<String> get selectedFarmTypes => _selectedFarmTypes;
+  set selectedFarmTypes(List<String> value) {
+    _selectedFarmTypes = value;
+  }
+
+  void addToSelectedFarmTypes(String value) {
+    selectedFarmTypes.add(value);
+  }
+
+  void removeFromSelectedFarmTypes(String value) {
+    selectedFarmTypes.remove(value);
+  }
+
+  void removeAtIndexFromSelectedFarmTypes(int index) {
+    selectedFarmTypes.removeAt(index);
+  }
+
+  void updateSelectedFarmTypesAtIndex(
+    int index,
+    String Function(String) updateFn,
+  ) {
+    selectedFarmTypes[index] = updateFn(_selectedFarmTypes[index]);
+  }
+
+  void insertAtIndexInSelectedFarmTypes(int index, String value) {
+    selectedFarmTypes.insert(index, value);
+  }
+
+  /// App state selectedFarmSpecialties
+  List<String> _selectedFarmSpecialties = [];
+  List<String> get selectedFarmSpecialties => _selectedFarmSpecialties;
+  set selectedFarmSpecialties(List<String> value) {
+    _selectedFarmSpecialties = value;
+  }
+
+  void addToSelectedFarmSpecialties(String value) {
+    selectedFarmSpecialties.add(value);
+  }
+
+  void removeFromSelectedFarmSpecialties(String value) {
+    selectedFarmSpecialties.remove(value);
+  }
+
+  void removeAtIndexFromSelectedFarmSpecialties(int index) {
+    selectedFarmSpecialties.removeAt(index);
+  }
+
+  void updateSelectedFarmSpecialtiesAtIndex(
+    int index,
+    String Function(String) updateFn,
+  ) {
+    selectedFarmSpecialties[index] = updateFn(_selectedFarmSpecialties[index]);
+  }
+
+  void insertAtIndexInSelectedFarmSpecialties(int index, String value) {
+    selectedFarmSpecialties.insert(index, value);
+  }
+
+  /// App state selectedFarmPractices
+  List<String> _selectedFarmPractices = [];
+  List<String> get selectedFarmPractices => _selectedFarmPractices;
+  set selectedFarmPractices(List<String> value) {
+    _selectedFarmPractices = value;
+  }
+
+  void addToSelectedFarmPractices(String value) {
+    selectedFarmPractices.add(value);
+  }
+
+  void removeFromSelectedFarmPractices(String value) {
+    selectedFarmPractices.remove(value);
+  }
+
+  void removeAtIndexFromSelectedFarmPractices(int index) {
+    selectedFarmPractices.removeAt(index);
+  }
+
+  void updateSelectedFarmPracticesAtIndex(
+    int index,
+    String Function(String) updateFn,
+  ) {
+    selectedFarmPractices[index] = updateFn(_selectedFarmPractices[index]);
+  }
+
+  void insertAtIndexInSelectedFarmPractices(int index, String value) {
+    selectedFarmPractices.insert(index, value);
   }
 
   final _productManager = StreamRequestManager<List<ProductRecord>>();

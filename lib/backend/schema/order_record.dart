@@ -3,31 +3,16 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 
 import '/backend/schema/util/firestore_util.dart';
+import '/backend/schema/util/schema_util.dart';
 
 import 'index.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 
-enum SettlementFormat { legacy, newFormat, malformed }
-
-int? _settlementMinorUnits(double value) {
-  if (!value.isFinite || value < 0) return null;
-  return (value * 100).round();
-}
-
 class OrderRecord extends FirestoreRecord {
-  bool _hasPersistedSettlementMarker = false;
-
   OrderRecord._(
     DocumentReference reference,
     Map<String, dynamic> data,
   ) : super(reference, data) {
-    _hasPersistedSettlementMarker = [
-      'settlement_version',
-      'settlement_outcome',
-      'refund_credit_applied_amount',
-      'net_balance_due_amount',
-      'remaining_refund_due_amount',
-    ].any(data.containsKey);
     _initializeFields();
   }
 
@@ -207,74 +192,6 @@ class OrderRecord extends FirestoreRecord {
   double get finalBalanceAmount => _finalBalanceAmount ?? 0.0;
   bool hasFinalBalanceAmount() => _finalBalanceAmount != null;
 
-  // Credit-offset settlement fields (server-owned).
-  double? _refundCreditAppliedAmount;
-  double get refundCreditAppliedAmount => _refundCreditAppliedAmount ?? 0.0;
-  bool hasRefundCreditAppliedAmount() => _refundCreditAppliedAmount != null;
-
-  double? _netBalanceDueAmount;
-  double get netBalanceDueAmount => _netBalanceDueAmount ?? 0.0;
-  bool hasNetBalanceDueAmount() => _netBalanceDueAmount != null;
-
-  double? _remainingRefundDueAmount;
-  double get remainingRefundDueAmount => _remainingRefundDueAmount ?? 0.0;
-  bool hasRemainingRefundDueAmount() => _remainingRefundDueAmount != null;
-
-  int? _settlementVersion;
-  int get settlementVersion => _settlementVersion ?? 0;
-  bool hasSettlementVersion() => _settlementVersion != null;
-
-  SettlementFormat get settlementFormat {
-    final fieldsPresent = _hasPersistedSettlementMarker ||
-        hasRefundCreditAppliedAmount() ||
-        hasNetBalanceDueAmount() ||
-        hasRemainingRefundDueAmount() ||
-        hasSettlementVersion();
-    if (!fieldsPresent) {
-      final grossBalance = hasFinalBalanceAmount()
-          ? _settlementMinorUnits(finalBalanceAmount)
-          : null;
-      final grossRefund =
-          hasRefundDueAmount() ? _settlementMinorUnits(refundDueAmount) : null;
-      return grossBalance != null && grossRefund != null
-          ? SettlementFormat.legacy
-          : SettlementFormat.malformed;
-    }
-    final complete = hasFinalBalanceAmount() &&
-        hasRefundDueAmount() &&
-        hasRefundCreditAppliedAmount() &&
-        hasNetBalanceDueAmount() &&
-        hasRemainingRefundDueAmount() &&
-        hasSettlementVersion();
-    final grossBalance = _settlementMinorUnits(finalBalanceAmount);
-    final grossRefund = _settlementMinorUnits(refundDueAmount);
-    final credit = _settlementMinorUnits(refundCreditAppliedAmount);
-    final net = _settlementMinorUnits(netBalanceDueAmount);
-    final residual = _settlementMinorUnits(remainingRefundDueAmount);
-    if (!complete || grossBalance == null || grossRefund == null || credit == null ||
-        net == null || residual == null || settlementVersion < 0 ||
-        credit != (grossBalance < grossRefund ? grossBalance : grossRefund) ||
-        net != grossBalance - credit || residual != grossRefund - credit ||
-        (net > 0 && residual > 0)) {
-      return SettlementFormat.malformed;
-    }
-    return SettlementFormat.newFormat;
-  }
-
-  bool hasCreditOffsetSettlement() => settlementFormat == SettlementFormat.newFormat;
-
-  double? settlementBalanceAmount() => switch (settlementFormat) {
-        SettlementFormat.legacy => hasFinalBalanceAmount() ? finalBalanceAmount : null,
-        SettlementFormat.newFormat => netBalanceDueAmount,
-        SettlementFormat.malformed => null,
-      };
-
-  double? settlementRefundAmount() => switch (settlementFormat) {
-        SettlementFormat.legacy => hasRefundDueAmount() ? refundDueAmount : null,
-        SettlementFormat.newFormat => remainingRefundDueAmount,
-        SettlementFormat.malformed => null,
-      };
-
   // "refund_due_amount" field.
   double? _refundDueAmount;
   double get refundDueAmount => _refundDueAmount ?? 0.0;
@@ -300,76 +217,15 @@ class OrderRecord extends FirestoreRecord {
   int get refundAttempt => _refundAttempt ?? 0;
   bool hasRefundAttempt() => _refundAttempt != null;
 
-  // "refund_attempts" field.
-  List<dynamic>? _refundAttempts;
-  List<dynamic> get refundAttempts => _refundAttempts ?? const [];
-  bool hasRefundAttempts() => _refundAttempts != null;
+  // "producer_visible" field.
+  bool? _producerVisible;
+  bool get producerVisible => _producerVisible ?? false;
+  bool hasProducerVisible() => _producerVisible != null;
 
-  // "refund_transfer_reversal_status" field.
-  String? _refundTransferReversalStatus;
-  String get refundTransferReversalStatus =>
-      _refundTransferReversalStatus ?? '';
-  bool hasRefundTransferReversalStatus() =>
-      _refundTransferReversalStatus != null;
-
-  // "refund_transfer_reversal_reason" field.
-  String? _refundTransferReversalReason;
-  String get refundTransferReversalReason =>
-      _refundTransferReversalReason ?? '';
-  bool hasRefundTransferReversalReason() =>
-      _refundTransferReversalReason != null;
-
-  // "refund_transfer_reversal_amount" field.
-  double? _refundTransferReversalAmount;
-  double get refundTransferReversalAmount =>
-      _refundTransferReversalAmount ?? 0.0;
-  bool hasRefundTransferReversalAmount() =>
-      _refundTransferReversalAmount != null;
-
-  // "refund_transfer_reversal_shortfall_amount" field.
-  double? _refundTransferReversalShortfallAmount;
-  double get refundTransferReversalShortfallAmount =>
-      _refundTransferReversalShortfallAmount ?? 0.0;
-  bool hasRefundTransferReversalShortfallAmount() =>
-      _refundTransferReversalShortfallAmount != null;
-
-  // "refund_transfer_reversal_partial" field.
-  bool? _refundTransferReversalPartial;
-  bool get refundTransferReversalPartial =>
-      _refundTransferReversalPartial ?? false;
-  bool hasRefundTransferReversalPartial() =>
-      _refundTransferReversalPartial != null;
-
-  // "reconciliationRequired" field.
-  bool? _reconciliationRequired;
-  bool get reconciliationRequired => _reconciliationRequired ?? false;
-  bool hasReconciliationRequired() => _reconciliationRequired != null;
-
-  // "reconciliation_issues" field.
-  Map<String, dynamic>? _reconciliationIssues;
-  Map<String, dynamic> get reconciliationIssues =>
-      _reconciliationIssues ?? const {};
-  bool hasReconciliationIssues() => _reconciliationIssues != null;
-
-  // "balance_paid_at" field.
-  DateTime? _balancePaidAt;
-  DateTime? get balancePaidAt => _balancePaidAt;
-  bool hasBalancePaidAt() => _balancePaidAt != null;
-
-  // "balance_payment_state" field.
-  String? _balancePaymentState;
-  String get balancePaymentState => _balancePaymentState ?? '';
-  bool hasBalancePaymentState() => _balancePaymentState != null;
-
-  // "balance_payment_intent_id" field.
-  String? _balancePaymentIntentId;
-  String get balancePaymentIntentId => _balancePaymentIntentId ?? '';
-  bool hasBalancePaymentIntentId() => _balancePaymentIntentId != null;
-
-  // "balance_payment_attempt" field.
-  int? _balancePaymentAttempt;
-  int get balancePaymentAttempt => _balancePaymentAttempt ?? 0;
-  bool hasBalancePaymentAttempt() => _balancePaymentAttempt != null;
+  // "checkout_state" field.
+  String? _checkoutState;
+  String get checkoutState => _checkoutState ?? '';
+  bool hasCheckoutState() => _checkoutState != null;
 
   void _initializeFields() {
     _totalAmmount = castToType<double>(snapshotData['total_ammount']);
@@ -417,42 +273,13 @@ class OrderRecord extends FirestoreRecord {
     _balancePaymentStatus = snapshotData['balance_payment_status'] as String?;
     _finalBalanceAmount =
         castToType<double>(snapshotData['final_balance_amount']);
-    _refundCreditAppliedAmount =
-        castToType<double>(snapshotData['refund_credit_applied_amount']);
-    _netBalanceDueAmount =
-        castToType<double>(snapshotData['net_balance_due_amount']);
-    _remainingRefundDueAmount =
-        castToType<double>(snapshotData['remaining_refund_due_amount']);
-    _settlementVersion = castToType<int>(snapshotData['settlement_version']);
     _refundDueAmount = castToType<double>(snapshotData['refund_due_amount']);
     _refundStatus = snapshotData['refund_status'] as String?;
     _refundAmount = castToType<double>(snapshotData['refund_amount']);
     _refundId = snapshotData['refund_id'] as String?;
     _refundAttempt = castToType<int>(snapshotData['refund_attempt']);
-    _refundAttempts = getDataList(snapshotData['refund_attempts']);
-    _refundTransferReversalStatus =
-        snapshotData['refund_transfer_reversal_status'] as String?;
-    _refundTransferReversalReason =
-        snapshotData['refund_transfer_reversal_reason'] as String?;
-    _refundTransferReversalAmount =
-        castToType<double>(snapshotData['refund_transfer_reversal_amount']);
-    _refundTransferReversalShortfallAmount = castToType<double>(
-        snapshotData['refund_transfer_reversal_shortfall_amount']);
-    _refundTransferReversalPartial =
-        snapshotData['refund_transfer_reversal_partial'] as bool?;
-    _reconciliationRequired =
-        snapshotData['reconciliationRequired'] as bool?;
-    _reconciliationIssues =
-        snapshotData['reconciliation_issues'] is Map
-            ? Map<String, dynamic>.from(
-                snapshotData['reconciliation_issues'] as Map)
-            : null;
-    _balancePaidAt = snapshotData['balance_paid_at'] as DateTime?;
-    _balancePaymentState = snapshotData['balance_payment_state'] as String?;
-    _balancePaymentIntentId =
-        snapshotData['balance_payment_intent_id'] as String?;
-    _balancePaymentAttempt =
-        castToType<int>(snapshotData['balance_payment_attempt']);
+    _producerVisible = snapshotData['producer_visible'] as bool?;
+    _checkoutState = snapshotData['checkout_state'] as String?;
   }
 
   static CollectionReference get collection =>
@@ -522,27 +349,13 @@ Map<String, dynamic> createOrderRecordData({
   bool? isVariableWeightOrder,
   String? balancePaymentStatus,
   double? finalBalanceAmount,
-  double? refundCreditAppliedAmount,
-  double? netBalanceDueAmount,
-  double? remainingRefundDueAmount,
-  int? settlementVersion,
   double? refundDueAmount,
   String? refundStatus,
   double? refundAmount,
   String? refundId,
   int? refundAttempt,
-  List<dynamic>? refundAttempts,
-  String? refundTransferReversalStatus,
-  String? refundTransferReversalReason,
-  double? refundTransferReversalAmount,
-  double? refundTransferReversalShortfallAmount,
-  bool? refundTransferReversalPartial,
-  bool? reconciliationRequired,
-  Map<String, dynamic>? reconciliationIssues,
-  DateTime? balancePaidAt,
-  String? balancePaymentState,
-  String? balancePaymentIntentId,
-  int? balancePaymentAttempt,
+  bool? producerVisible,
+  String? checkoutState,
 }) {
   final firestoreData = mapToFirestore(
     <String, dynamic>{
@@ -580,28 +393,13 @@ Map<String, dynamic> createOrderRecordData({
       'is_variable_weight_order': isVariableWeightOrder,
       'balance_payment_status': balancePaymentStatus,
       'final_balance_amount': finalBalanceAmount,
-      'refund_credit_applied_amount': refundCreditAppliedAmount,
-      'net_balance_due_amount': netBalanceDueAmount,
-      'remaining_refund_due_amount': remainingRefundDueAmount,
-      'settlement_version': settlementVersion,
       'refund_due_amount': refundDueAmount,
       'refund_status': refundStatus,
       'refund_amount': refundAmount,
       'refund_id': refundId,
       'refund_attempt': refundAttempt,
-      'refund_attempts': refundAttempts,
-      'refund_transfer_reversal_status': refundTransferReversalStatus,
-      'refund_transfer_reversal_reason': refundTransferReversalReason,
-      'refund_transfer_reversal_amount': refundTransferReversalAmount,
-      'refund_transfer_reversal_shortfall_amount':
-          refundTransferReversalShortfallAmount,
-      'refund_transfer_reversal_partial': refundTransferReversalPartial,
-      'reconciliationRequired': reconciliationRequired,
-      'reconciliation_issues': reconciliationIssues,
-      'balance_paid_at': balancePaidAt,
-      'balance_payment_state': balancePaymentState,
-      'balance_payment_intent_id': balancePaymentIntentId,
-      'balance_payment_attempt': balancePaymentAttempt,
+      'producer_visible': producerVisible,
+      'checkout_state': checkoutState,
     }.withoutNulls,
   );
 
@@ -621,7 +419,6 @@ class OrderRecordDocumentEquality implements Equality<OrderRecord> {
   @override
   bool equals(OrderRecord? e1, OrderRecord? e2) {
     const listEquality = ListEquality();
-    const deepEquality = DeepCollectionEquality();
     return e1?.totalAmmount == e2?.totalAmmount &&
         e1?.note == e2?.note &&
         e1?.voucherCode == e2?.voucherCode &&
@@ -657,33 +454,13 @@ class OrderRecordDocumentEquality implements Equality<OrderRecord> {
         e1?.isVariableWeightOrder == e2?.isVariableWeightOrder &&
         e1?.balancePaymentStatus == e2?.balancePaymentStatus &&
         e1?.finalBalanceAmount == e2?.finalBalanceAmount &&
-        e1?.refundCreditAppliedAmount == e2?.refundCreditAppliedAmount &&
-        e1?.netBalanceDueAmount == e2?.netBalanceDueAmount &&
-        e1?.remainingRefundDueAmount == e2?.remainingRefundDueAmount &&
-        e1?.settlementVersion == e2?.settlementVersion &&
         e1?.refundDueAmount == e2?.refundDueAmount &&
         e1?.refundStatus == e2?.refundStatus &&
         e1?.refundAmount == e2?.refundAmount &&
         e1?.refundId == e2?.refundId &&
         e1?.refundAttempt == e2?.refundAttempt &&
-        deepEquality.equals(e1?.refundAttempts, e2?.refundAttempts) &&
-        e1?.refundTransferReversalStatus ==
-            e2?.refundTransferReversalStatus &&
-        e1?.refundTransferReversalReason ==
-            e2?.refundTransferReversalReason &&
-        e1?.refundTransferReversalAmount ==
-            e2?.refundTransferReversalAmount &&
-        e1?.refundTransferReversalShortfallAmount ==
-            e2?.refundTransferReversalShortfallAmount &&
-        e1?.refundTransferReversalPartial ==
-            e2?.refundTransferReversalPartial &&
-        e1?.reconciliationRequired == e2?.reconciliationRequired &&
-        deepEquality.equals(
-            e1?.reconciliationIssues, e2?.reconciliationIssues) &&
-        e1?.balancePaidAt == e2?.balancePaidAt &&
-        e1?.balancePaymentState == e2?.balancePaymentState &&
-        e1?.balancePaymentIntentId == e2?.balancePaymentIntentId &&
-        e1?.balancePaymentAttempt == e2?.balancePaymentAttempt;
+        e1?.producerVisible == e2?.producerVisible &&
+        e1?.checkoutState == e2?.checkoutState;
   }
 
   @override
@@ -723,27 +500,13 @@ class OrderRecordDocumentEquality implements Equality<OrderRecord> {
         e?.isVariableWeightOrder,
         e?.balancePaymentStatus,
         e?.finalBalanceAmount,
-        e?.refundCreditAppliedAmount,
-        e?.netBalanceDueAmount,
-        e?.remainingRefundDueAmount,
-        e?.settlementVersion,
         e?.refundDueAmount,
         e?.refundStatus,
         e?.refundAmount,
         e?.refundId,
         e?.refundAttempt,
-        const DeepCollectionEquality().hash(e?.refundAttempts),
-        e?.refundTransferReversalStatus,
-        e?.refundTransferReversalReason,
-        e?.refundTransferReversalAmount,
-        e?.refundTransferReversalShortfallAmount,
-        e?.refundTransferReversalPartial,
-        e?.reconciliationRequired,
-        const DeepCollectionEquality().hash(e?.reconciliationIssues),
-        e?.balancePaidAt,
-        e?.balancePaymentState,
-        e?.balancePaymentIntentId,
-        e?.balancePaymentAttempt
+        e?.producerVisible,
+        e?.checkoutState
       ]);
 
   @override

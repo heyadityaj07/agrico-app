@@ -4,11 +4,13 @@ import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom actions
+import '/custom_code/actions/index.dart'; // Imports other custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+import 'index.dart'; // Imports other custom actions
 
 import 'dart:async';
 import 'dart:convert';
@@ -17,15 +19,9 @@ import 'dart:io';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:http/http.dart' as http;
 
-import 'dispatch_response_validation.dart';
-
-// Verified against the tracked Firebase configuration (`agricoo-b9c46`) and
-// the existing P3-02 custom-action convention. Cloud Functions use the
-// default `us-central1` region.
 const String _kFunctionBaseUrl =
     'https://us-central1-agricoo-b9c46.cloudfunctions.net';
-const String _kUpdateOrderFulfilmentStatusPath =
-    'updateOrderFulfilmentStatus';
+const String _kUpdateOrderFulfilmentStatusPath = 'updateOrderFulfilmentStatus';
 
 const Set<String> _kDispatchStatuses = {
   'Picked Up',
@@ -33,21 +29,41 @@ const Set<String> _kDispatchStatuses = {
   'Delivered',
 };
 
-/// P2-09: trusted producer dispatch transition.
+const String dispatchOutcomeChanged = 'changed';
+const String dispatchOutcomeAlreadyAtStatus = 'alreadyAtStatus';
+
+/// Validates the trusted `updateOrderFulfilmentStatus` HTTP 200 envelope.
+String? classifyDispatchSuccessResponse(
+  dynamic decodedBody, {
+  required String orderId,
+  required String expectedStatus,
+}) {
+  if (decodedBody is! Map) return null;
+  if (decodedBody['success'] != true) return null;
+  if (decodedBody['orderId'] != orderId) return null;
+  if (decodedBody['orderStatus'] != expectedStatus) return null;
+
+  final alreadyAtStatus = decodedBody['alreadyAtStatus'];
+  final changed = decodedBody['changed'];
+
+  if (alreadyAtStatus == true) {
+    return changed == false ? dispatchOutcomeAlreadyAtStatus : null;
+  }
+
+  if (changed == true) {
+    return alreadyAtStatus == false ? dispatchOutcomeChanged : null;
+  }
+
+  return null;
+}
+
+/// Updates order fulfilment status (Preparing -> Picked Up -> In Transit -> Delivered)
+/// via the trusted backend endpoint.
 ///
-/// Only the order ID and the existing dispatch status are sent. The backend
-/// verifies the Firebase ID token, resolves the order/farm producer, enforces
-/// the existing `Preparing -> Picked Up -> In Transit -> Delivered` lifecycle
-/// and the variable-weight balance/refund gate, then writes the status and its
-/// timestamp in one transaction. This action never writes Firestore and never
-/// computes settlement or payment state.
-///
-/// Repeated calls are idempotent server-side. The returned outcome lets the
-/// caller avoid duplicate customer notifications:
-///   `changed`         — the server applied the transition
-///   `alreadyAtStatus` — the order was already at the requested status
-///   `''`              — the request failed or the HTTP 200 body was ambiguous;
-///                       an error toast was shown and no notification is sent
+/// Returns:
+///   `'changed'`         — the server applied the transition
+///   `'alreadyAtStatus'` — the order was already at the requested status
+///   `''`              — the request failed; toast was shown, do not send push notification
 Future<String> updateOrderFulfilmentStatus(
   BuildContext context,
   String orderIdOrPath,
@@ -75,8 +91,7 @@ Future<String> updateOrderFulfilmentStatus(
 
     final response = await http
         .post(
-          Uri.parse(
-              '$_kFunctionBaseUrl/$_kUpdateOrderFulfilmentStatusPath'),
+          Uri.parse('$_kFunctionBaseUrl/$_kUpdateOrderFulfilmentStatusPath'),
           headers: {
             'Content-Type': 'application/json',
             'Authorization': 'Bearer $token',
@@ -97,9 +112,6 @@ Future<String> updateOrderFulfilmentStatus(
         expectedStatus: normalizedStatus,
       );
       if (outcome == null) {
-        // A 200 without the required success envelope is ambiguous: the
-        // transition may or may not have been applied. Never report success
-        // or trigger a customer notification from an unverified body.
         await _showDispatchError(context, 'dispatch_response_invalid');
         return '';
       }
@@ -178,8 +190,6 @@ Future<void> _showDispatchError(
           : 'The status could not be updated. No changes were made; please retry.';
       break;
     case 'dispatch_response_invalid':
-      // Ambiguous: the backend may have applied the transition even though the
-      // response could not be verified. Do not claim success or failure.
       message = isFrench
           ? 'La mise à jour du statut n’a pas pu être confirmée. Rouvrez la commande pour vérifier son statut avant de réessayer.'
           : 'The status update could not be confirmed. Reopen the order to check its current status before trying again.';
@@ -233,5 +243,5 @@ Future<void> _showDispatchError(
               : 'The order status could not be updated. Please retry.');
   }
 
-  await toast(context, message);
+  await toast(context, message, Colors.red);
 }

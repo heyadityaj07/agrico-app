@@ -1,10 +1,15 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
+import 'dart:ui';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'upload_model.dart';
 export 'upload_model.dart';
 
@@ -122,23 +127,23 @@ class _UploadWidgetState extends State<UploadWidget> {
                     }
                   }
 
-                  if (widget.upload == 'Farm license') {
-                    await widget.farm!.update(createFarmsRecordData(
+                  if (widget!.upload == 'Farm license') {
+                    await widget!.farm!.update(createFarmsRecordData(
                       farmLicense: createUploaddataStruct(
                         pdf: _model.uploadedFileUrl_uploadDataProductpdf,
                         clearUnsetFields: false,
                       ),
                     ));
                   } else {
-                    if (widget.upload == 'Organic certification') {
-                      await widget.farm!.update(createFarmsRecordData(
+                    if (widget!.upload == 'Organic certification') {
+                      await widget!.farm!.update(createFarmsRecordData(
                         organicCertific: createUploaddataStruct(
                           pdf: _model.uploadedFileUrl_uploadDataProductpdf,
                           clearUnsetFields: false,
                         ),
                       ));
                     } else {
-                      await widget.farm!.update(createFarmsRecordData(
+                      await widget!.farm!.update(createFarmsRecordData(
                         governmentId: createUploaddataStruct(
                           pdf: _model.uploadedFileUrl_uploadDataProductpdf,
                           clearUnsetFields: false,
@@ -160,10 +165,13 @@ class _UploadWidgetState extends State<UploadWidget> {
                       EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                   color: FlutterFlowTheme.of(context).primarytheme,
                   textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).titleSmallFamily,
                         color: FlutterFlowTheme.of(context).alternate,
                         letterSpacing: 0.0,
                         fontWeight: FontWeight.bold,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).titleSmallIsCustom,
                       ),
                   elevation: 0.0,
                   borderRadius: BorderRadius.circular(8.0),
@@ -220,23 +228,23 @@ class _UploadWidgetState extends State<UploadWidget> {
                     }
                   }
 
-                  if (widget.upload == 'Farm license') {
-                    await widget.farm!.update(createFarmsRecordData(
+                  if (widget!.upload == 'Farm license') {
+                    await widget!.farm!.update(createFarmsRecordData(
                       farmLicense: createUploaddataStruct(
                         image: _model.uploadedFileUrl_uploadDataImage,
                         clearUnsetFields: false,
                       ),
                     ));
                   } else {
-                    if (widget.upload == 'Organic certification') {
-                      await widget.farm!.update(createFarmsRecordData(
+                    if (widget!.upload == 'Organic certification') {
+                      await widget!.farm!.update(createFarmsRecordData(
                         organicCertific: createUploaddataStruct(
                           image: _model.uploadedFileUrl_uploadDataImage,
                           clearUnsetFields: false,
                         ),
                       ));
                     } else {
-                      await widget.farm!.update(createFarmsRecordData(
+                      await widget!.farm!.update(createFarmsRecordData(
                         governmentId: createUploaddataStruct(
                           image: _model.uploadedFileUrl_uploadDataImage,
                           clearUnsetFields: false,
@@ -258,10 +266,13 @@ class _UploadWidgetState extends State<UploadWidget> {
                       EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                   color: FlutterFlowTheme.of(context).primarytheme,
                   textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).titleSmallFamily,
                         color: FlutterFlowTheme.of(context).alternate,
                         letterSpacing: 0.0,
                         fontWeight: FontWeight.bold,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).titleSmallIsCustom,
                       ),
                   elevation: 0.0,
                   borderRadius: BorderRadius.circular(8.0),

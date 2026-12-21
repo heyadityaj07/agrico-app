@@ -1,8 +1,12 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import '/index.dart';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'flavors_plansave_model.dart';
 export 'flavors_plansave_model.dart';
 
@@ -66,8 +70,11 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                         '3prtsb3q' /* 🌿 Agricoo Delivery – Coming S... */,
                       ),
                       style: FlutterFlowTheme.of(context).bodyMedium.override(
-                            fontFamily: 'Satoshi',
+                            fontFamily:
+                                FlutterFlowTheme.of(context).bodyMediumFamily,
                             letterSpacing: 0.0,
+                            useGoogleFonts: !FlutterFlowTheme.of(context)
+                                .bodyMediumIsCustom,
                           ),
                     ),
                   ),
@@ -98,8 +105,11 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                     '136ole7a' /* We are preparing the launch of... */,
                   ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).bodyMediumFamily,
                         letterSpacing: 0.0,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                       ),
                 ),
               ),
@@ -108,9 +118,11 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                   '98t6cmxl' /* • Receiving multiple producers... */,
                 ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: 'Satoshi',
+                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                       fontSize: 12.0,
                       letterSpacing: 0.0,
+                      useGoogleFonts:
+                          !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                     ),
               ),
               Text(
@@ -118,9 +130,11 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                   '8ryk0had' /* • Simplified logistics */,
                 ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: 'Satoshi',
+                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                       fontSize: 12.0,
                       letterSpacing: 0.0,
+                      useGoogleFonts:
+                          !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                     ),
               ),
               Text(
@@ -128,9 +142,11 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                   '8ojz468w' /* • Extended selling areas */,
                 ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: 'Satoshi',
+                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                       fontSize: 12.0,
                       letterSpacing: 0.0,
+                      useGoogleFonts:
+                          !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                     ),
               ),
               Padding(
@@ -140,9 +156,12 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                     'ej61g9ri' /* • Optimized transport costs */,
                   ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).bodyMediumFamily,
                         fontSize: 12.0,
                         letterSpacing: 0.0,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                       ),
                 ),
               ),
@@ -157,8 +176,11 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                     'sbvuqqms' /* The service will be activated ... */,
                   ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).bodyMediumFamily,
                         letterSpacing: 0.0,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                       ),
                 ),
               ),
@@ -173,9 +195,12 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                     'kl2nanrg' /* 👉 Would you like to be notifi... */,
                   ),
                   style: FlutterFlowTheme.of(context).bodyMedium.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).bodyMediumFamily,
                         letterSpacing: 0.0,
                         fontWeight: FontWeight.w600,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                       ),
                 ),
               ),
@@ -185,7 +210,7 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                     HarvestdeliverysettingWidget.routeName,
                     queryParameters: {
                       'farmRef': serializeParam(
-                        widget.farmRef,
+                        widget!.farmRef,
                         ParamType.DocumentReference,
                       ),
                     }.withoutNulls,
@@ -204,10 +229,13 @@ class _FlavorsPlansaveWidgetState extends State<FlavorsPlansaveWidget> {
                       EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                   color: FlutterFlowTheme.of(context).primarytheme,
                   textStyle: FlutterFlowTheme.of(context).titleSmall.override(
-                        fontFamily: 'Satoshi',
+                        fontFamily:
+                            FlutterFlowTheme.of(context).titleSmallFamily,
                         color: FlutterFlowTheme.of(context).alternate,
                         letterSpacing: 0.0,
                         fontWeight: FontWeight.bold,
+                        useGoogleFonts:
+                            !FlutterFlowTheme.of(context).titleSmallIsCustom,
                       ),
                   elevation: 0.0,
                   borderRadius: BorderRadius.circular(8.0),

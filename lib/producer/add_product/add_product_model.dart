@@ -1,9 +1,31 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/firebase_storage/storage.dart';
+import '/backend/schema/structs/index.dart';
 import '/components/caculation_card_widget.dart';
+import '/components/data_load_widget.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
+import '/flutter_flow/flutter_flow_icon_button.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/upload_data.dart';
+import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
+import '/flutter_flow/custom_functions.dart' as functions;
 import 'add_product_widget.dart' show AddProductWidget;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import 'package:collection/collection.dart';
+import 'package:easy_debounce/easy_debounce.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class AddProductModel extends FlutterFlowModel<AddProductWidget> {
   ///  Local state fields for this component.
@@ -65,7 +87,7 @@ class AddProductModel extends FlutterFlowModel<AddProductWidget> {
   String? _textController1Validator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return FFLocalizations.of(context).getText(
-        'cehjqqq5' /* Enter Label is required */,
+        'cehjqqq5' /* Enter a product name */,
       );
     }
 
@@ -79,7 +101,7 @@ class AddProductModel extends FlutterFlowModel<AddProductWidget> {
   String? _textController2Validator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return FFLocalizations.of(context).getText(
-        '661q93op' /* Enter Full Name is required */,
+        '661q93op' /* Enter a product description */,
       );
     }
 
@@ -93,7 +115,7 @@ class AddProductModel extends FlutterFlowModel<AddProductWidget> {
   String? _textController3Validator(BuildContext context, String? val) {
     if (val == null || val.isEmpty) {
       return FFLocalizations.of(context).getText(
-        '58l206o6' /* Enter Street Address is requir... */,
+        '58l206o6' /* Enter stock quantity */,
       );
     }
 
@@ -154,6 +176,8 @@ class AddProductModel extends FlutterFlowModel<AddProductWidget> {
       FFUploadedFile(bytes: Uint8List.fromList([]), originalFilename: '');
   String uploadedFileUrl_uploadDataHarvest = '';
 
+  // Model for dataLoad.
+  late DataLoadModel dataLoadModel;
   // Stores action output result for [Firestore Query - Query a collection] action in Button widget.
   FarmsRecord? farm;
 
@@ -167,6 +191,7 @@ class AddProductModel extends FlutterFlowModel<AddProductWidget> {
     caculationCardModel2 = createModel(context, () => CaculationCardModel());
     caculationCardModel3 = createModel(context, () => CaculationCardModel());
     caculationCardModel4 = createModel(context, () => CaculationCardModel());
+    dataLoadModel = createModel(context, () => DataLoadModel());
   }
 
   @override
@@ -199,5 +224,6 @@ class AddProductModel extends FlutterFlowModel<AddProductWidget> {
     caculationCardModel2.dispose();
     caculationCardModel3.dispose();
     caculationCardModel4.dispose();
+    dataLoadModel.dispose();
   }
 }

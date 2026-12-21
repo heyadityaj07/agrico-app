@@ -1,14 +1,22 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:page_transition/page_transition.dart';
 import 'package:provider/provider.dart';
 import '/backend/backend.dart';
+import '/backend/schema/structs/index.dart';
 
 import '/auth/base_auth_user_provider.dart';
 
 import '/backend/push_notifications/push_notifications_handler.dart'
     show PushNotificationsHandler;
+import '/main.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
+import '/flutter_flow/lat_lng.dart';
+import '/flutter_flow/place.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import 'serialization_util.dart';
 
 import '/index.dart';
 
@@ -143,11 +151,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
               collectionNamePath: ['product'],
             ),
           ),
-        ),
-        FFRoute(
-          name: MapsPageWidget.routeName,
-          path: MapsPageWidget.routePath,
-          builder: (context, params) => MapsPageWidget(),
         ),
         FFRoute(
           name: FarmProfileWidget.routeName,
@@ -491,29 +494,6 @@ GoRouter createRouter(AppStateNotifier appStateNotifier) => GoRouter(
           ),
         ),
         FFRoute(
-          name: SelectOptionCopyWidget.routeName,
-          path: SelectOptionCopyWidget.routePath,
-          builder: (context, params) => SelectOptionCopyWidget(),
-        ),
-        FFRoute(
-          name: CheckoutCopyWidget.routeName,
-          path: CheckoutCopyWidget.routePath,
-          builder: (context, params) => CheckoutCopyWidget(
-            vouchercode: params.getParam(
-              'vouchercode',
-              ParamType.String,
-            ),
-            note: params.getParam(
-              'note',
-              ParamType.String,
-            ),
-            tip: params.getParam(
-              'tip',
-              ParamType.double,
-            ),
-          ),
-        ),
-        FFRoute(
           name: ProducerTermWidget.routeName,
           path: ProducerTermWidget.routePath,
           builder: (context, params) => ProducerTermWidget(),
@@ -717,10 +697,10 @@ class FFRoute {
               : builder(context, ffParams);
           final child = appStateNotifier.loading
               ? Container(
-                  color: Color(0xFFF3EEDD),
+                  color: FlutterFlowTheme.of(context).secondaryBackground,
                   child: Image.asset(
-                    'assets/images/271AB6CA-9646-4315-9BF1-9E5A6E351536.PNG',
-                    fit: BoxFit.contain,
+                    'assets/images/Agricou512.png',
+                    fit: BoxFit.fitWidth,
                   ),
                 )
               : PushNotificationsHandler(child: page);

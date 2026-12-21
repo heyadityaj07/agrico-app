@@ -1,11 +1,15 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/api_requests/api_calls.dart';
 import '/backend/backend.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'selectlocationcomponentedit_model.dart';
 export 'selectlocationcomponentedit_model.dart';
@@ -40,7 +44,7 @@ class _SelectlocationcomponenteditWidgetState
 
     // On component load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      _model.farm = await FarmsRecord.getDocumentOnce(widget.farmRef!);
+      _model.farm = await FarmsRecord.getDocumentOnce(widget!.farmRef!);
       FFAppState().Selectedlocation = _model.farm?.farmLocation;
       safeSetState(() {});
     });
@@ -78,12 +82,12 @@ class _SelectlocationcomponenteditWidgetState
               width: double.infinity,
               height: double.infinity,
               onConfirm: (address) async {
-                await widget.farmRef!.update(createFarmsRecordData(
+                await widget!.farmRef!.update(createFarmsRecordData(
                   farmLocation: FFAppState().Selectedlocation,
                   farmAddress: address,
                 ));
                 _model.farmcheck =
-                    await FarmsRecord.getDocumentOnce(widget.farmRef!);
+                    await FarmsRecord.getDocumentOnce(widget!.farmRef!);
                 if (_model.farmcheck?.agricooDelivery == true) {
                   _model.farmaddress = await actions.getAddressFromLatLng(
                     FFAppState().Selectedlocation!,
@@ -96,11 +100,11 @@ class _SelectlocationcomponenteditWidgetState
                     if (ValidateAccessCall.issupported(
                       (_model.success?.jsonBody ?? ''),
                     )!) {
-                      await widget.farmRef!.update(createFarmsRecordData(
+                      await widget!.farmRef!.update(createFarmsRecordData(
                         agricooDelivery: true,
                       ));
                     } else {
-                      await widget.farmRef!.update(createFarmsRecordData(
+                      await widget!.farmRef!.update(createFarmsRecordData(
                         agricooDelivery: false,
                       ));
                       ScaffoldMessenger.of(context).showSnackBar(

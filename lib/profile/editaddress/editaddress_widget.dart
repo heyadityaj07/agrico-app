@@ -1,15 +1,19 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/backend/checkout/checkout_v1_client.dart';
+import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:async';
+import 'dart:ui';
 import '/custom_code/actions/index.dart' as actions;
 import '/custom_code/widgets/index.dart' as custom_widgets;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_keyboard_visibility/flutter_keyboard_visibility.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import 'editaddress_model.dart';
 export 'editaddress_model.dart';
@@ -18,11 +22,9 @@ class EditaddressWidget extends StatefulWidget {
   const EditaddressWidget({
     super.key,
     required this.editaddressdata,
-    required this.editaddressindex,
   });
 
   final DeliveryAdressStruct? editaddressdata;
-  final int editaddressindex;
 
   @override
   State<EditaddressWidget> createState() => _EditaddressWidgetState();
@@ -49,16 +51,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       safeSetState(() {
         _model.postalcodeTextController?.text =
-            widget.editaddressdata!.postalCode;
+            widget!.editaddressdata!.postalCode;
       });
       safeSetState(() {
         _model.apartmenttextfieldTextController?.text =
-            widget.editaddressdata!.streetAdress;
+            widget!.editaddressdata!.streetAdress;
       });
-      _model.address = widget.editaddressdata?.streetAdress;
-      _model.city = widget.editaddressdata?.city;
-      _model.state = widget.editaddressdata?.state;
-      _model.location = widget.editaddressdata?.location;
+      _model.address = widget!.editaddressdata?.streetAdress;
+      _model.city = widget!.editaddressdata?.city;
+      _model.state = widget!.editaddressdata?.state;
+      _model.location = widget!.editaddressdata?.location;
       safeSetState(() {});
     });
 
@@ -72,11 +74,11 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
     }
 
     _model.textController1 ??=
-        TextEditingController(text: widget.editaddressdata?.label);
+        TextEditingController(text: widget!.editaddressdata?.label);
     _model.textFieldFocusNode1 ??= FocusNode();
 
     _model.textController2 ??=
-        TextEditingController(text: widget.editaddressdata?.fullName);
+        TextEditingController(text: widget!.editaddressdata?.fullName);
     _model.textFieldFocusNode2 ??= FocusNode();
 
     _model.apartmenttextfieldTextController ??= TextEditingController();
@@ -86,7 +88,7 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
     _model.postalcodeFocusNode ??= FocusNode();
 
     _model.textController5 ??=
-        TextEditingController(text: widget.editaddressdata?.instruction);
+        TextEditingController(text: widget!.editaddressdata?.instruction);
     _model.textFieldFocusNode3 ??= FocusNode();
   }
 
@@ -153,12 +155,17 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             fontSize: 18.0,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.w500,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                     FlutterFlowIconButton(
@@ -195,11 +202,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -213,23 +225,23 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         onreturnvalue: (value) async {
                                           _model.valuelocation = value;
                                           _model.address = value!.address;
-                                          _model.city = value.city;
-                                          _model.state = value.state;
-                                          _model.location = value.latLng;
+                                          _model.city = value!.city;
+                                          _model.state = value!.state;
+                                          _model.location = value!.latLng;
                                           safeSetState(() {});
                                           safeSetState(() {
                                             _model.postalcodeTextController
-                                                ?.text = value.zipCode;
+                                                ?.text = value!.zipCode;
                                           });
                                           safeSetState(() {
                                             _model
                                                 .apartmenttextfieldTextController
-                                                ?.text = '${value.address}';
+                                                ?.text = '${value!.address}';
                                           });
                                           safeSetState(() {
                                             _model
                                                 .apartmenttextfieldTextController
-                                                ?.text = value.address;
+                                                ?.text = value!.address;
                                           });
                                         },
                                       ),
@@ -274,13 +286,20 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                           context)
                                                       .bodyMedium
                                                       .override(
-                                                        fontFamily: 'Satoshi',
+                                                        fontFamily:
+                                                            FlutterFlowTheme.of(
+                                                                    context)
+                                                                .bodyMediumFamily,
                                                         color:
                                                             FlutterFlowTheme.of(
                                                                     context)
                                                                 .primarytheme,
                                                         fontSize: 12.0,
                                                         letterSpacing: 0.0,
+                                                        useGoogleFonts:
+                                                            !FlutterFlowTheme
+                                                                    .of(context)
+                                                                .bodyMediumIsCustom,
                                                       ),
                                                 ),
                                               ),
@@ -307,11 +326,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -325,13 +349,19 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         obscureText: false,
                                         decoration: InputDecoration(
                                           isDense: true,
-                                          labelStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .override(
-                                                    fontFamily: 'Satoshi',
-                                                    letterSpacing: 0.0,
-                                                  ),
+                                          labelStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .labelMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
+                                              ),
                                           hintText: FFLocalizations.of(context)
                                               .getText(
                                             'hpzxy6so' /* Enter Label */,
@@ -340,11 +370,17 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                   context)
                                               .labelMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .textsecondary,
                                                 letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
                                               ),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
@@ -393,11 +429,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                         cursorColor:
                                             FlutterFlowTheme.of(context)
@@ -427,11 +468,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -445,13 +491,19 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         obscureText: false,
                                         decoration: InputDecoration(
                                           isDense: true,
-                                          labelStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .override(
-                                                    fontFamily: 'Satoshi',
-                                                    letterSpacing: 0.0,
-                                                  ),
+                                          labelStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .labelMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
+                                              ),
                                           hintText: FFLocalizations.of(context)
                                               .getText(
                                             '0dqqs09e' /* Enter Full Name */,
@@ -460,11 +512,17 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                   context)
                                               .labelMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .textsecondary,
                                                 letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
                                               ),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
@@ -513,11 +571,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                         cursorColor:
                                             FlutterFlowTheme.of(context)
@@ -547,11 +610,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -567,13 +635,19 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         obscureText: false,
                                         decoration: InputDecoration(
                                           isDense: true,
-                                          labelStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .override(
-                                                    fontFamily: 'Satoshi',
-                                                    letterSpacing: 0.0,
-                                                  ),
+                                          labelStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .labelMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
+                                              ),
                                           hintText: FFLocalizations.of(context)
                                               .getText(
                                             'onpxs8y0' /* Enter apartment, floor, or lan... */,
@@ -582,11 +656,17 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                   context)
                                               .labelMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .textsecondary,
                                                 letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
                                               ),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
@@ -635,11 +715,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                         cursorColor:
                                             FlutterFlowTheme.of(context)
@@ -669,11 +754,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -688,13 +778,19 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         obscureText: false,
                                         decoration: InputDecoration(
                                           isDense: true,
-                                          labelStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .override(
-                                                    fontFamily: 'Satoshi',
-                                                    letterSpacing: 0.0,
-                                                  ),
+                                          labelStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .labelMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
+                                              ),
                                           hintText: FFLocalizations.of(context)
                                               .getText(
                                             'j2ycw46k' /* Enter postal code */,
@@ -703,11 +799,17 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                   context)
                                               .labelMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .textsecondary,
                                                 letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
                                               ),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
@@ -756,11 +858,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                         maxLines: null,
                                         minLines: 1,
@@ -798,11 +905,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -812,10 +924,6 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                       child: custom_widgets.CountryPhonePicker(
                                         width: double.infinity,
                                         height: 40.0,
-                                        initialCountryCode:
-                                            FFLocalizations.of(context).getText(
-                                          'h0oq0h51' /* in */,
-                                        ),
                                         initialPhoneNumber:
                                             FFAppState().phonnumber,
                                         onPhoneChanged: (phoneNumber) async {
@@ -842,11 +950,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                     ),
@@ -860,13 +973,19 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         obscureText: false,
                                         decoration: InputDecoration(
                                           isDense: true,
-                                          labelStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .labelMedium
-                                                  .override(
-                                                    fontFamily: 'Satoshi',
-                                                    letterSpacing: 0.0,
-                                                  ),
+                                          labelStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .labelMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
+                                              ),
                                           hintText: FFLocalizations.of(context)
                                               .getText(
                                             '39gwhgs4' /* Enter Instructions (optional) */,
@@ -875,11 +994,17 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                   context)
                                               .labelMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .textsecondary,
                                                 letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
                                               ),
                                           enabledBorder: OutlineInputBorder(
                                             borderSide: BorderSide(
@@ -928,11 +1053,16 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                         cursorColor:
                                             FlutterFlowTheme.of(context)
@@ -980,12 +1110,18 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                   context)
                                               .titleSmall
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleSmallFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .alternate,
                                                 letterSpacing: 0.0,
                                                 fontWeight: FontWeight.bold,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .titleSmallIsCustom,
                                               ),
                                           elevation: 0.0,
                                           borderSide: BorderSide(
@@ -1006,13 +1142,18 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                   .validate()) {
                                             return;
                                           }
-                                          if (FFAppState().phonnumber != '') {
+                                          if (FFAppState().phonnumber != null &&
+                                              FFAppState().phonnumber != '') {
                                             if (!(_model.postalcodeTextController
+                                                        .text !=
+                                                    null &&
+                                                _model.postalcodeTextController
                                                         .text !=
                                                     '')) {
                                               await actions.toast(
                                                 context,
                                                 'Enter Postal Code',
+                                                Colors.red,
                                               );
                                               return;
                                             }
@@ -1026,70 +1167,68 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                 frText:
                                                     'Veuillez saisir un numéro de téléphone valide.',
                                               ),
+                                              Colors.red,
                                             );
                                             return;
                                           }
 
-                                          final replacement =
-                                              DeliveryAdressStruct(
-                                            label: _model.textController1.text,
-                                            fullName:
-                                                _model.textController2.text,
-                                            streetAdress: _model
-                                                .apartmenttextfieldTextController
-                                                .text,
-                                            city: _model.city,
-                                            phoneNo: FFAppState().phonnumber,
-                                            instruction:
-                                                _model.textController5.text,
-                                            cratedAt: getCurrentTimestamp,
-                                            state: _model.state,
-                                            postalCode: _model
-                                                .postalcodeTextController.text,
-                                            location: _model.location,
-                                          );
-                                          final result = await FirebaseFirestore
-                                              .instance
-                                              .runTransaction<
-                                                  DeliveryAddressMutationResult>(
-                                            (transaction) async {
-                                              final snapshot =
-                                                  await transaction.get(
-                                                currentUserReference!,
-                                              );
-                                              if (!snapshot.exists) {
-                                                return DeliveryAddressMutationResult
-                                                    .userMissing;
-                                              }
-                                              final latestUser =
-                                                  UsersRecord.fromSnapshot(
-                                                snapshot,
-                                              );
-                                              return applyEditDeliveryAddress(
-                                                user: latestUser,
-                                                index:
-                                                    widget.editaddressindex,
-                                                expected:
-                                                    widget.editaddressdata,
-                                                replacement: replacement,
-                                                write: (data) =>
-                                                    transaction.update(
-                                                  currentUserReference!,
-                                                  data,
-                                                ),
-                                              );
-                                            },
-                                          );
-                                          if (result !=
-                                              DeliveryAddressMutationResult
-                                                  .updated) {
-                                            await actions.toast(
-                                              context,
-                                              'This address changed. Please refresh the list and try again.',
-                                            );
-                                            Navigator.pop(context);
-                                            return;
-                                          }
+                                          await currentUserReference!.update({
+                                            ...mapToFirestore(
+                                              {
+                                                'delivery_Addresses':
+                                                    FieldValue.arrayRemove([
+                                                  getDeliveryAdressFirestoreData(
+                                                    updateDeliveryAdressStruct(
+                                                      widget!.editaddressdata,
+                                                      clearUnsetFields: false,
+                                                    ),
+                                                    true,
+                                                  )
+                                                ]),
+                                              },
+                                            ),
+                                          });
+
+                                          await currentUserReference!.update({
+                                            ...mapToFirestore(
+                                              {
+                                                'delivery_Addresses':
+                                                    FieldValue.arrayUnion([
+                                                  getDeliveryAdressFirestoreData(
+                                                    updateDeliveryAdressStruct(
+                                                      DeliveryAdressStruct(
+                                                        label: _model
+                                                            .textController1
+                                                            .text,
+                                                        fullName: _model
+                                                            .textController2
+                                                            .text,
+                                                        streetAdress: _model
+                                                            .apartmenttextfieldTextController
+                                                            .text,
+                                                        city: _model.city,
+                                                        phoneNo: FFAppState()
+                                                            .phonnumber,
+                                                        instruction: _model
+                                                            .textController5
+                                                            .text,
+                                                        cratedAt:
+                                                            getCurrentTimestamp,
+                                                        state: _model.state,
+                                                        postalCode: _model
+                                                            .postalcodeTextController
+                                                            .text,
+                                                        location:
+                                                            _model.location,
+                                                      ),
+                                                      clearUnsetFields: false,
+                                                    ),
+                                                    true,
+                                                  )
+                                                ]),
+                                              },
+                                            ),
+                                          });
                                           Navigator.pop(context);
                                         },
                                         text:
@@ -1110,12 +1249,18 @@ class _EditaddressWidgetState extends State<EditaddressWidget> {
                                                   context)
                                               .titleSmall
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .titleSmallFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .alternate,
                                                 letterSpacing: 0.0,
                                                 fontWeight: FontWeight.bold,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .titleSmallIsCustom,
                                               ),
                                           elevation: 0.0,
                                           borderRadius:

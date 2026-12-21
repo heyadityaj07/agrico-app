@@ -1,6 +1,12 @@
 import 'dart:convert';
+import 'dart:typed_data';
+import '../schema/structs/index.dart';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart' show Color, DateTimeRange;
+// Redundant when the data-type schema export already re-exports it.
+// ignore: unnecessary_import
+import 'package:from_css_color/from_css_color.dart';
 
 import '/flutter_flow/flutter_flow_util.dart';
 import 'api_manager.dart';
@@ -472,7 +478,7 @@ class CreateFarmCheckoutSessionAPICall {
     String? customerId = '',
     String? successUrl = '',
     String? cancelUrl = '',
-    dynamic vendorsJson,
+    dynamic? vendorsJson,
     String? orderId = '',
   }) async {
     final vendors = _serializeJson(vendorsJson, true);
@@ -559,7 +565,7 @@ class PriceApiCall {
     );
   }
 
-  static dynamic currency(dynamic response) => getJsonField(
+  static dynamic? currency(dynamic response) => getJsonField(
         response,
         r'''$.currency_options''',
       );
@@ -652,16 +658,12 @@ class GetDeliveryQuoteCall {
     String? dropoffAddress = '',
     String? orderId = '',
   }) async {
-    // P4-04 T5 F2: the dispatch quote must be associated with the order so the
-    // backend can persist it and validate it during delivery creation. The
-    // checkout display quote intentionally omits `orderId` (display-only).
-    final quoteFields = <String>[
-      '"pickup_address": ${pickupAddress == null ? 'null' : '"${escapeStringForJson(pickupAddress)}"'}',
-      '"dropoff_address": ${dropoffAddress == null ? 'null' : '"${escapeStringForJson(dropoffAddress)}"'}',
-      if (orderId != null && orderId.trim().isNotEmpty)
-        '"orderId": "${escapeStringForJson(orderId.trim())}"',
-    ];
-    final ffApiRequestBody = '{\n  ${quoteFields.join(',\n  ')}\n}';
+    final ffApiRequestBody = '''
+{
+  "pickup_address": ${pickupAddress == null ? 'null' : '"${escapeStringForJson(pickupAddress)}"'},
+  "dropoff_address": ${dropoffAddress == null ? 'null' : '"${escapeStringForJson(dropoffAddress)}"'},
+  "orderId": ${orderId == null ? 'null' : '"${escapeStringForJson(orderId)}"'}
+}''';
     return ApiManager.instance.makeApiCall(
       callName: 'getDeliveryQuote',
       apiUrl:
@@ -690,7 +692,6 @@ class GetDeliveryQuoteCall {
         response,
         r'''$.quote.id''',
       ));
-  static String? quoteId(dynamic response) => id(response);
   static int? fee(dynamic response) => castToType<int>(getJsonField(
         response,
         r'''$.quote.fee''',
@@ -709,7 +710,7 @@ class CreateDeliveryCall {
     String? pickupPhoneNumber = '',
     String? dropoffName = '',
     String? dropoffPhoneNumber = '',
-    dynamic manifestItemsJson,
+    dynamic? manifestItemsJson,
   }) async {
     final manifestItems = _serializeJson(manifestItemsJson, true);
     final ffApiRequestBody = '''
@@ -771,16 +772,12 @@ class CreateDeliveryCopyCall {
     String? pickupPhoneNumber = '',
     String? dropoffName = '',
     String? dropoffPhoneNumber = '',
-    dynamic manifestItemsJson,
+    dynamic? manifestItemsJson,
     String? orderId = '',
     String? quoteId = '',
-    String? idToken = '',
+    String? token = '',
   }) async {
     final manifestItems = _serializeJson(manifestItemsJson, true);
-    // P4-04 T5 F3/F4: `quote_id` is mandatory for order-associated creation.
-    // The legacy `test_specifications` block has been removed from the
-    // production request; robo-courier sandbox mode must use a separate
-    // test-only request, never this production body.
     final ffApiRequestBody = '''
 {
   "pickup_address": ${pickupAddress == null ? 'null' : '"${escapeStringForJson(pickupAddress)}"'},
@@ -790,8 +787,8 @@ class CreateDeliveryCopyCall {
   "dropoff_name": ${dropoffName == null ? 'null' : '"${escapeStringForJson(dropoffName)}"'},
   "dropoff_phone_number": ${dropoffPhoneNumber == null ? 'null' : '"${escapeStringForJson(dropoffPhoneNumber)}"'},
   "manifest_items": ${manifestItems},
-  "quote_id": ${quoteId == null ? 'null' : '"${escapeStringForJson(quoteId)}"'},
-  "manifest_reference": ${orderId == null ? 'null' : '"${escapeStringForJson(orderId)}"'}
+  "manifest_reference": ${orderId == null ? 'null' : '"${escapeStringForJson(orderId)}"'},
+  "quote_id": ${quoteId == null ? 'null' : '"${escapeStringForJson(quoteId)}"'}
 }''';
     return ApiManager.instance.makeApiCall(
       callName: 'createDelivery Copy',
@@ -800,8 +797,7 @@ class CreateDeliveryCopyCall {
       callType: ApiCallType.POST,
       headers: {
         'Content-Type': 'application/json',
-        if (idToken != null && idToken.isNotEmpty)
-          'Authorization': 'Bearer $idToken',
+        'Authorization': 'Bearer ${token}',
       },
       params: {},
       body: ffApiRequestBody,
@@ -815,15 +811,6 @@ class CreateDeliveryCopyCall {
     );
   }
 
-  static bool? success(dynamic response) => castToType<bool>(getJsonField(
-        response,
-        r'''$.success''',
-      ));
-  static bool? alreadyCreated(dynamic response) =>
-      castToType<bool>(getJsonField(
-        response,
-        r'''$.alreadyCreated''',
-      ));
   static String? uberDeliveryId(dynamic response) =>
       castToType<String>(getJsonField(
         response,
@@ -842,10 +829,6 @@ class CreateDeliveryCopyCall {
   static String? error(dynamic response) => castToType<String>(getJsonField(
         response,
         r'''$.error''',
-      ));
-  static String? code(dynamic response) => castToType<String>(getJsonField(
-        response,
-        r'''$.code''',
       ));
 }
 
@@ -868,6 +851,31 @@ class ApiPagingParams {
 String _toEncodable(dynamic item) {
   if (item is DocumentReference) {
     return item.path;
+  }
+  if (item is DateTime) {
+    return item.toIso8601String();
+  }
+  if (item is Color) {
+    return item.toCssString();
+  }
+  if (item is LatLng) {
+    return item.serialize();
+  }
+  if (item is DateTimeRange) {
+    String millis(DateTime d) =>
+        '${d.isUtc ? 'u' : 'l'}${d.millisecondsSinceEpoch}';
+    return '${millis(item.start)}|${millis(item.end)}';
+  }
+  if (item is FFPlace) {
+    return jsonEncode({
+      'latLng': item.latLng.serialize(),
+      'name': item.name,
+      'address': item.address,
+      'city': item.city,
+      'state': item.state,
+      'country': item.country,
+      'zipCode': item.zipCode,
+    });
   }
   return item;
 }

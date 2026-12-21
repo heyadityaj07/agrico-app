@@ -4,11 +4,13 @@ import '/backend/schema/structs/index.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
-import 'index.dart'; // Imports other custom actions
+import '/custom_code/actions/index.dart'; // Imports other custom actions
 import '/flutter_flow/custom_functions.dart'; // Imports custom functions
 import 'package:flutter/material.dart' hide RepeatMode;
 // Begin custom action code
 // DO NOT REMOVE OR MODIFY THE CODE ABOVE!
+
+import 'index.dart'; // Imports other custom actions
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 
@@ -19,7 +21,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 /// fails closed with `409 quote_context_mismatch`. This intentionally mirrors
 /// the backend fallback order (order fields → farm/customer records) and does
 /// not invent a new address source.
-Future<Map<String, String>> resolveUberDispatchContext(
+Future<dynamic> resolveUberDispatchContext(
   String orderIdOrPath,
 ) async {
   final orderId = _documentId(orderIdOrPath);
@@ -113,11 +115,13 @@ Future<Map<String, dynamic>?> _readReference(dynamic value) async {
 Map<String, dynamic>? _customerDefaultDelivery(
   Map<String, dynamic> customer,
 ) {
-  final rawList = customer['deliveryAddresses'] ?? customer['delivery_addresses'];
+  final rawList =
+      customer['deliveryAddresses'] ?? customer['delivery_addresses'];
   if (rawList is! List || rawList.isEmpty) return null;
 
-  final rawIndex =
-      customer['default_adress'] ?? customer['defaultAddress'] ?? customer['default_address'];
+  final rawIndex = customer['default_adress'] ??
+      customer['defaultAddress'] ??
+      customer['default_address'];
   final index = rawIndex is int ? rawIndex : 0;
   final selected =
       index >= 0 && index < rawList.length ? rawList[index] : rawList.first;

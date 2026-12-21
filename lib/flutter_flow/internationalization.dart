@@ -146,7 +146,7 @@ bool _isSupportedLocale(Locale locale) {
 final kTranslationsMap = <Map<String, Map<String, String>>>[
   // HomePage
   {
-    'ai7ralmk': {
+    'gra8kxai': {
       'en': 'Search by name, product, or location',
       'fr': 'Recherche par nom, produit ou lieu',
     },
@@ -155,14 +155,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Meilleurs produits',
     },
     'j7kg3yv5': {
-      'en': 'See all',
-      'fr': 'Voir tout',
-    },
-    'g86cwtgu': {
-      'en': 'Along your route',
-      'fr': 'Le long de votre itinéraire',
-    },
-    '44rmwyod': {
       'en': 'See all',
       'fr': 'Voir tout',
     },
@@ -201,10 +193,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // splashpage
   {
-    'xgg3k977': {
-      'en': 'Agricoo',
-      'fr': 'Agricoo',
-    },
     'd6tq0uto': {
       'en': 'Home',
       'fr': 'Accueil',
@@ -546,9 +534,37 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr':
           'Découvrez les produits locaux et achetez directement auprès des producteurs',
     },
+    't4tb3rde': {
+      'en': 'I agree to the ',
+      'fr': 'J\'accepte',
+    },
+    '063xwoc0': {
+      'en': 'Terms of Service',
+      'fr': 'Conditions d\'utilisation',
+    },
+    'puv72s5a': {
+      'en': ' and acknowledge the ',
+      'fr': 'et reconnaître le',
+    },
+    'bbf7yj8l': {
+      'en': 'Privacy Policy',
+      'fr': 'politique de confidentialité',
+    },
+    'dxf4hz0k': {
+      'en': 'I agree to the Producer ',
+      'fr': 'J\'accepte la proposition du producteur',
+    },
+    'td2dg0cf': {
+      'en': 'Terms & Conditions',
+      'fr': 'Conditions générales',
+    },
     'axjq2n4u': {
       'en': 'Continue',
       'fr': 'Continuer',
+    },
+    'p5q3eve9': {
+      'en': 'Switch account',
+      'fr': 'Changer de compte',
     },
     'hnkfyo1q': {
       'en': 'Home',
@@ -560,10 +576,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'bfjdr7fv': {
       'en': 'Organic',
       'fr': 'Organique',
-    },
-    'xgvykmi1': {
-      'en': '4.5 km • 0.2 lbs CO₂ saved',
-      'fr': '4,5 km • 0,2 lb de CO₂ économisé',
     },
     '6tap2z6j': {
       'en': '\$',
@@ -715,45 +727,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Accueil',
     },
   },
-  // mapsPage
-  {
-    'rr00dlwj': {
-      'en': '4.9 (420 reviews)',
-      'fr': '4,9 (420 avis)',
-    },
-    'zrhss0np': {
-      'en': 'View Farm',
-      'fr': 'Voir la ferme',
-    },
-    'bfxwlnqy': {
-      'en': 'Filter',
-      'fr': 'Filtre',
-    },
-    'ewx8lnpj': {
-      'en': 'Category',
-      'fr': 'Catégorie',
-    },
-    'ljz9duiw': {
-      'en': '',
-      'fr': '',
-    },
-    'd80mlaf0': {
-      'en': 'Farming Method',
-      'fr': 'Méthode agricole',
-    },
-    'equqxv1v': {
-      'en': '',
-      'fr': '',
-    },
-    'wgfanzui': {
-      'en': 'Update',
-      'fr': 'Mise à jour',
-    },
-    'u744b50l': {
-      'en': 'Map',
-      'fr': 'Panier',
-    },
-  },
   // farmProfile
   {
     '4o5tn889': {
@@ -900,65 +873,9 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Keep shopping',
       'fr': 'Continuez vos achats',
     },
-    '12kd80r7': {
-      'en': 'Voucher code',
-      'fr': 'Code de réduction',
-    },
-    'w6raf6jr': {
-      'en': 'Apply a voucher',
-      'fr': 'Utiliser un bon d\'achat',
-    },
-    'v42f8c2h': {
-      'en': 'Add a note (optional)',
-      'fr': 'Ajouter une note (facultatif)',
-    },
-    'hu7eoscx': {
-      'en': 'Add instructions',
-      'fr': 'Ajouter des instructions',
-    },
     'pn0y3wya': {
       'en': 'Order Summary',
       'fr': 'Résumé de la commande',
-    },
-    '3h0zszq6': {
-      'en': 'Subtotal',
-      'fr': 'Total',
-    },
-    's5upk5ku': {
-      'en': 'Service Fee',
-      'fr': 'Frais de service',
-    },
-    'x4hwy2qo': {
-      'en': '\$1.20',
-      'fr': '1,20 \$',
-    },
-    'cseix1nk': {
-      'en': 'Driver Tip',
-      'fr': 'Conseils aux conducteurs',
-    },
-    't7hdymy5': {
-      'en': 'Add tip',
-      'fr': 'Ajouter un pourboire',
-    },
-    '9mu92j0t': {
-      'en': 'Enter Tip Ammount',
-      'fr': 'Saisissez le montant du pourboire',
-    },
-    '5b1o6kg3': {
-      'en': 'Delivery Fee',
-      'fr': 'Frais de livraison',
-    },
-    'a4k6bgyv': {
-      'en': '\$2.00',
-      'fr': '2,00 \$',
-    },
-    'h1iky0sz': {
-      'en': 'Taxes',
-      'fr': 'Impôts',
-    },
-    'qymt3ngb': {
-      'en': '\$1.10',
-      'fr': '1,10 \$',
     },
     'q0pku5c5': {
       'en': 'Subtotal',
@@ -969,30 +886,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': '\$',
     },
     's066btzn': {
-      'en': '€',
-      'fr': '€',
-    },
-    'bdy251bd': {
-      'en': 'To Platform Fees',
-      'fr': 'Frais de plateforme',
-    },
-    'wf3w6fs7': {
-      'en': '\$',
-      'fr': '\$',
-    },
-    'o7f6q430': {
-      'en': '€',
-      'fr': '€',
-    },
-    'gzo8m73f': {
-      'en': 'Total',
-      'fr': 'Total',
-    },
-    '3yo2vzji': {
-      'en': '\$',
-      'fr': '\$',
-    },
-    'zl1uuu9z': {
       'en': '€',
       'fr': '€',
     },
@@ -1032,12 +925,12 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Frais',
     },
     'fw9wspbp': {
-      'en': 'Agricoo delivery',
-      'fr': 'Livraison Agricoo',
+      'en': 'Agricou delivery',
+      'fr': 'Livraison agricole',
     },
     'nrvkre0y': {
-      'en': 'Delivered by the Uber directly',
-      'fr': 'Livraison directe par Uber',
+      'en': 'Delivery managed by Agricou',
+      'fr': 'Livraison gérée par Agricou',
     },
     'wv0pqcfi': {
       'en': 'Charges',
@@ -1386,6 +1279,14 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Stripe Payment',
       'fr': 'Paiement Stripe',
     },
+    '9n4n9lh4': {
+      'en': 'Review weights & pay',
+      'fr': 'Examiner les poids et la rémunération',
+    },
+    'rdlr5vhe': {
+      'en': 'No additional payment is required.',
+      'fr': 'Aucun paiement supplémentaire n\'est requis.',
+    },
     'vvpsn1l2': {
       'en': 'Contact',
       'fr': 'Contact',
@@ -1397,29 +1298,17 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // Myfavorites
   {
-    'zll5gg8c': {
+    'qn22l15c': {
       'en': 'Products',
       'fr': 'Produits',
     },
-    'ufwhunit': {
+    'w4gqzakq': {
       'en': 'Farms',
       'fr': 'Fermes',
     },
-    'de7ouydt': {
+    'dl3hkrfy': {
       'en': 'View Farm',
       'fr': 'Voir la ferme',
-    },
-    'l5d5u4ux': {
-      'en': '\$',
-      'fr': '\$',
-    },
-    '3a3foko5': {
-      'en': '€',
-      'fr': '€',
-    },
-    'f8l50fru': {
-      'en': 'No favorites yet',
-      'fr': 'Pas encore de favoris',
     },
     'ecm4ig0d': {
       'en': 'My Favorites',
@@ -1792,77 +1681,9 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // refundStatus
   {
-    'yxlkiovv': {
-      'en': 'Completed Refunds',
-      'fr': 'Remboursements effectués',
-    },
-    '03gdusq7': {
-      'en': 'Green Valley Farm',
-      'fr': 'Ferme de Green Valley',
-    },
-    'cv1d83f6': {
-      'en': 'To: UPI',
-      'fr': 'À : UPI',
-    },
-    'jv2c1k7i': {
-      'en': 'Completed On: 18 Apr 2025',
-      'fr': 'Terminé le : 18 avril 2025',
-    },
-    'v45lt3iu': {
-      'en': 'Deliverd',
-      'fr': 'Livré',
-    },
-    'gwfqeua9': {
-      'en': '€120',
-      'fr': '120 €',
-    },
-    'kf039wky': {
-      'en': 'Order ID: #123741852963',
-      'fr': 'Numéro de commande : #123741852963',
-    },
-    '5tu0kkyn': {
-      'en': 'Agricoo has initiated your refund',
-      'fr': 'Agricoo a lancé votre remboursement',
-    },
-    '6tbp5fna': {
-      'en': 'Completed On: 18 Apr 2025',
-      'fr': 'Terminé le : 18 avril 2025',
-    },
-    '95oqzre3': {
-      'en': 'Your bank has processed your refund',
-      'fr': 'Votre banque a traité votre remboursement.',
-    },
-    '0ql5asdc': {
-      'en': 'Completed On: 18 Apr 2025',
-      'fr': 'Terminé le : 18 avril 2025',
-    },
-    'k9tz997a': {
-      'en': 'Refund credited to your account',
-      'fr': 'Remboursement crédité sur votre compte',
-    },
-    'ekncel5p': {
-      'en': 'Completed On: 18 Apr 2025',
-      'fr': 'Terminé le : 18 avril 2025',
-    },
-    'oqcxzbb3': {
-      'en': 'Did this Issue resolved',
-      'fr': 'Ce problème a-t-il été résolu ?',
-    },
-    '1uuv3dvc': {
-      'en': 'YES',
-      'fr': 'OUI',
-    },
-    'pmmr9mea': {
-      'en': 'NO',
-      'fr': 'NON',
-    },
-    'dajev5e7': {
-      'en': 'Show Older Refunds',
-      'fr': 'Afficher les remboursements plus anciens',
-    },
     'mq8133kf': {
-      'en': 'Refund Status',
-      'fr': 'État du remboursement',
+      'en': 'Refunds',
+      'fr': 'Remboursements',
     },
     's1mmzn19': {
       'en': 'Home',
@@ -1938,7 +1759,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'nfiog5qi': {
       'en': 'Item(s) quality is poor',
-      'fr': 'La qualité du/des article(s) est médiocre',
+      'fr': 'La qualité des articles est médiocre.',
     },
     'mgu0opsm': {
       'en': ' ',
@@ -1950,7 +1771,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     '2mdrbilr': {
       'en': 'Item(s) has spillage issue',
-      'fr': 'Le(s) produit(s) présente(nt) un problème de déversement',
+      'fr': 'Le(s) article(s) présente(nt) un problème de déversement',
     },
     '0323nj9c': {
       'en': ' ',
@@ -2310,7 +2131,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en':
           'Some service providers used by Agricou may process personal data outside France or the European Economic Area.\n\nWhere personal data is transferred internationally, The Pinnacle Of Data will rely on an applicable transfer mechanism and safeguards required by data-protection law, where such safeguards are required. These may include an adequacy decision of the European Commission or appropriate contractual safeguards.\n\nFurther information about applicable safeguards may be requested using the contact details below.',
       'fr':
-          'Certains prestataires de services utilisés par Agricou peuvent traiter des données personnelles en dehors de la France ou de l\'Espace économique européen. En cas de transfert international de données personnelles, The Pinnacle Of Data s\'appuiera sur un mécanisme de transfert approprié et sur les garanties requises par la législation en matière de protection des données, lorsque ces garanties sont nécessaires. Il peut s\'agir notamment d\'une décision d\'adéquation de la Commission européenne ou de garanties contractuelles appropriées. Pour plus d\'informations sur les garanties applicables, veuillez utiliser les coordonnées ci-dessous.',
+          'Certains prestataires de services utilisés par Agricou peuvent traiter des données personnelles en dehors de la France ou de l\'Espace économique européen. En cas de transfert international de données personnelles, The Pinnacle Of Data s\'appuiera sur un mécanisme de transfert applicable et sur les garanties requises par la législation en matière de protection des données, lorsque ces garanties sont nécessaires. Il peut s\'agir notamment d\'une décision d\'adéquation de la Commission européenne ou de garanties contractuelles appropriées. Pour plus d\'informations sur les garanties applicables, veuillez utiliser les coordonnées ci-dessous.',
     },
     'an5oyu5i': {
       'en': '10. Data Retention',
@@ -2538,9 +2359,13 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Farm Type',
       'fr': 'Type de ferme',
     },
-    '9l838jm0': {
-      'en': 'eg., Organic vegetable farm',
-      'fr': 'par exemple, une ferme maraîchère biologique',
+    '2wcz7ll6': {
+      'en': 'Select...',
+      'fr': 'Sélectionner...',
+    },
+    '82w4c1nl': {
+      'en': 'Search...',
+      'fr': 'Recherche...',
     },
     'oh4yg0so': {
       'en': 'Year Established',
@@ -2579,17 +2404,25 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Farm Specialities',
       'fr': 'Spécialités de la ferme',
     },
-    's6cecdbl': {
-      'en': 'eg., Organic vegetable farm,fruites ',
-      'fr': 'ex., ferme maraîchère biologique, fruits',
+    '6h9kcvxo': {
+      'en': 'Select...',
+      'fr': 'Sélectionner...',
+    },
+    'tsh286va': {
+      'en': 'Search...',
+      'fr': 'Recherche...',
     },
     '6zxo292j': {
       'en': 'Farm Practices',
       'fr': 'Pratiques agricoles',
     },
-    'zgkvgx72': {
-      'en': 'eg., Organic vegetable farm,fruites',
-      'fr': 'ex., ferme maraîchère biologique, fruits',
+    'qcur8kv4': {
+      'en': 'Select...',
+      'fr': 'Sélectionner...',
+    },
+    'kpk10l64': {
+      'en': 'Search...',
+      'fr': 'Recherche...',
     },
     'zrb0fvid': {
       'en': 'Farm Location',
@@ -2615,10 +2448,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Phone Number',
       'fr': 'Numéro de téléphone',
     },
-    'jknsr913': {
-      'en': 'IN',
-      'fr': 'DANS',
-    },
     'l9uyv2l1': {
       'en': 'Email Address',
       'fr': 'Adresse email',
@@ -2636,14 +2465,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Le nom de la ferme est requis.',
     },
     'tne3uedv': {
-      'en': 'Please choose an option from the dropdown',
-      'fr': 'Veuillez choisir une option dans le menu déroulant.',
-    },
-    '11mnlajr': {
-      'en': ' farm type is required',
-      'fr': 'Le type de ferme est requis.',
-    },
-    'l7283tvp': {
       'en': 'Please choose an option from the dropdown',
       'fr': 'Veuillez choisir une option dans le menu déroulant.',
     },
@@ -2676,22 +2497,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Parlez de votre ferme à vos clients... est obligatoire',
     },
     'a3itvmi8': {
-      'en': 'Please choose an option from the dropdown',
-      'fr': 'Veuillez choisir une option dans le menu déroulant.',
-    },
-    'l45bt6ad': {
-      'en': 'farm specialities is required',
-      'fr': 'Les spécialités agricoles sont requises',
-    },
-    '7jzs5mr5': {
-      'en': 'Please choose an option from the dropdown',
-      'fr': 'Veuillez choisir une option dans le menu déroulant.',
-    },
-    'niinh2sx': {
-      'en': ' farm practices  is required',
-      'fr': 'Les pratiques agricoles sont requises',
-    },
-    'z8qe74mh': {
       'en': 'Please choose an option from the dropdown',
       'fr': 'Veuillez choisir une option dans le menu déroulant.',
     },
@@ -2757,7 +2562,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     '5xnk02e1': {
       'en': 'Click to upload\nPDF, JPG, PNG (max 10MB)',
-      'fr': 'Cliquez pour télécharger un fichier PDF, JPG ou PNG (10 Mo max.)',
+      'fr': 'Cliquez pour téléverser un fichier \nPDF, JPG, PNG (10 Mo max.)',
     },
     '9wsdzuw9': {
       'en': 'Verification Process',
@@ -2852,6 +2657,10 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'mgq4fco3': {
       'en': 'Farmer Onboarding',
       'fr': 'Intégration des agriculteurs',
+    },
+    'boqj6505': {
+      'en': 'Cancel',
+      'fr': 'Annuler',
     },
     'xm18ov2l': {
       'en': 'Home',
@@ -3345,9 +3154,21 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Farm Type',
       'fr': 'Type de ferme',
     },
-    'e1xhdvyf': {
-      'en': 'Enter Farm Type',
-      'fr': 'Saisissez le type de ferme',
+    'rzhaypox': {
+      'en': 'Select...',
+      'fr': 'Sélectionner...',
+    },
+    '79frntmf': {
+      'en': 'Search...',
+      'fr': 'Recherche...',
+    },
+    '4zj4xanf': {
+      'en': '',
+      'fr': '',
+    },
+    'c84jkqtm': {
+      'en': 'Specify other...',
+      'fr': 'Précisez autre chose...',
     },
     'q9zurmnq': {
       'en': 'Established Year',
@@ -3397,17 +3218,41 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Farm Specialities',
       'fr': 'Spécialités de la ferme',
     },
-    'br70xnan': {
-      'en': 'Enter Farm Specialitieson',
-      'fr': 'Entrez les spécialités de la ferme sur',
+    'dag3kce6': {
+      'en': 'Select...',
+      'fr': 'Sélectionner...',
+    },
+    'ko7ucpj8': {
+      'en': 'Search...',
+      'fr': 'Recherche...',
+    },
+    'estpxurt': {
+      'en': '',
+      'fr': '',
+    },
+    '7fr8o4x6': {
+      'en': 'Specify other...',
+      'fr': 'Précisez autre chose...',
     },
     'qb2k5veu': {
       'en': 'Farm Practices',
       'fr': 'Pratiques agricoles',
     },
-    'wky0blzk': {
-      'en': 'Enter Farm Practices',
-      'fr': 'Saisir les pratiques agricoles',
+    'dsp0t3a5': {
+      'en': 'Select...',
+      'fr': 'Sélectionner...',
+    },
+    'fmaewshm': {
+      'en': 'Search...',
+      'fr': 'Recherche...',
+    },
+    'q0kz850t': {
+      'en': '',
+      'fr': '',
+    },
+    'njpl9qbc': {
+      'en': 'Specify other... ',
+      'fr': 'Précisez autre chose...',
     },
     '7ave9r9d': {
       'en': 'Farming methods',
@@ -3424,10 +3269,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'lq2nv9ry': {
       'en': 'Phone Number',
       'fr': 'Numéro de téléphone',
-    },
-    'c9sbinim': {
-      'en': 'in',
-      'fr': 'dans',
     },
     '1s9on3iv': {
       'en': 'Email',
@@ -3457,14 +3298,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Please choose an option from the dropdown',
       'fr': 'Veuillez choisir une option dans le menu déroulant.',
     },
-    '9bd9tzc9': {
-      'en': 'farm_type is required',
-      'fr': 'Le type de ferme est requis.',
-    },
-    'nvkvl9yr': {
-      'en': 'Please choose an option from the dropdown',
-      'fr': 'Veuillez choisir une option dans le menu déroulant.',
-    },
     '6yipra1y': {
       'en': 'established_year is required',
       'fr': 'L\'année d\'établissement est requise.',
@@ -3486,22 +3319,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'about_farm est requis',
     },
     'w7q3n8au': {
-      'en': 'Please choose an option from the dropdown',
-      'fr': 'Veuillez choisir une option dans le menu déroulant.',
-    },
-    'ni7xihi8': {
-      'en': 'Enter Farm Specialitieson is required',
-      'fr': 'Saisir la spécialité de la ferme est requis',
-    },
-    'ut81dqr8': {
-      'en': 'Please choose an option from the dropdown',
-      'fr': 'Veuillez choisir une option dans le menu déroulant.',
-    },
-    'b5o45g2v': {
-      'en': 'Enter Farm Practices is required',
-      'fr': 'Saisir les pratiques agricoles est requis',
-    },
-    'ciuin1w0': {
       'en': 'Please choose an option from the dropdown',
       'fr': 'Veuillez choisir une option dans le menu déroulant.',
     },
@@ -4251,10 +4068,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // splashpage1
   {
-    'cxe9pb96': {
-      'en': 'Agricoo',
-      'fr': 'Agricoo',
-    },
     '7k6t9xst': {
       'en': 'Home',
       'fr': 'Accueil',
@@ -4412,6 +4225,30 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
   },
   // mapsroutpage
   {
+    '2kawa61q': {
+      'en': 'Filter',
+      'fr': 'Filtre',
+    },
+    'wp3b07ca': {
+      'en': 'Farm Type',
+      'fr': 'Type de ferme',
+    },
+    'lwaqf59r': {
+      'en': 'Category',
+      'fr': 'Catégorie',
+    },
+    'm4qcko01': {
+      'en': 'Farming Method',
+      'fr': 'Méthode agricole',
+    },
+    'qr6ripfe': {
+      'en': 'Clear Filters',
+      'fr': 'Filtres transparents',
+    },
+    'crgk74u8': {
+      'en': 'Update',
+      'fr': 'Mise à jour',
+    },
     'wzgtwqk6': {
       'en': 'Home',
       'fr': 'Accueil',
@@ -4424,20 +4261,32 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Filtre',
     },
     'm3urz4y3': {
-      'en': 'Category',
-      'fr': 'Catégorie',
+      'en': 'Farm Type',
+      'fr': 'Type de ferme',
     },
     '53wksj35': {
       'en': '',
       'fr': '',
     },
     'glfw325p': {
-      'en': 'Farming Method',
-      'fr': 'Méthode agricole',
+      'en': 'Category',
+      'fr': 'Catégorie',
     },
     'kgzqeel5': {
       'en': '',
       'fr': '',
+    },
+    'mseqlq8g': {
+      'en': 'Farming Method',
+      'fr': 'Méthode agricole',
+    },
+    '5fffiv13': {
+      'en': '',
+      'fr': '',
+    },
+    'xq3ri478': {
+      'en': 'Clear Filters',
+      'fr': 'Filtres transparents',
     },
     '4ztl4j6y': {
       'en': 'Update',
@@ -4776,7 +4625,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'wifmgipv': {
       'en': 'FlatDeliveryFee is required',
-      'fr': 'Des frais de livraison fixes sont requis.',
+      'fr': 'Des frais de livraison fixes sont requis',
     },
     'axave6ym': {
       'en': 'Please choose an option from the dropdown',
@@ -4967,193 +4816,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Paramètres de livraison',
     },
     'ru5wdacy': {
-      'en': 'Home',
-      'fr': 'Accueil',
-    },
-  },
-  // selectOptionCopy
-  {
-    '64nikvk1': {
-      'en': 'Welcome to Agricoo',
-      'fr': 'Bienvenue chez Agricoo',
-    },
-    'qiza5nhp': {
-      'en': 'I’m a Producer',
-      'fr': 'Je suis producteur',
-    },
-    '0fmbvpii': {
-      'en': 'sell my farm produce & grow\nmy reach',
-      'fr': 'Je vends les produits de ma ferme et j\'étends ma portée.',
-    },
-    '4u7ogjiv': {
-      'en': 'I’m a Consumer',
-      'fr': 'Je suis un consommateur',
-    },
-    '5l3774co': {
-      'en': 'discover fresh produce & buy directly from farmers',
-      'fr':
-          'Découvrez des produits frais et achetez directement auprès des agriculteurs',
-    },
-    'p3sqzglo': {
-      'en': 'Continue',
-      'fr': 'Continuer',
-    },
-    '78zzideh': {
-      'en': 'Home',
-      'fr': 'Accueil',
-    },
-  },
-  // checkoutCopy
-  {
-    'pvk7zkq8': {
-      'en': 'Delivery Method',
-      'fr': 'Méthode de livraison',
-    },
-    'viziwc7w': {
-      'en': 'Farm Pickup',
-      'fr': 'Ramassage agricole',
-    },
-    '4frfnms5': {
-      'en': 'Pick up directly',
-      'fr': 'Retrait direct',
-    },
-    'hrjsuo8m': {
-      'en': 'Free',
-      'fr': 'Gratuit',
-    },
-    '6r0240qz': {
-      'en': 'Farm Delivery',
-      'fr': 'Livraison à la ferme',
-    },
-    '5e6ttsal': {
-      'en': 'Delivered by the Farm directly',
-      'fr': 'Livré directement par la ferme',
-    },
-    'rere5ey2': {
-      'en': 'Charges',
-      'fr': 'Frais',
-    },
-    '9rbrx4z0': {
-      'en': 'Agricoo delivery',
-      'fr': 'Livraison Agricoo',
-    },
-    'q8w6k508': {
-      'en': 'Delivered by the Uber directly',
-      'fr': 'Livraison directe par Uber',
-    },
-    '29uwzn1j': {
-      'en': 'Charges',
-      'fr': 'Frais',
-    },
-    'ewnbjzz3': {
-      'en': 'Delivery Address',
-      'fr': 'Adresse de livraison',
-    },
-    'zib5jqxy': {
-      'en': 'Full Name',
-      'fr': 'Nom et prénom',
-    },
-    '409xrzih': {
-      'en': 'Enter your Name',
-      'fr': 'Entrez votre nom',
-    },
-    'kteipcz5': {
-      'en': 'Street Address',
-      'fr': 'Adresse de la rue',
-    },
-    'nmthxfiw': {
-      'en': 'Enter Street Address',
-      'fr': 'Saisissez l\'adresse de la rue',
-    },
-    '0b29xww9': {
-      'en': 'Phone Number',
-      'fr': 'Numéro de téléphone',
-    },
-    't1md1wqu': {
-      'en': 'Enter Phone Number',
-      'fr': 'Saisissez le numéro de téléphone',
-    },
-    's470a0bq': {
-      'en': 'change address',
-      'fr': 'changer d\'adresse',
-    },
-    'ckonw3sq': {
-      'en': 'Add address',
-      'fr': 'Ajouter une adresse',
-    },
-    '337wdjp1': {
-      'en': 'Continue',
-      'fr': 'Continuer',
-    },
-    '19cxvvwp': {
-      'en': 'Bill Details',
-      'fr': 'Détails de la facture',
-    },
-    'h3zwc6yl': {
-      'en': 'To Pay',
-      'fr': 'Payer',
-    },
-    'yoo4kn2k': {
-      'en': 'To Platform Fees',
-      'fr': 'Frais de plateforme',
-    },
-    'ds6axn9v': {
-      'en': '\$',
-      'fr': '\$',
-    },
-    'i75nxd2l': {
-      'en': '€',
-      'fr': '€',
-    },
-    'jk7boj0x': {
-      'en': 'Delivery Fees',
-      'fr': 'Frais de livraison',
-    },
-    'pzbo7knj': {
-      'en': '\$',
-      'fr': '\$',
-    },
-    'l589o7ji': {
-      'en': '€',
-      'fr': '€',
-    },
-    'ppi6ezyn': {
-      'en': 'Delivery Partner Fee',
-      'fr': 'Frais du partenaire de livraison',
-    },
-    '5xh2jrku': {
-      'en': '\$2.00',
-      'fr': '2,00 \$',
-    },
-    'jm69g61c': {
-      'en': 'GST and Charges',
-      'fr': 'TPS et frais',
-    },
-    'kfe50txd': {
-      'en': '\$1.10',
-      'fr': '1,10 \$',
-    },
-    's9k9ai3t': {
-      'en': 'Total Pay',
-      'fr': 'Rémunération totale',
-    },
-    'kc2l9xmg': {
-      'en': '\$',
-      'fr': '\$',
-    },
-    'l51fwpx1': {
-      'en': '€',
-      'fr': '€',
-    },
-    '4ip438yj': {
-      'en': 'Pay',
-      'fr': 'Payer',
-    },
-    'm0ql2ox2': {
-      'en': 'Checkout',
-      'fr': 'Vérifier',
-    },
-    '0ugxy2xw': {
       'en': 'Home',
       'fr': 'Accueil',
     },
@@ -5521,9 +5183,25 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Contact',
       'fr': 'Contact',
     },
-    '7zm7brii': {
+    'ykookd6h': {
       'en': 'Pay balance',
       'fr': 'Payer le solde',
+    },
+    'ln2faaii': {
+      'en': 'Payment submitted — awaiting confirmation.',
+      'fr': 'Paiement effectué — en attente de confirmation.',
+    },
+    'p9kzveto': {
+      'en': 'Balance payment completed',
+      'fr': 'Paiement du solde effectué',
+    },
+    '7o6rm2wl': {
+      'en': 'No additional payment is required.',
+      'fr': 'Aucun paiement supplémentaire n\'est requis.',
+    },
+    '9qeqag4h': {
+      'en': 'Your previous payment failed. You can try again.',
+      'fr': 'Votre paiement précédent a échoué. Vous pouvez réessayer.',
     },
   },
   // commancard
@@ -5649,10 +5327,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Phone Number',
       'fr': 'Numéro de téléphone',
     },
-    'lilj3agx': {
-      'en': 'in',
-      'fr': 'dans',
-    },
     'uhldtbuq': {
       'en': 'Instructions (optional)',
       'fr': 'Instructions (facultatives)',
@@ -5670,8 +5344,8 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Ajouter',
     },
     'yppvii4h': {
-      'en': 'Enter Label is required',
-      'fr': 'Saisir l\'étiquette est requis',
+      'en': 'Enter an address label',
+      'fr': 'Saisissez une étiquette d\'adresse',
     },
     'yb4mq2y7': {
       'en': 'Please choose an option from the dropdown',
@@ -5739,9 +5413,17 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'xpbs2lvo': {
       'en':
-          'Deleting your account is permanent. All your analysis history will be erased. This action cannot be undone.',
+          'Deleting your Agrico account is permanent. Agrico will clean up associated data on its servers after your sign-in account is removed. This may take time.',
       'fr':
-          'La suppression de votre compte est définitive. Tout votre historique d\'analyses sera effacé. Cette action est irréversible.',
+          'La suppression de votre compte Agrico est définitive. Agrico nettoiera les données associées sur ses serveurs après la suppression de votre compte de connexion. Cela peut prendre du temps.',
+    },
+    '1xol82lg': {
+      'en': 'Current password (for email accounts)',
+      'fr': '',
+    },
+    'glxlkhxv': {
+      'en': 'Enter your current password',
+      'fr': 'Saisissez votre mot de passe actuel',
     },
     '3032wnse': {
       'en': 'Yes, Delete',
@@ -5827,7 +5509,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Catégorie de produits',
     },
     'e11xkvs6': {
-      'en': 'Vegetables',
+      'en': '',
       'fr': 'Légumes',
     },
     'ej4ek7iq': {
@@ -5837,26 +5519,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'lpqiwuzq': {
       'en': 'Search...',
       'fr': 'Recherche...',
-    },
-    'oym198gb': {
-      'en': 'Fruits',
-      'fr': 'Fruits',
-    },
-    'n8k6t4ma': {
-      'en': 'Vegetables',
-      'fr': 'Légumes',
-    },
-    '42b88e7x': {
-      'en': 'Meat',
-      'fr': 'Viande',
-    },
-    '9ia63uip': {
-      'en': 'Milk',
-      'fr': 'Lait',
-    },
-    'lyy7vmnm': {
-      'en': 'Grains',
-      'fr': 'Grains',
     },
     'hi0rcwz4': {
       'en': 'Variable Weight Product',
@@ -5941,8 +5603,8 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Saison',
     },
     'ldl4rn87': {
-      'en': 'Production Method',
-      'fr': 'Méthode de production',
+      'en': 'Product characteristics',
+      'fr': 'Caractéristiques du produit',
     },
     'x2c1rklw': {
       'en': 'Product Image',
@@ -5961,24 +5623,24 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Ajouter',
     },
     'cehjqqq5': {
-      'en': 'Enter Label is required',
-      'fr': 'Saisir l\'étiquette est requis',
+      'en': 'Enter a product name',
+      'fr': 'Saisissez le nom du produit',
     },
     'po6h7ab3': {
       'en': 'Please choose an option from the dropdown',
       'fr': 'Veuillez choisir une option dans le menu déroulant.',
     },
     '661q93op': {
-      'en': 'Enter Full Name is required',
-      'fr': 'Le nom complet est obligatoire.',
+      'en': 'Enter a product description',
+      'fr': 'Saisissez une description du produit',
     },
     'shubtn4w': {
       'en': 'Please choose an option from the dropdown',
       'fr': 'Veuillez choisir une option dans le menu déroulant.',
     },
     '58l206o6': {
-      'en': 'Enter Street Address is required',
-      'fr': 'L\'adresse postale est obligatoire.',
+      'en': 'Enter stock quantity',
+      'fr': 'Saisir la quantité en stock',
     },
     'bg7qlbhq': {
       'en': 'Please choose an option from the dropdown',
@@ -6070,6 +5732,10 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'ffyxrjk0': {
       'en': 'Product category',
       'fr': 'Catégorie de produits',
+    },
+    '3273d2y1': {
+      'en': '',
+      'fr': 'livres',
     },
     'yt980wlm': {
       'en': 'product category',
@@ -6174,8 +5840,8 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Produit actif',
     },
     '73a1naw5': {
-      'en': 'Badge',
-      'fr': 'Badge',
+      'en': 'Product characteristics',
+      'fr': 'Caractéristiques du produit',
     },
     'abqv4rem': {
       'en': 'Cancel',
@@ -6211,7 +5877,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     },
     'ry16hug4': {
       'en': 'batch_information is required',
-      'fr': 'Les informations de lot sont requises',
+      'fr': 'Les informations de lot sont requises.',
     },
     'c6894ru3': {
       'en': 'Please choose an option from the dropdown',
@@ -6334,6 +6000,10 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'ibnt910m': {
       'en': 'Track Delivery',
       'fr': 'Suivi de livraison',
+    },
+    'z3wu6aaz': {
+      'en': 'Send Payment Request',
+      'fr': 'Demande de paiement',
     },
     'ahn95aps': {
       'en': 'Reject Order',
@@ -6802,10 +6472,6 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'en': 'Phone Number',
       'fr': 'Numéro de téléphone',
     },
-    'h0oq0h51': {
-      'en': 'in',
-      'fr': 'dans',
-    },
     '05natjgi': {
       'en': 'Instructions (optional)',
       'fr': 'Instructions (facultatives)',
@@ -7014,7 +6680,7 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
       'fr': 'Plan d\'achat',
     },
   },
-  // Rejectorder
+  // RejectorderDialogue
   {
     '2e1ixppi': {
       'en': 'Reject Order',
@@ -7126,6 +6792,32 @@ final kTranslationsMap = <Map<String, Map<String, String>>>[
     'ubh5f05j': {
       'en': 'Please choose an option from the dropdown',
       'fr': 'Veuillez choisir une option dans le menu déroulant.',
+    },
+  },
+  // RefundCard
+  {
+    '0u2rvnde': {
+      'en': 'Product weight',
+      'fr': 'Poids du produit',
+    },
+    'mk1o7azv': {
+      'en': 'Enter Product Weight',
+      'fr': 'Saisissez le poids du produit',
+    },
+    'gosulm54': {
+      'en': 'Product Weight is required',
+      'fr': 'Le poids du produit est requis.',
+    },
+    'olkavjnc': {
+      'en': 'Please choose an option from the dropdown',
+      'fr': 'Veuillez choisir une option dans le menu déroulant.',
+    },
+  },
+  // OrderRejectionStatusCard
+  {
+    'a4l8c20w': {
+      'en': 'Payment collected',
+      'fr': 'Paiement collecté',
     },
   },
   // Miscellaneous

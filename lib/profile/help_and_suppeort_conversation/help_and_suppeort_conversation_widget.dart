@@ -1,17 +1,22 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
+import '/components/data_load_widget.dart';
 import '/components/no_chat_producer_widget.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/upload_data.dart';
-import '/custom_code/widgets/index.dart' as custom_widgets;
+import 'dart:ui';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:collection/collection.dart';
 import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'help_and_suppeort_conversation_model.dart';
 export 'help_and_suppeort_conversation_model.dart';
 
@@ -44,7 +49,7 @@ class _HelpAndSuppeortConversationWidgetState
 
     // On page load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await widget.helpchat!.update({
+      await widget!.helpchat!.update({
         ...createHelpChatRecordData(
           userTime: getCurrentTimestamp,
         ),
@@ -65,12 +70,12 @@ class _HelpAndSuppeortConversationWidgetState
     // On page dispose action.
     () async {
       _model.conversation11 = await queryConversationRecordCount(
-        parent: widget.helpchat,
+        parent: widget!.helpchat,
       );
       if (_model.conversation11 == 0) {
-        await widget.helpchat!.delete();
+        await widget!.helpchat!.delete();
       } else {
-        await widget.helpchat!.update({
+        await widget!.helpchat!.update({
           ...createHelpChatRecordData(
             userTime: getCurrentTimestamp,
           ),
@@ -91,7 +96,7 @@ class _HelpAndSuppeortConversationWidgetState
   @override
   Widget build(BuildContext context) {
     return StreamBuilder<HelpChatRecord>(
-      stream: HelpChatRecord.getDocument(widget.helpchat!),
+      stream: HelpChatRecord.getDocument(widget!.helpchat!),
       builder: (context, snapshot) {
         // Customize what your widget looks like when it's loading.
         if (!snapshot.hasData) {
@@ -176,11 +181,14 @@ class _HelpAndSuppeortConversationWidgetState
                       'vh4hho1t' /* Help & Support */,
                     ),
                     style: FlutterFlowTheme.of(context).headlineMedium.override(
-                          fontFamily: 'Satoshi',
+                          fontFamily:
+                              FlutterFlowTheme.of(context).headlineMediumFamily,
                           color: FlutterFlowTheme.of(context).textprimary,
                           fontSize: 16.0,
                           letterSpacing: 0.0,
                           fontWeight: FontWeight.w500,
+                          useGoogleFonts: !FlutterFlowTheme.of(context)
+                              .headlineMediumIsCustom,
                         ),
                   ),
                 ),
@@ -198,16 +206,10 @@ class _HelpAndSuppeortConversationWidgetState
                 builder: (context, snapshot) {
                   // Customize what your widget looks like when it's loading.
                   if (!snapshot.hasData) {
-                    return Center(
-                      child: SizedBox(
-                        width: 50.0,
-                        height: 50.0,
-                        child: CircularProgressIndicator(
-                          valueColor: AlwaysStoppedAnimation<Color>(
-                            FlutterFlowTheme.of(context).primarytheme,
-                          ),
-                        ),
-                      ),
+                    return DataLoadWidget(
+                      height: MediaQuery.sizeOf(context).height,
+                      width: MediaQuery.sizeOf(context).width,
+                      cmncolor: FlutterFlowTheme.of(context).card,
                     );
                   }
                   List<ConversationRecord> containerConversationRecordList =
@@ -277,6 +279,8 @@ class _HelpAndSuppeortConversationWidgetState
                                                     Builder(
                                                       builder: (context) {
                                                         if (chatsItem.image !=
+                                                                null &&
+                                                            chatsItem.image !=
                                                                 '') {
                                                           return Column(
                                                             mainAxisSize:
@@ -303,6 +307,9 @@ class _HelpAndSuppeortConversationWidgetState
                                                               ),
                                                               if (chatsItem
                                                                           .message !=
+                                                                      null &&
+                                                                  chatsItem
+                                                                          .message !=
                                                                       '')
                                                                 Text(
                                                                   chatsItem
@@ -312,13 +319,15 @@ class _HelpAndSuppeortConversationWidgetState
                                                                       .bodyMedium
                                                                       .override(
                                                                         fontFamily:
-                                                                            'Satoshi',
+                                                                            FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                         color: FlutterFlowTheme.of(context)
                                                                             .card,
                                                                         fontSize:
                                                                             16.0,
                                                                         letterSpacing:
                                                                             0.0,
+                                                                        useGoogleFonts:
+                                                                            !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                       ),
                                                                 ),
                                                             ],
@@ -330,8 +339,9 @@ class _HelpAndSuppeortConversationWidgetState
                                                                     .of(context)
                                                                 .bodyMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'Satoshi',
+                                                                  fontFamily: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMediumFamily,
                                                                   color: FlutterFlowTheme.of(
                                                                           context)
                                                                       .card,
@@ -339,6 +349,10 @@ class _HelpAndSuppeortConversationWidgetState
                                                                       16.0,
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  useGoogleFonts:
+                                                                      !FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMediumIsCustom,
                                                                 ),
                                                           );
                                                         }
@@ -372,8 +386,9 @@ class _HelpAndSuppeortConversationWidgetState
                                                                     .of(context)
                                                                 .bodyMedium
                                                                 .override(
-                                                                  fontFamily:
-                                                                      'Satoshi',
+                                                                  fontFamily: FlutterFlowTheme.of(
+                                                                          context)
+                                                                      .bodyMediumFamily,
                                                                   color: FlutterFlowTheme.of(
                                                                           context)
                                                                       .card,
@@ -381,6 +396,10 @@ class _HelpAndSuppeortConversationWidgetState
                                                                       13.0,
                                                                   letterSpacing:
                                                                       0.0,
+                                                                  useGoogleFonts:
+                                                                      !FlutterFlowTheme.of(
+                                                                              context)
+                                                                          .bodyMediumIsCustom,
                                                                 ),
                                                           ),
                                                           Builder(
@@ -475,6 +494,9 @@ class _HelpAndSuppeortConversationWidgetState
                                                           builder: (context) {
                                                             if (chatsItem
                                                                         .image !=
+                                                                    null &&
+                                                                chatsItem
+                                                                        .image !=
                                                                     '') {
                                                               return Column(
                                                                 mainAxisSize:
@@ -502,6 +524,9 @@ class _HelpAndSuppeortConversationWidgetState
                                                                   ),
                                                                   if (chatsItem
                                                                               .message !=
+                                                                          null &&
+                                                                      chatsItem
+                                                                              .message !=
                                                                           '')
                                                                     Text(
                                                                       chatsItem
@@ -511,13 +536,15 @@ class _HelpAndSuppeortConversationWidgetState
                                                                           .bodyMedium
                                                                           .override(
                                                                             fontFamily:
-                                                                                'Satoshi',
+                                                                                FlutterFlowTheme.of(context).bodyMediumFamily,
                                                                             color:
                                                                                 FlutterFlowTheme.of(context).textprimary,
                                                                             fontSize:
                                                                                 16.0,
                                                                             letterSpacing:
                                                                                 0.0,
+                                                                            useGoogleFonts:
+                                                                                !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                                                                           ),
                                                                     ),
                                                                 ],
@@ -531,7 +558,8 @@ class _HelpAndSuppeortConversationWidgetState
                                                                     .bodyMedium
                                                                     .override(
                                                                       fontFamily:
-                                                                          'Satoshi',
+                                                                          FlutterFlowTheme.of(context)
+                                                                              .bodyMediumFamily,
                                                                       color: FlutterFlowTheme.of(
                                                                               context)
                                                                           .textprimary,
@@ -539,6 +567,9 @@ class _HelpAndSuppeortConversationWidgetState
                                                                           16.0,
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      useGoogleFonts:
+                                                                          !FlutterFlowTheme.of(context)
+                                                                              .bodyMediumIsCustom,
                                                                     ),
                                                               );
                                                             }
@@ -574,7 +605,8 @@ class _HelpAndSuppeortConversationWidgetState
                                                                     .bodyMedium
                                                                     .override(
                                                                       fontFamily:
-                                                                          'Satoshi',
+                                                                          FlutterFlowTheme.of(context)
+                                                                              .bodyMediumFamily,
                                                                       color: FlutterFlowTheme.of(
                                                                               context)
                                                                           .primaryText,
@@ -582,6 +614,9 @@ class _HelpAndSuppeortConversationWidgetState
                                                                           13.0,
                                                                       letterSpacing:
                                                                           0.0,
+                                                                      useGoogleFonts:
+                                                                          !FlutterFlowTheme.of(context)
+                                                                              .bodyMediumIsCustom,
                                                                     ),
                                                               ),
                                                             ].divide(SizedBox(
@@ -632,11 +667,15 @@ class _HelpAndSuppeortConversationWidgetState
                                 textStyle: FlutterFlowTheme.of(context)
                                     .titleSmall
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .titleSmallFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .alternate,
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.bold,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .titleSmallIsCustom,
                                     ),
                                 elevation: 0.0,
                                 borderRadius: BorderRadius.circular(12.0),
@@ -663,7 +702,8 @@ class _HelpAndSuppeortConversationWidgetState
                             child: Column(
                               mainAxisSize: MainAxisSize.max,
                               children: [
-                                if (_model.uploadedFileUrl_helpimge != '')
+                                if (_model.uploadedFileUrl_helpimge != null &&
+                                    _model.uploadedFileUrl_helpimge != '')
                                   Container(
                                     width: 90.0,
                                     child: Stack(
@@ -851,13 +891,18 @@ class _HelpAndSuppeortConversationWidgetState
                                                         ),
                                                       );
                                                     } else {
-                                                      return Container(
-                                                        width: 40.0,
-                                                        height: 40.0,
-                                                        child: custom_widgets
-                                                            .CircleProgessCustom(
-                                                          width: 40.0,
+                                                      return wrapWithModel(
+                                                        model: _model
+                                                            .dataLoadModel,
+                                                        updateCallback: () =>
+                                                            safeSetState(() {}),
+                                                        child: DataLoadWidget(
                                                           height: 40.0,
+                                                          width: 40.0,
+                                                          cmncolor:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .boderdivder,
                                                         ),
                                                       );
                                                     }
@@ -880,10 +925,15 @@ class _HelpAndSuppeortConversationWidgetState
                                                                   context)
                                                               .labelMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
+                                                                fontFamily: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumFamily,
                                                                 letterSpacing:
                                                                     0.0,
+                                                                useGoogleFonts:
+                                                                    !FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMediumIsCustom,
                                                               ),
                                                       hintText:
                                                           FFLocalizations.of(
@@ -896,14 +946,19 @@ class _HelpAndSuppeortConversationWidgetState
                                                                   context)
                                                               .labelMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
+                                                                fontFamily: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumFamily,
                                                                 color: FlutterFlowTheme.of(
                                                                         context)
                                                                     .textprimary,
                                                                 fontSize: 13.0,
                                                                 letterSpacing:
                                                                     0.0,
+                                                                useGoogleFonts:
+                                                                    !FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMediumIsCustom,
                                                               ),
                                                       enabledBorder:
                                                           OutlineInputBorder(
@@ -959,11 +1014,18 @@ class _HelpAndSuppeortConversationWidgetState
                                                             context)
                                                         .bodyMedium
                                                         .override(
-                                                          fontFamily: 'Satoshi',
+                                                          fontFamily:
+                                                              FlutterFlowTheme.of(
+                                                                      context)
+                                                                  .bodyMediumFamily,
                                                           color: FlutterFlowTheme
                                                                   .of(context)
                                                               .textprimary,
                                                           letterSpacing: 0.0,
+                                                          useGoogleFonts:
+                                                              !FlutterFlowTheme
+                                                                      .of(context)
+                                                                  .bodyMediumIsCustom,
                                                         ),
                                                     cursorColor:
                                                         FlutterFlowTheme.of(
@@ -993,10 +1055,14 @@ class _HelpAndSuppeortConversationWidgetState
                                               size: 24.0,
                                             ),
                                             onPressed: () async {
-                                              if ((_model.textController
+                                              if ((_model.textController.text !=
+                                                          null &&
+                                                      _model.textController
                                                               .text !=
                                                           '') ||
                                                   (_model.uploadedFileUrl_helpimge !=
+                                                          null &&
+                                                      _model.uploadedFileUrl_helpimge !=
                                                           '')) {
                                                 if (containerConversationRecordList
                                                         .length >
@@ -1201,10 +1267,14 @@ class _HelpAndSuppeortConversationWidgetState
                               style: FlutterFlowTheme.of(context)
                                   .bodyMedium
                                   .override(
-                                    fontFamily: 'Satoshi',
+                                    fontFamily: FlutterFlowTheme.of(context)
+                                        .bodyMediumFamily,
                                     fontSize: 18.0,
                                     letterSpacing: 0.0,
                                     fontWeight: FontWeight.bold,
+                                    useGoogleFonts:
+                                        !FlutterFlowTheme.of(context)
+                                            .bodyMediumIsCustom,
                                   ),
                             ),
                           ),

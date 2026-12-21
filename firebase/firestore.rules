@@ -131,10 +131,29 @@ service cloud.firestore {
     }
 
     match /config/{document} {
+      allow create: if false;
+      allow read: if true;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /farms/{parent}/public_reviews/{document} {
       allow create: if true;
       allow read: if true;
-      allow write: if request.auth != null;
-      allow delete: if request.auth != null;
+      allow write: if false;
+      allow delete: if false;
+    }
+
+    match /{path=**}/public_reviews/{document} {
+      allow read: if true;
+    }
+
+
+    match /reference_suggestions/{document} {
+      allow create: if request.resource.data.user_ref == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow read: if resource.data.user_ref == /databases/$(database)/documents/users/$(request.auth.uid);
+      allow write: if false;
+      allow delete: if false;
     }
 
     match /ff_user_push_notifications/{id} {

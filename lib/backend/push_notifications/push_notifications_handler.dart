@@ -1,13 +1,17 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'serialization_util.dart';
 
 import '/backend/backend.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
 import '../../flutter_flow/flutter_flow_util.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
+import '../../index.dart';
+import '../../main.dart';
 
 final _handledMessageIds = <String?>{};
 
@@ -86,10 +90,10 @@ class _PushNotificationsHandlerState extends State<PushNotificationsHandler> {
   @override
   Widget build(BuildContext context) => _loading
       ? Container(
-          color: Color(0xFFF3EEDD),
+          color: FlutterFlowTheme.of(context).secondaryBackground,
           child: Image.asset(
-            'assets/images/271AB6CA-9646-4315-9BF1-9E5A6E351536.PNG',
-            fit: BoxFit.contain,
+            'assets/images/Agricou512.png',
+            fit: BoxFit.fitWidth,
           ),
         )
       : widget.child;
@@ -130,7 +134,6 @@ final parametersBuilderMap =
           'product': getParameter<DocumentReference>(data, 'product'),
         },
       ),
-  'mapsPage': ParameterData.none(),
   'farmProfile': (data) async => ParameterData(
         allParams: {
           'farm': getParameter<DocumentReference>(data, 'farm'),
@@ -235,14 +238,6 @@ final parametersBuilderMap =
   'flavourdeliverysetting': (data) async => ParameterData(
         allParams: {
           'farmRef': getParameter<DocumentReference>(data, 'farmRef'),
-        },
-      ),
-  'selectOptionCopy': ParameterData.none(),
-  'checkoutCopy': (data) async => ParameterData(
-        allParams: {
-          'vouchercode': getParameter<String>(data, 'vouchercode'),
-          'note': getParameter<String>(data, 'note'),
-          'tip': getParameter<double>(data, 'tip'),
         },
       ),
   'ProducerTerm': ParameterData.none(),

@@ -1,5 +1,8 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
 import '/backend/firebase_storage/storage.dart';
+import '/backend/schema/structs/index.dart';
+import '/components/data_load_widget.dart';
 import '/flutter_flow/ff_builtin_enums.dart';
 import '/flutter_flow/flutter_flow_drop_down.dart';
 import '/flutter_flow/flutter_flow_icon_button.dart';
@@ -8,11 +11,15 @@ import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
 import '/flutter_flow/form_field_controller.dart';
 import '/flutter_flow/upload_data.dart';
+import 'dart:ui';
 import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/flutter_flow/custom_functions.dart' as functions;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'edit_product_model.dart';
 export 'edit_product_model.dart';
 
@@ -44,7 +51,7 @@ class _EditProductWidgetState extends State<EditProductWidget> {
 
     // On component load action.
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      _model.pro = await ProductRecord.getDocumentOnce(widget.product!);
+      _model.pro = await ProductRecord.getDocumentOnce(widget!.product!);
       _model.selectedsession = _model.pro!.sesson.toList().cast<String>();
       _model.selectedbedge = _model.pro!.badges.toList().cast<String>();
       safeSetState(() {});
@@ -73,20 +80,14 @@ class _EditProductWidgetState extends State<EditProductWidget> {
     return Align(
       alignment: AlignmentDirectional(0.0, 1.0),
       child: StreamBuilder<ProductRecord>(
-        stream: ProductRecord.getDocument(widget.product!),
+        stream: ProductRecord.getDocument(widget!.product!),
         builder: (context, snapshot) {
           // Customize what your widget looks like when it's loading.
           if (!snapshot.hasData) {
-            return Center(
-              child: SizedBox(
-                width: 50.0,
-                height: 50.0,
-                child: CircularProgressIndicator(
-                  valueColor: AlwaysStoppedAnimation<Color>(
-                    FlutterFlowTheme.of(context).primarytheme,
-                  ),
-                ),
-              ),
+            return DataLoadWidget(
+              height: 520.0,
+              width: MediaQuery.sizeOf(context).width,
+              cmncolor: FlutterFlowTheme.of(context).card,
             );
           }
 
@@ -126,12 +127,16 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                 style: FlutterFlowTheme.of(context)
                                     .bodyMedium
                                     .override(
-                                      fontFamily: 'Satoshi',
+                                      fontFamily: FlutterFlowTheme.of(context)
+                                          .bodyMediumFamily,
                                       color: FlutterFlowTheme.of(context)
                                           .textprimary,
                                       fontSize: 18.0,
                                       letterSpacing: 0.0,
                                       fontWeight: FontWeight.w500,
+                                      useGoogleFonts:
+                                          !FlutterFlowTheme.of(context)
+                                              .bodyMediumIsCustom,
                                     ),
                               ),
                               FlutterFlowIconButton(
@@ -167,6 +172,8 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                                 BorderRadius.circular(16.0),
                                             child: Image.network(
                                               _model.uploadedFileUrl_uploadData14f !=
+                                                          null &&
+                                                      _model.uploadedFileUrl_uploadData14f !=
                                                           ''
                                                   ? _model
                                                       .uploadedFileUrl_uploadData14f
@@ -293,13 +300,21 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                                       .getText(
                                                     's62iea1d' /* Tap to upload new Product Imag... */,
                                                   ),
-                                                  style: FlutterFlowTheme.of(
-                                                          context)
-                                                      .bodyMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        letterSpacing: 0.0,
-                                                      ),
+                                                  style:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMedium
+                                                          .override(
+                                                            fontFamily:
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
+                                                            letterSpacing: 0.0,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumIsCustom,
+                                                          ),
                                                 ),
                                               ),
                                             ),
@@ -307,13 +322,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                         ],
                                       );
                                     } else {
-                                      return Container(
-                                        width: 40.0,
-                                        height: 40.0,
-                                        child:
-                                            custom_widgets.CircleProgessCustom(
-                                          width: 40.0,
+                                      return wrapWithModel(
+                                        model: _model.dataLoadModel,
+                                        updateCallback: () =>
+                                            safeSetState(() {}),
+                                        child: DataLoadWidget(
                                           height: 40.0,
+                                          width: 40.0,
+                                          cmncolor: FlutterFlowTheme.of(context)
+                                              .boderdivder,
                                         ),
                                       );
                                     }
@@ -337,10 +354,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 ),
@@ -360,8 +382,13 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       hintText:
                                           FFLocalizations.of(context).getText(
@@ -370,10 +397,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       hintStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textsecondary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
@@ -417,10 +449,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                     cursorColor: FlutterFlowTheme.of(context)
                                         .primaryText,
@@ -447,10 +484,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 ),
@@ -470,8 +512,13 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       hintText:
                                           FFLocalizations.of(context).getText(
@@ -480,10 +527,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       hintStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textsecondary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
@@ -527,10 +579,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                     maxLines: null,
                                     minLines: 2,
@@ -559,10 +616,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 ),
@@ -583,8 +645,13 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       hintText:
                                           FFLocalizations.of(context).getText(
@@ -593,10 +660,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       hintStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textsecondary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
@@ -640,10 +712,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                     keyboardType: TextInputType.number,
                                     cursorColor: FlutterFlowTheme.of(context)
@@ -675,10 +752,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 ),
@@ -699,8 +781,13 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       labelStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       hintText:
                                           FFLocalizations.of(context).getText(
@@ -709,10 +796,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       hintStyle: FlutterFlowTheme.of(context)
                                           .labelMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .labelMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textsecondary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .labelMediumIsCustom,
                                           ),
                                       enabledBorder: OutlineInputBorder(
                                         borderSide: BorderSide(
@@ -756,10 +848,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                     maxLines: null,
                                     minLines: 1,
@@ -776,84 +873,172 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                           Padding(
                             padding: EdgeInsetsDirectional.fromSTEB(
                                 0.0, 16.0, 0.0, 0.0),
-                            child: Column(
-                              mainAxisSize: MainAxisSize.max,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Align(
-                                  alignment: AlignmentDirectional(-1.0, -1.0),
-                                  child: Text(
-                                    FFLocalizations.of(context).getText(
-                                      'ffyxrjk0' /* Product category */,
-                                    ),
-                                    style: FlutterFlowTheme.of(context)
-                                        .bodyMedium
-                                        .override(
-                                          fontFamily: 'Satoshi',
-                                          color: FlutterFlowTheme.of(context)
-                                              .textprimary,
-                                          letterSpacing: 0.0,
+                            child: StreamBuilder<List<FarmsRecord>>(
+                              stream: queryFarmsRecord(
+                                queryBuilder: (farmsRecord) =>
+                                    farmsRecord.where(
+                                  'user_ref',
+                                  isEqualTo: currentUserReference,
+                                ),
+                                singleRecord: true,
+                              ),
+                              builder: (context, snapshot) {
+                                // Customize what your widget looks like when it's loading.
+                                if (!snapshot.hasData) {
+                                  return Center(
+                                    child: SizedBox(
+                                      width: 50,
+                                      height: 50,
+                                      child: CircularProgressIndicator(
+                                        valueColor:
+                                            AlwaysStoppedAnimation<Color>(
+                                          Colors.transparent,
                                         ),
-                                  ),
-                                ),
-                                FlutterFlowDropDown<String>(
-                                  controller: _model
-                                          .prodcutCategoryDropDownValueController ??=
-                                      FormFieldController<String>(
-                                    _model.prodcutCategoryDropDownValue ??=
-                                        containerProductRecord.category,
-                                  ),
-                                  options: [
-                                    FFLocalizations.of(context).getText(
-                                      '6yan6mqr' /* Fruits */,
-                                    ),
-                                    FFLocalizations.of(context).getText(
-                                      '8w14lqpa' /* Vegetables */,
-                                    ),
-                                    FFLocalizations.of(context).getText(
-                                      'eh8jkxwi' /* Meat */,
-                                    ),
-                                    FFLocalizations.of(context).getText(
-                                      'yhh39ukz' /* Milk */,
-                                    ),
-                                    FFLocalizations.of(context).getText(
-                                      '702t5u2c' /* Grains */,
-                                    )
-                                  ],
-                                  onChanged: (val) => safeSetState(() => _model
-                                      .prodcutCategoryDropDownValue = val),
-                                  width: double.infinity,
-                                  height: 40.0,
-                                  textStyle: FlutterFlowTheme.of(context)
-                                      .bodyMedium
-                                      .override(
-                                        fontFamily: 'Satoshi',
-                                        letterSpacing: 0.0,
                                       ),
-                                  hintText: FFLocalizations.of(context).getText(
-                                    'yt980wlm' /* product category */,
-                                  ),
-                                  icon: Icon(
-                                    Icons.keyboard_arrow_down_rounded,
-                                    color: FlutterFlowTheme.of(context)
-                                        .secondaryText,
-                                    size: 24.0,
-                                  ),
-                                  fillColor: FlutterFlowTheme.of(context)
-                                      .secondaryBackground,
-                                  elevation: 2.0,
-                                  borderColor:
-                                      FlutterFlowTheme.of(context).boderdivder,
-                                  borderWidth: 0.0,
-                                  borderRadius: 8.0,
-                                  margin: EdgeInsetsDirectional.fromSTEB(
-                                      12.0, 0.0, 12.0, 0.0),
-                                  hidesUnderline: true,
-                                  isOverButton: false,
-                                  isSearchable: false,
-                                  isMultiSelect: false,
-                                ),
-                              ].divide(SizedBox(height: 8.0)),
+                                    ),
+                                  );
+                                }
+                                List<FarmsRecord> columnFarmsRecordList =
+                                    snapshot.data!;
+                                // Return an empty Container when the item does not exist.
+                                if (snapshot.data!.isEmpty) {
+                                  return Container();
+                                }
+                                final columnFarmsRecord =
+                                    columnFarmsRecordList.isNotEmpty
+                                        ? columnFarmsRecordList.first
+                                        : null;
+
+                                return Column(
+                                  mainAxisSize: MainAxisSize.max,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Align(
+                                      alignment:
+                                          AlignmentDirectional(-1.0, -1.0),
+                                      child: Text(
+                                        FFLocalizations.of(context).getText(
+                                          'ffyxrjk0' /* Product category */,
+                                        ),
+                                        style: FlutterFlowTheme.of(context)
+                                            .bodyMedium
+                                            .override(
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
+                                              color:
+                                                  FlutterFlowTheme.of(context)
+                                                      .textprimary,
+                                              letterSpacing: 0.0,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
+                                            ),
+                                      ),
+                                    ),
+                                    StreamBuilder<List<ConfigRecord>>(
+                                      stream: queryConfigRecord(
+                                        singleRecord: true,
+                                      ),
+                                      builder: (context, snapshot) {
+                                        // Customize what your widget looks like when it's loading.
+                                        if (!snapshot.hasData) {
+                                          return Center(
+                                            child: SizedBox(
+                                              width: 50,
+                                              height: 50,
+                                              child: CircularProgressIndicator(
+                                                valueColor:
+                                                    AlwaysStoppedAnimation<
+                                                        Color>(
+                                                  Colors.transparent,
+                                                ),
+                                              ),
+                                            ),
+                                          );
+                                        }
+                                        List<ConfigRecord>
+                                            prodcutCategoryDropDownConfigRecordList =
+                                            snapshot.data!;
+                                        // Return an empty Container when the item does not exist.
+                                        if (snapshot.data!.isEmpty) {
+                                          return Container();
+                                        }
+                                        final prodcutCategoryDropDownConfigRecord =
+                                            prodcutCategoryDropDownConfigRecordList
+                                                    .isNotEmpty
+                                                ? prodcutCategoryDropDownConfigRecordList
+                                                    .first
+                                                : null;
+
+                                        return FlutterFlowDropDown<String>(
+                                          controller: _model
+                                                  .prodcutCategoryDropDownValueController ??=
+                                              FormFieldController<String>(
+                                            _model.prodcutCategoryDropDownValue ??=
+                                                containerProductRecord
+                                                    .categoryId,
+                                          ),
+                                          options: List<String>.from(
+                                              prodcutCategoryDropDownConfigRecord!
+                                                  .farmSpecialties
+                                                  .map((e) => e.id)
+                                                  .toList()),
+                                          optionLabels:
+                                              prodcutCategoryDropDownConfigRecord!
+                                                  .farmSpecialties
+                                                  .map((e) => e.en)
+                                                  .toList(),
+                                          onChanged: (val) => safeSetState(() =>
+                                              _model.prodcutCategoryDropDownValue =
+                                                  val),
+                                          width: double.infinity,
+                                          height: 40.0,
+                                          textStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .bodyMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
+                                              ),
+                                          hintText: FFLocalizations.of(context)
+                                              .getText(
+                                            'yt980wlm' /* product category */,
+                                          ),
+                                          icon: Icon(
+                                            Icons.keyboard_arrow_down_rounded,
+                                            color: FlutterFlowTheme.of(context)
+                                                .secondaryText,
+                                            size: 24.0,
+                                          ),
+                                          fillColor:
+                                              FlutterFlowTheme.of(context)
+                                                  .secondaryBackground,
+                                          elevation: 2.0,
+                                          borderColor:
+                                              FlutterFlowTheme.of(context)
+                                                  .boderdivder,
+                                          borderWidth: 0.0,
+                                          borderRadius: 8.0,
+                                          margin:
+                                              EdgeInsetsDirectional.fromSTEB(
+                                                  12.0, 0.0, 12.0, 0.0),
+                                          hidesUnderline: true,
+                                          isOverButton: false,
+                                          isSearchable: false,
+                                          isMultiSelect: false,
+                                        );
+                                      },
+                                    ),
+                                  ].divide(SizedBox(height: 8.0)),
+                                );
+                              },
                             ),
                           ),
                           Column(
@@ -889,7 +1074,7 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                             : (newValue) async {
                                                 safeSetState(() =>
                                                     _model.switchListTileValue =
-                                                        newValue);
+                                                        newValue!);
                                               },
                                         title: Text(
                                           FFLocalizations.of(context).getText(
@@ -898,9 +1083,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                           style: FlutterFlowTheme.of(context)
                                               .bodyMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
                                                 letterSpacing: 0.0,
                                                 fontWeight: FontWeight.w600,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
                                               ),
                                         ),
                                         subtitle: Text(
@@ -910,12 +1101,18 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                           style: FlutterFlowTheme.of(context)
                                               .labelMedium
                                               .override(
-                                                fontFamily: 'Satoshi',
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .labelMediumFamily,
                                                 color:
                                                     FlutterFlowTheme.of(context)
                                                         .textsecondary,
                                                 fontSize: 12.0,
                                                 letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .labelMediumIsCustom,
                                               ),
                                         ),
                                         tileColor: FlutterFlowTheme.of(context)
@@ -959,12 +1156,17 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                         style: FlutterFlowTheme.of(context)
                                             .bodyMedium
                                             .override(
-                                              fontFamily: 'Satoshi',
+                                              fontFamily:
+                                                  FlutterFlowTheme.of(context)
+                                                      .bodyMediumFamily,
                                               color:
                                                   FlutterFlowTheme.of(context)
                                                       .textprimary,
                                               letterSpacing: 0.0,
                                               fontWeight: FontWeight.w600,
+                                              useGoogleFonts:
+                                                  !FlutterFlowTheme.of(context)
+                                                      .bodyMediumIsCustom,
                                             ),
                                       ),
                                       Padding(
@@ -1022,8 +1224,9 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                                                   .of(context)
                                                               .bodyMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
+                                                                fontFamily: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
                                                                 color: FlutterFlowTheme.of(
                                                                         context)
                                                                     .textprimary,
@@ -1032,21 +1235,30 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                                                 fontWeight:
                                                                     FontWeight
                                                                         .w600,
+                                                                useGoogleFonts:
+                                                                    !FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .bodyMediumIsCustom,
                                                               ),
                                                         ),
                                                         Text(
-                                                                      'Price per kg: ${FFLocalizations.of(context).languageCode == 'fr' ? '€' : '\$'}${bracketItem.pricePerKg.toString()}',
+                                                          'Price per kg: €${bracketItem.pricePerKg.toString()}',
                                                           style: FlutterFlowTheme
                                                                   .of(context)
                                                               .labelMedium
                                                               .override(
-                                                                fontFamily:
-                                                                    'Satoshi',
+                                                                fontFamily: FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .labelMediumFamily,
                                                                 color: FlutterFlowTheme.of(
                                                                         context)
                                                                     .textsecondary,
                                                                 letterSpacing:
                                                                     0.0,
+                                                                useGoogleFonts:
+                                                                    !FlutterFlowTheme.of(
+                                                                            context)
+                                                                        .labelMediumIsCustom,
                                                               ),
                                                         ),
                                                       ].divide(SizedBox(
@@ -1089,11 +1301,18 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
-                                                  fontFamily: 'Satoshi',
+                                                  fontFamily:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumFamily,
                                                   color: FlutterFlowTheme.of(
                                                           context)
                                                       .textprimary,
                                                   letterSpacing: 0.0,
+                                                  useGoogleFonts:
+                                                      !FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumIsCustom,
                                                 ),
                                           ),
                                         ),
@@ -1117,21 +1336,34 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                                   FlutterFlowTheme.of(context)
                                                       .labelMedium
                                                       .override(
-                                                        fontFamily: 'Satoshi',
-                                                        letterSpacing: 0.0,
-                                                      ),
-                                              hintText: '3.00',
-                                              hintStyle:
-                                                  FlutterFlowTheme.of(context)
-                                                      .labelMedium
-                                                      .override(
-                                                        fontFamily: 'Satoshi',
-                                                        color:
+                                                        fontFamily:
                                                             FlutterFlowTheme.of(
                                                                     context)
-                                                                .textsecondary,
+                                                                .labelMediumFamily,
                                                         letterSpacing: 0.0,
+                                                        useGoogleFonts:
+                                                            !FlutterFlowTheme
+                                                                    .of(context)
+                                                                .labelMediumIsCustom,
                                                       ),
+                                              hintText: '3.00',
+                                              hintStyle: FlutterFlowTheme.of(
+                                                      context)
+                                                  .labelMedium
+                                                  .override(
+                                                    fontFamily:
+                                                        FlutterFlowTheme.of(
+                                                                context)
+                                                            .labelMediumFamily,
+                                                    color: FlutterFlowTheme.of(
+                                                            context)
+                                                        .textsecondary,
+                                                    letterSpacing: 0.0,
+                                                    useGoogleFonts:
+                                                        !FlutterFlowTheme.of(
+                                                                context)
+                                                            .labelMediumIsCustom,
+                                                  ),
                                               enabledBorder: OutlineInputBorder(
                                                 borderSide: BorderSide(
                                                   color: FlutterFlowTheme.of(
@@ -1179,11 +1411,18 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
-                                                  fontFamily: 'Satoshi',
+                                                  fontFamily:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumFamily,
                                                   color: FlutterFlowTheme.of(
                                                           context)
                                                       .textprimary,
                                                   letterSpacing: 0.0,
+                                                  useGoogleFonts:
+                                                      !FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumIsCustom,
                                                 ),
                                             keyboardType: TextInputType.number,
                                             cursorColor:
@@ -1219,11 +1458,18 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                             style: FlutterFlowTheme.of(context)
                                                 .bodyMedium
                                                 .override(
-                                                  fontFamily: 'Satoshi',
+                                                  fontFamily:
+                                                      FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumFamily,
                                                   color: FlutterFlowTheme.of(
                                                           context)
                                                       .textprimary,
                                                   letterSpacing: 0.0,
+                                                  useGoogleFonts:
+                                                      !FlutterFlowTheme.of(
+                                                              context)
+                                                          .bodyMediumIsCustom,
                                                 ),
                                           ),
                                         ),
@@ -1245,13 +1491,19 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                               _model.unitDropDownValue = val),
                                           width: 200.0,
                                           height: 40.0,
-                                          textStyle:
-                                              FlutterFlowTheme.of(context)
-                                                  .bodyMedium
-                                                  .override(
-                                                    fontFamily: 'Satoshi',
-                                                    letterSpacing: 0.0,
-                                                  ),
+                                          textStyle: FlutterFlowTheme.of(
+                                                  context)
+                                              .bodyMedium
+                                              .override(
+                                                fontFamily:
+                                                    FlutterFlowTheme.of(context)
+                                                        .bodyMediumFamily,
+                                                letterSpacing: 0.0,
+                                                useGoogleFonts:
+                                                    !FlutterFlowTheme.of(
+                                                            context)
+                                                        .bodyMediumIsCustom,
+                                              ),
                                           hintText: FFLocalizations.of(context)
                                               .getText(
                                             'mjreaxgr' /* unit */,
@@ -1301,10 +1553,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 ),
@@ -1328,8 +1585,12 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                   textStyle: FlutterFlowTheme.of(context)
                                       .bodyMedium
                                       .override(
-                                        fontFamily: 'Satoshi',
+                                        fontFamily: FlutterFlowTheme.of(context)
+                                            .bodyMediumFamily,
                                         letterSpacing: 0.0,
+                                        useGoogleFonts:
+                                            !FlutterFlowTheme.of(context)
+                                                .bodyMediumIsCustom,
                                       ),
                                   hintText: FFLocalizations.of(context).getText(
                                     'yttnozyb' /* storage Type */,
@@ -1373,10 +1634,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 ),
@@ -1456,8 +1722,14 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                                           .bodyMedium
                                                           .override(
                                                             fontFamily:
-                                                                'Satoshi',
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
                                                             letterSpacing: 0.0,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumIsCustom,
                                                           ),
                                                     ),
                                                   ),
@@ -1512,10 +1784,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       style: FlutterFlowTheme.of(context)
                                           .bodyMedium
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .bodyMediumFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .textprimary,
                                             letterSpacing: 0.0,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .bodyMediumIsCustom,
                                           ),
                                     ),
                                   ),
@@ -1525,7 +1802,7 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                             'Active',
                                     onChanged: (newValue) async {
                                       safeSetState(
-                                          () => _model.switchValue = newValue);
+                                          () => _model.switchValue = newValue!);
                                     },
                                     activeColor:
                                         FlutterFlowTheme.of(context).card,
@@ -1552,15 +1829,20 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                   alignment: AlignmentDirectional(-1.0, -1.0),
                                   child: Text(
                                     FFLocalizations.of(context).getText(
-                                      '73a1naw5' /* Badge */,
+                                      '73a1naw5' /* Product characteristics */,
                                     ),
                                     style: FlutterFlowTheme.of(context)
                                         .bodyMedium
                                         .override(
-                                          fontFamily: 'Satoshi',
+                                          fontFamily:
+                                              FlutterFlowTheme.of(context)
+                                                  .bodyMediumFamily,
                                           color: FlutterFlowTheme.of(context)
                                               .textprimary,
                                           letterSpacing: 0.0,
+                                          useGoogleFonts:
+                                              !FlutterFlowTheme.of(context)
+                                                  .bodyMediumIsCustom,
                                         ),
                                   ),
                                 ),
@@ -1639,8 +1921,14 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                                           .bodyMedium
                                                           .override(
                                                             fontFamily:
-                                                                'Satoshi',
+                                                                FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumFamily,
                                                             letterSpacing: 0.0,
+                                                            useGoogleFonts:
+                                                                !FlutterFlowTheme.of(
+                                                                        context)
+                                                                    .bodyMediumIsCustom,
                                                           ),
                                                     ),
                                                   ),
@@ -1653,8 +1941,7 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                     custom_widgets.LocalizedMultiSelectWidget(
                                       width: double.infinity,
                                       height: 70.0,
-                                      options: functions.productbadges(
-                                          _model.prodcutCategoryDropDownValue!),
+                                      options: functions.productbadges(''),
                                       selectedOptions: _model.selectedbedge,
                                       onChanged: (value) async {
                                         _model.selectedbedge =
@@ -1693,11 +1980,16 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       textStyle: FlutterFlowTheme.of(context)
                                           .titleSmall
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmallFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .alternate,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.bold,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .titleSmallIsCustom,
                                           ),
                                       elevation: 0.0,
                                       borderRadius: BorderRadius.circular(12.0),
@@ -1708,30 +2000,26 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                   flex: 2,
                                   child: FFButtonWidget(
                                     onPressed: () async {
+                                      if (!containerProductRecord
+                                              .isVariableWeight &&
+                                          (_model.unitDropDownValue == null ||
+                                              _model.unitDropDownValue == '')) {
+                                        ScaffoldMessenger.of(context)
+                                            .showSnackBar(
+                                          SnackBar(
+                                            content: Text(
+                                              'Select a unit',
+                                              style: TextStyle(),
+                                            ),
+                                            duration:
+                                                Duration(milliseconds: 4000),
+                                          ),
+                                        );
+                                        return;
+                                      }
                                       if (_model.formKey.currentState == null ||
                                           !_model.formKey.currentState!
                                               .validate()) {
-                                        return;
-                                      }
-                                      if (_model.unitDropDownValue == null) {
-                                        await showDialog(
-                                          context: context,
-                                          builder: (alertDialogContext) {
-                                            return AlertDialog(
-                                              title: Text('Alert'),
-                                              content:
-                                                  Text('Please select unit'),
-                                              actions: [
-                                                TextButton(
-                                                  onPressed: () =>
-                                                      Navigator.pop(
-                                                          alertDialogContext),
-                                                  child: Text('Ok'),
-                                                ),
-                                              ],
-                                            );
-                                          },
-                                        );
                                         return;
                                       }
 
@@ -1744,9 +2032,15 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                               _model.textController2.text,
                                           batchInformation:
                                               _model.textController4.text,
-                                          price: double.tryParse(
-                                              _model.textController5.text),
-                                          unit: _model.unitDropDownValue,
+                                          price: containerProductRecord
+                                                  .isVariableWeight
+                                              ? containerProductRecord.price
+                                              : double.tryParse(
+                                                  _model.textController5.text),
+                                          unit: containerProductRecord
+                                                  .isVariableWeight
+                                              ? containerProductRecord.unit
+                                              : _model.unitDropDownValue,
                                           category: _model
                                               .prodcutCategoryDropDownValue,
                                           totalStock: int.tryParse(
@@ -1754,6 +2048,8 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                           storageType: _model.dropDownValue,
                                           productImage:
                                               _model.uploadedFileUrl_uploadData14f !=
+                                                          null &&
+                                                      _model.uploadedFileUrl_uploadData14f !=
                                                           ''
                                                   ? _model
                                                       .uploadedFileUrl_uploadData14f
@@ -1774,15 +2070,16 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                           stockQuantity: int.tryParse(
                                               _model.textController3.text),
                                           approvalStatus: false,
+                                          categoryId: _model
+                                              .prodcutCategoryDropDownValue,
                                         ),
                                         ...mapToFirestore(
                                           {
                                             'sesson': _model.selectedsession,
-                                            'badges': _model
-                                                    .selectedbedge.isNotEmpty
-                                                ? _model.selectedbedge
-                                                : functions
-                                                    .productbadges('product'),
+                                            'badges':
+                                                _model.selectedbedge.isNotEmpty
+                                                    ? _model.selectedbedge
+                                                    : (<String>[]),
                                           },
                                         ),
                                       });
@@ -1806,11 +2103,16 @@ class _EditProductWidgetState extends State<EditProductWidget> {
                                       textStyle: FlutterFlowTheme.of(context)
                                           .titleSmall
                                           .override(
-                                            fontFamily: 'Satoshi',
+                                            fontFamily:
+                                                FlutterFlowTheme.of(context)
+                                                    .titleSmallFamily,
                                             color: FlutterFlowTheme.of(context)
                                                 .alternate,
                                             letterSpacing: 0.0,
                                             fontWeight: FontWeight.bold,
+                                            useGoogleFonts:
+                                                !FlutterFlowTheme.of(context)
+                                                    .titleSmallIsCustom,
                                           ),
                                       elevation: 0.0,
                                       borderRadius: BorderRadius.circular(12.0),

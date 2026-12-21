@@ -1,7 +1,10 @@
 import '/flutter_flow/flutter_flow_count_controller.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'counter_model.dart';
 export 'counter_model.dart';
 
@@ -70,10 +73,12 @@ class _CounterWidgetState extends State<CounterWidget> {
         countBuilder: (count) => Text(
           count.toString(),
           style: FlutterFlowTheme.of(context).titleLarge.override(
-                fontFamily: 'Satoshi',
+                fontFamily: FlutterFlowTheme.of(context).titleLargeFamily,
                 color: FlutterFlowTheme.of(context).primarytheme,
                 fontSize: 14.0,
                 letterSpacing: 0.0,
+                useGoogleFonts:
+                    !FlutterFlowTheme.of(context).titleLargeIsCustom,
               ),
         ),
         count: _model.countControllerValue ??= 1,

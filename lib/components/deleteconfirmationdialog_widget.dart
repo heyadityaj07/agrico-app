@@ -1,11 +1,14 @@
 import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
-import '/backend/checkout/checkout_v1_client.dart';
-import '/custom_code/actions/index.dart' as actions;
+import '/backend/schema/structs/index.dart';
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
 import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'deleteconfirmationdialog_model.dart';
 export 'deleteconfirmationdialog_model.dart';
 
@@ -13,11 +16,9 @@ class DeleteconfirmationdialogWidget extends StatefulWidget {
   const DeleteconfirmationdialogWidget({
     super.key,
     required this.address,
-    required this.addressIndex,
   });
 
   final DeliveryAdressStruct? address;
-  final int addressIndex;
 
   @override
   State<DeleteconfirmationdialogWidget> createState() =>
@@ -69,10 +70,12 @@ class _DeleteconfirmationdialogWidgetState
                   'wbkv05c9' /* Alert  */,
                 ),
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: 'Satoshi',
+                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                       fontSize: 20.0,
                       letterSpacing: 0.0,
                       fontWeight: FontWeight.w600,
+                      useGoogleFonts:
+                          !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                     ),
               ),
               Text(
@@ -81,10 +84,12 @@ class _DeleteconfirmationdialogWidgetState
                 ),
                 textAlign: TextAlign.center,
                 style: FlutterFlowTheme.of(context).bodyMedium.override(
-                      fontFamily: 'Satoshi',
+                      fontFamily: FlutterFlowTheme.of(context).bodyMediumFamily,
                       fontSize: 16.0,
                       letterSpacing: 0.0,
                       fontWeight: FontWeight.w500,
+                      useGoogleFonts:
+                          !FlutterFlowTheme.of(context).bodyMediumIsCustom,
                     ),
               ),
               Row(
@@ -105,13 +110,17 @@ class _DeleteconfirmationdialogWidgetState
                         iconPadding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                         color: FlutterFlowTheme.of(context).primarytheme,
-                        textStyle:
-                            FlutterFlowTheme.of(context).titleSmall.override(
-                                  fontFamily: 'Satoshi',
-                                  color: FlutterFlowTheme.of(context).alternate,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                        textStyle: FlutterFlowTheme.of(context)
+                            .titleSmall
+                            .override(
+                              fontFamily:
+                                  FlutterFlowTheme.of(context).titleSmallFamily,
+                              color: FlutterFlowTheme.of(context).alternate,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.bold,
+                              useGoogleFonts: !FlutterFlowTheme.of(context)
+                                  .titleSmallIsCustom,
+                            ),
                         elevation: 0.0,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
@@ -120,36 +129,21 @@ class _DeleteconfirmationdialogWidgetState
                   Expanded(
                     child: FFButtonWidget(
                       onPressed: () async {
-                        final result = await FirebaseFirestore.instance
-                            .runTransaction<DeliveryAddressMutationResult>(
-                          (transaction) async {
-                            final snapshot = await transaction.get(
-                              currentUserReference!,
-                            );
-                            if (!snapshot.exists) {
-                              return DeliveryAddressMutationResult.userMissing;
-                            }
-                            final latestUser =
-                                UsersRecord.fromSnapshot(snapshot);
-                            return applyDeleteDeliveryAddress(
-                              user: latestUser,
-                              index: widget.addressIndex,
-                              expected: widget.address,
-                              write: (data) => transaction.update(
-                                currentUserReference!,
-                                data,
-                              ),
-                            );
-                          },
-                        );
-                        if (result != DeliveryAddressMutationResult.updated) {
-                          await actions.toast(
-                            context,
-                            'This address changed. Please refresh the list and try again.',
-                          );
-                          context.pop();
-                          return;
-                        }
+                        await currentUserReference!.update({
+                          ...mapToFirestore(
+                            {
+                              'delivery_Addresses': FieldValue.arrayRemove([
+                                getDeliveryAdressFirestoreData(
+                                  updateDeliveryAdressStruct(
+                                    widget!.address,
+                                    clearUnsetFields: false,
+                                  ),
+                                  true,
+                                )
+                              ]),
+                            },
+                          ),
+                        });
                         context.pop();
                       },
                       text: FFLocalizations.of(context).getText(
@@ -162,13 +156,17 @@ class _DeleteconfirmationdialogWidgetState
                         iconPadding:
                             EdgeInsetsDirectional.fromSTEB(0.0, 0.0, 0.0, 0.0),
                         color: FlutterFlowTheme.of(context).orange,
-                        textStyle:
-                            FlutterFlowTheme.of(context).titleSmall.override(
-                                  fontFamily: 'Satoshi',
-                                  color: FlutterFlowTheme.of(context).alternate,
-                                  letterSpacing: 0.0,
-                                  fontWeight: FontWeight.bold,
-                                ),
+                        textStyle: FlutterFlowTheme.of(context)
+                            .titleSmall
+                            .override(
+                              fontFamily:
+                                  FlutterFlowTheme.of(context).titleSmallFamily,
+                              color: FlutterFlowTheme.of(context).alternate,
+                              letterSpacing: 0.0,
+                              fontWeight: FontWeight.bold,
+                              useGoogleFonts: !FlutterFlowTheme.of(context)
+                                  .titleSmallIsCustom,
+                            ),
                         elevation: 0.0,
                         borderRadius: BorderRadius.circular(8.0),
                       ),

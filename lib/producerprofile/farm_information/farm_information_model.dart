@@ -1,9 +1,28 @@
+import '/auth/firebase_auth/auth_util.dart';
 import '/backend/backend.dart';
+import '/backend/firebase_storage/storage.dart';
+import '/components/add_delivery_widget.dart';
+import '/components/data_load_widget.dart';
 import '/components/suspend_widget.dart';
+import '/flutter_flow/ff_builtin_enums.dart';
+import '/flutter_flow/flutter_flow_drop_down.dart';
+import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import '/flutter_flow/form_field_controller.dart';
+import '/flutter_flow/upload_data.dart';
+import 'dart:ui';
+import '/custom_code/actions/index.dart' as actions;
+import '/custom_code/widgets/index.dart' as custom_widgets;
 import '/index.dart';
 import 'farm_information_widget.dart' show FarmInformationWidget;
+import 'package:cloud_firestore/cloud_firestore.dart' hide Type;
+import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 
 class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
   ///  Local state fields for this page.
@@ -34,22 +53,16 @@ class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
     return null;
   }
 
+  // State field(s) for type widget.
+  List<String>? typeValue;
+  FormFieldController<List<String>>? typeValueController;
+  // State field(s) for otherFarmTypeTextField widget.
+  FocusNode? otherFarmTypeTextFieldFocusNode;
+  TextEditingController? otherFarmTypeTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      otherFarmTypeTextFieldTextControllerValidator;
   // State field(s) for TextField widget.
   FocusNode? textFieldFocusNode2;
-  TextEditingController? textController2;
-  String? Function(BuildContext, String?)? textController2Validator;
-  String? _textController2Validator(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return FFLocalizations.of(context).getText(
-        '9bd9tzc9' /* farm_type is required */,
-      );
-    }
-
-    return null;
-  }
-
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode3;
   TextEditingController? textController3;
   String? Function(BuildContext, String?)? textController3Validator;
   String? _textController3Validator(BuildContext context, String? val) {
@@ -63,7 +76,7 @@ class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
   }
 
   // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode4;
+  FocusNode? textFieldFocusNode3;
   TextEditingController? textController4;
   String? Function(BuildContext, String?)? textController4Validator;
   String? _textController4Validator(BuildContext context, String? val) {
@@ -77,7 +90,7 @@ class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
   }
 
   // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode5;
+  FocusNode? textFieldFocusNode4;
   TextEditingController? textController5;
   String? Function(BuildContext, String?)? textController5Validator;
   String? _textController5Validator(BuildContext context, String? val) {
@@ -90,36 +103,24 @@ class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
     return null;
   }
 
+  // State field(s) for speciality widget.
+  List<String>? specialityValue;
+  FormFieldController<List<String>>? specialityValueController;
+  // State field(s) for otherFarmSpecialtyTextField widget.
+  FocusNode? otherFarmSpecialtyTextFieldFocusNode;
+  TextEditingController? otherFarmSpecialtyTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      otherFarmSpecialtyTextFieldTextControllerValidator;
+  // State field(s) for practice widget.
+  List<String>? practiceValue;
+  FormFieldController<List<String>>? practiceValueController;
+  // State field(s) for otherFarmPracticeTextField widget.
+  FocusNode? otherFarmPracticeTextFieldFocusNode;
+  TextEditingController? otherFarmPracticeTextFieldTextController;
+  String? Function(BuildContext, String?)?
+      otherFarmPracticeTextFieldTextControllerValidator;
   // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode6;
-  TextEditingController? textController6;
-  String? Function(BuildContext, String?)? textController6Validator;
-  String? _textController6Validator(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return FFLocalizations.of(context).getText(
-        'ni7xihi8' /* Enter Farm Specialitieson is r... */,
-      );
-    }
-
-    return null;
-  }
-
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode7;
-  TextEditingController? textController7;
-  String? Function(BuildContext, String?)? textController7Validator;
-  String? _textController7Validator(BuildContext context, String? val) {
-    if (val == null || val.isEmpty) {
-      return FFLocalizations.of(context).getText(
-        'b5o45g2v' /* Enter Farm Practices is requir... */,
-      );
-    }
-
-    return null;
-  }
-
-  // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode8;
+  FocusNode? textFieldFocusNode5;
   TextEditingController? textController8;
   String? Function(BuildContext, String?)? textController8Validator;
   String? _textController8Validator(BuildContext context, String? val) {
@@ -133,7 +134,7 @@ class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
   }
 
   // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode9;
+  FocusNode? textFieldFocusNode6;
   TextEditingController? textController9;
   String? Function(BuildContext, String?)? textController9Validator;
   String? _textController9Validator(BuildContext context, String? val) {
@@ -147,7 +148,7 @@ class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
   }
 
   // State field(s) for TextField widget.
-  FocusNode? textFieldFocusNode10;
+  FocusNode? textFieldFocusNode7;
   TextEditingController? textController10;
   String? Function(BuildContext, String?)? textController10Validator;
   // Model for suspend component.
@@ -156,12 +157,9 @@ class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
   @override
   void initState(BuildContext context) {
     textController1Validator = _textController1Validator;
-    textController2Validator = _textController2Validator;
     textController3Validator = _textController3Validator;
     textController4Validator = _textController4Validator;
     textController5Validator = _textController5Validator;
-    textController6Validator = _textController6Validator;
-    textController7Validator = _textController7Validator;
     textController8Validator = _textController8Validator;
     textController9Validator = _textController9Validator;
     suspendModel = createModel(context, () => SuspendModel());
@@ -172,31 +170,31 @@ class FarmInformationModel extends FlutterFlowModel<FarmInformationWidget> {
     textFieldFocusNode1?.dispose();
     textController1?.dispose();
 
-    textFieldFocusNode2?.dispose();
-    textController2?.dispose();
+    otherFarmTypeTextFieldFocusNode?.dispose();
+    otherFarmTypeTextFieldTextController?.dispose();
 
-    textFieldFocusNode3?.dispose();
+    textFieldFocusNode2?.dispose();
     textController3?.dispose();
 
-    textFieldFocusNode4?.dispose();
+    textFieldFocusNode3?.dispose();
     textController4?.dispose();
 
-    textFieldFocusNode5?.dispose();
+    textFieldFocusNode4?.dispose();
     textController5?.dispose();
 
-    textFieldFocusNode6?.dispose();
-    textController6?.dispose();
+    otherFarmSpecialtyTextFieldFocusNode?.dispose();
+    otherFarmSpecialtyTextFieldTextController?.dispose();
 
-    textFieldFocusNode7?.dispose();
-    textController7?.dispose();
+    otherFarmPracticeTextFieldFocusNode?.dispose();
+    otherFarmPracticeTextFieldTextController?.dispose();
 
-    textFieldFocusNode8?.dispose();
+    textFieldFocusNode5?.dispose();
     textController8?.dispose();
 
-    textFieldFocusNode9?.dispose();
+    textFieldFocusNode6?.dispose();
     textController9?.dispose();
 
-    textFieldFocusNode10?.dispose();
+    textFieldFocusNode7?.dispose();
     textController10?.dispose();
 
     suspendModel.dispose();

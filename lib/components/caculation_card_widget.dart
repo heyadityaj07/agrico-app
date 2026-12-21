@@ -1,6 +1,10 @@
 import '/flutter_flow/flutter_flow_theme.dart';
 import '/flutter_flow/flutter_flow_util.dart';
+import '/flutter_flow/flutter_flow_widgets.dart';
+import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
 import 'caculation_card_model.dart';
 export 'caculation_card_model.dart';
 
@@ -50,26 +54,29 @@ class _CaculationCardWidgetState extends State<CaculationCardWidget> {
         Expanded(
           child: Text(
             valueOrDefault<String>(
-              widget.label,
+              widget!.label,
               'Est. Weight Range:',
             ),
             style: FlutterFlowTheme.of(context).bodySmall.override(
-                  fontFamily: 'Satoshi',
-                  color: widget.color,
+                  fontFamily: FlutterFlowTheme.of(context).bodySmallFamily,
+                  color: widget!.color,
                   letterSpacing: 0.0,
+                  useGoogleFonts:
+                      !FlutterFlowTheme.of(context).bodySmallIsCustom,
                 ),
           ),
         ),
         Text(
           valueOrDefault<String>(
-            widget.value,
+            widget!.value,
             '0',
           ),
           style: FlutterFlowTheme.of(context).bodySmall.override(
-                fontFamily: 'Satoshi',
-                color: widget.color,
+                fontFamily: FlutterFlowTheme.of(context).bodySmallFamily,
+                color: widget!.color,
                 letterSpacing: 0.0,
                 fontWeight: FontWeight.w600,
+                useGoogleFonts: !FlutterFlowTheme.of(context).bodySmallIsCustom,
               ),
         ),
       ].divide(SizedBox(width: 6.0)),
